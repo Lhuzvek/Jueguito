@@ -3,13 +3,11 @@ import {
   safeParseServerToClientMessage,
   SCHEMA_VERSION,
   CHAT_MAX_LENGTH,
-  DEV_ADMIN_ACCOUNT_ID,
   type AdminBalanceRequestPayload,
   type AdminClassesRequestPayload,
   type AdminSpellsRequestPayload,
   type PlayerClassCatalogEntry,
   type EquippedSpellSlots,
-  type PlayerClassId,
   type ServerToClientMessage,
 } from "@ao-web/shared";
 import { CHAT_BUBBLE_DURATION_MS } from "../config/gameplay";
@@ -43,6 +41,7 @@ export interface ConnectionCallbacks {
   onReason: ReasonChange;
   /** JWT `sub` (accountId) after REST login — used for admin UI gating. */
   onAccountId?: (accountId: string | null) => void;
+  onAccountRole?: (role: "player" | "admin" | null) => void;
   /** Runtime class catalog from `session.connected` (login UI). */
   onClassCatalog?: (rows: PlayerClassCatalogEntry[]) => void;
   /** Self class changed at runtime (admin assign / class definition update). */
@@ -58,24 +57,32 @@ let currentMapId: string | null = null;
 let callbacks: ConnectionCallbacks | null = null;
 /** Same as JWT `sub` from login — not secret, used only for client UI gating. */
 let loggedInAccountId: string | null = null;
-/** Class chosen before `game.enter` (set in `connect`). */
-let pendingEnterClassId: PlayerClassId = "warrior";
+let loggedInAccountRole: "player" | "admin" | null = null;
+/** Character chosen before `game.enter`. */
+let pendingEnterCharacterId: string | null = null;
 
 export function getLoggedInAccountId(): string | null {
   return loggedInAccountId;
 }
 
-function decodeJwtSub(token: string): string | null {
+export function getLoggedInAccountRole(): "player" | "admin" | null {
+  return loggedInAccountRole;
+}
+
+function decodeJwtClaims(token: string): { sub: string | null; role: "player" | "admin" | null } {
   try {
     const parts = token.split(".");
-    if (parts.length < 2) return null;
+    if (parts.length < 2) return { sub: null, role: null };
     let b64 = parts[1].replace(/-/g, "+").replace(/_/g, "/");
     while (b64.length % 4) b64 += "=";
     const json = atob(b64);
-    const payload = JSON.parse(json) as { sub?: unknown };
-    return typeof payload.sub === "string" ? payload.sub : null;
+    const payload = JSON.parse(json) as { sub?: unknown; role?: unknown };
+    return {
+      sub: typeof payload.sub === "string" ? payload.sub : null,
+      role: payload.role === "admin" || payload.role === "player" ? payload.role : null,
+    };
   } catch {
-    return null;
+    return { sub: null, role: null };
   }
 }
 
@@ -145,15 +152,21 @@ function handleMessage(msg: ServerToClientMessage): void {
         callbacks?.onClassCatalog?.(cat);
       }
 
+      const characterId = pendingEnterCharacterId;
+      if (!characterId) {
+        callbacks?.onConnState("error");
+        log("Error: no se seleccionó personaje");
+        ws?.close();
+        break;
+      }
       const cid = crypto.randomUUID();
-      const characterId = `dev-${Date.now().toString(36)}`;
       ws?.send(JSON.stringify({
         schemaVersion: SCHEMA_VERSION,
         type: "game.enter" as const,
         correlationId: cid,
-        payload: { characterId, classId: pendingEnterClassId },
+        payload: { characterId },
       }));
-      log(`→ game.enter (${characterId}) class=${pendingEnterClassId}`);
+      log(`→ game.enter (${characterId})`);
       break;
     }
 
@@ -197,7 +210,7 @@ function handleMessage(msg: ServerToClientMessage): void {
         canUseRanged: self.canUseRanged,
       });
       log(`game.spawn → mapa=${mapId} pos=(${self.position.x},${self.position.y}) blocked=${blockedSet.size} otros=${snapshot.players.length}`);
-      if (loggedInAccountId === DEV_ADMIN_ACCOUNT_ID) {
+      if (loggedInAccountRole === "admin") {
         sendAdminBalanceRequestPayload({ action: "get" });
         sendAdminClassesRequestPayload({ action: "list" });
         sendAdminSpellsRequestPayload({ action: "list" });
@@ -388,7 +401,7 @@ function handleMessage(msg: ServerToClientMessage): void {
     }
 
     case "admin.debug.log": {
-      if (loggedInAccountId === DEV_ADMIN_ACCOUNT_ID) {
+      if (loggedInAccountRole === "admin") {
         pushAdminDebugLog(msg.payload);
       }
       break;
@@ -487,16 +500,91 @@ export function sendMoveIntent(direction: "NORTH" | "EAST" | "SOUTH" | "WEST"): 
   callbacks?.onSequence(sequenceSent, sequenceConfirmed);
 }
 
-export function connect(
-  apiBase: string,
+export interface AuthAccountDto {
+  id: string;
+  username: string;
+  role: "player" | "admin";
+}
+
+export interface AuthResponseDto {
+  accessToken: string;
+  tokenType: "Bearer";
+  expiresIn: number;
+  account: AuthAccountDto;
+}
+
+export interface CharacterListItem {
+  id: string;
+  name: string;
+  classId: string;
+  createdAt: string;
+}
+
+export async function registerAccount(apiUrl: string, username: string, password: string): Promise<AuthResponseDto> {
+  const res = await fetch(`${apiUrl}/api/v1/auth/register`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ username, password }),
+  });
+  if (!res.ok) {
+    const errBody = (await res.json().catch(() => ({}))) as { message?: string };
+    throw new Error(errBody.message ?? `HTTP ${res.status}`);
+  }
+  return (await res.json()) as AuthResponseDto;
+}
+
+export async function loginAccount(apiUrl: string, username: string, password: string): Promise<AuthResponseDto> {
+  const res = await fetch(`${apiUrl}/api/v1/auth/login`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ username, password }),
+  });
+  if (!res.ok) {
+    const errBody = (await res.json().catch(() => ({}))) as { message?: string };
+    throw new Error(errBody.message ?? `HTTP ${res.status}`);
+  }
+  return (await res.json()) as AuthResponseDto;
+}
+
+export async function listCharacters(apiUrl: string, accessToken: string): Promise<CharacterListItem[]> {
+  const res = await fetch(`${apiUrl}/api/v1/characters`, {
+    headers: { Authorization: `Bearer ${accessToken}` },
+  });
+  if (!res.ok) {
+    const errBody = (await res.json().catch(() => ({}))) as { message?: string };
+    throw new Error(errBody.message ?? `HTTP ${res.status}`);
+  }
+  const data = (await res.json()) as { characters: CharacterListItem[] };
+  return data.characters;
+}
+
+export async function createCharacter(
+  apiUrl: string,
+  accessToken: string,
+  name: string,
+  classId: string,
+): Promise<CharacterListItem> {
+  const res = await fetch(`${apiUrl}/api/v1/characters`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Authorization: `Bearer ${accessToken}` },
+    body: JSON.stringify({ name, classId }),
+  });
+  if (!res.ok) {
+    const errBody = (await res.json().catch(() => ({}))) as { message?: string };
+    throw new Error(errBody.message ?? `HTTP ${res.status}`);
+  }
+  const data = (await res.json()) as { character: CharacterListItem };
+  return data.character;
+}
+
+export function connectWithToken(
   wsUrl: string,
-  username: string,
-  password: string,
+  accessToken: string,
+  characterId: string,
   cbs: ConnectionCallbacks,
-  classId: PlayerClassId = "warrior",
 ): void {
   callbacks = cbs;
-  pendingEnterClassId = classId;
+  pendingEnterCharacterId = characterId;
   sequenceSent = 0;
   sequenceConfirmed = -1;
   selfEntityId = null;
@@ -507,65 +595,48 @@ export function connect(
 
   cbs.onConnState("connecting");
 
-  void (async () => {
-    try {
-      const res = await fetch(`${apiBase}/api/v1/auth/login`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ username, password }),
-      });
+  const claims = decodeJwtClaims(accessToken);
+  loggedInAccountId = claims.sub;
+  loggedInAccountRole = claims.role;
+  callbacks?.onAccountId?.(loggedInAccountId);
+  callbacks?.onAccountRole?.(loggedInAccountRole);
 
-      if (!res.ok) {
-        const errBody = (await res.json().catch(() => ({}))) as { message?: string };
-        throw new Error(errBody.message ?? `HTTP ${res.status}`);
-      }
+  ws = new WebSocket(wsUrl);
 
-      const data = (await res.json()) as { accessToken: string };
-      log("REST login OK");
-      loggedInAccountId = decodeJwtSub(data.accessToken);
-      callbacks?.onAccountId?.(loggedInAccountId);
+  ws.onopen = () => {
+    log(`WebSocket abierto → ${wsUrl}`);
+    ws!.send(JSON.stringify({
+      schemaVersion: SCHEMA_VERSION,
+      type: "session.connect" as const,
+      correlationId: crypto.randomUUID(),
+      payload: { accessToken, clientBuild: "web-dev" },
+    }));
+    log("→ session.connect");
+  };
 
-      ws = new WebSocket(wsUrl);
-
-      ws.onopen = () => {
-        log(`WebSocket abierto → ${wsUrl}`);
-        ws!.send(JSON.stringify({
-          schemaVersion: SCHEMA_VERSION,
-          type: "session.connect" as const,
-          correlationId: crypto.randomUUID(),
-          payload: { accessToken: data.accessToken, clientBuild: "web-dev" },
-        }));
-        log("→ session.connect");
-      };
-
-      ws.onmessage = (ev) => {
-        let raw: unknown;
-        try { raw = parseJsonText(ev.data as string); } catch {
-          log("Error: respuesta no es JSON");
-          return;
-        }
-        const parsed = safeParseServerToClientMessage(raw);
-        if (!parsed.ok) {
-          log(`Mensaje inválido: ${JSON.stringify(parsed.error.flatten())}`);
-          return;
-        }
-        handleMessage(parsed.data);
-      };
-
-      ws.onerror = () => {
-        cbs.onConnState("error");
-        log("WebSocket error");
-      };
-
-      ws.onclose = () => {
-        cbs.onConnState("closed");
-        log("WebSocket cerrado");
-      };
-    } catch (e) {
-      cbs.onConnState("error");
-      log(`Error: ${e instanceof Error ? e.message : String(e)}`);
+  ws.onmessage = (ev) => {
+    let raw: unknown;
+    try { raw = parseJsonText(ev.data as string); } catch {
+      log("Error: respuesta no es JSON");
+      return;
     }
-  })();
+    const parsed = safeParseServerToClientMessage(raw);
+    if (!parsed.ok) {
+      log(`Mensaje inválido: ${JSON.stringify(parsed.error.flatten())}`);
+      return;
+    }
+    handleMessage(parsed.data);
+  };
+
+  ws.onerror = () => {
+    cbs.onConnState("error");
+    log("WebSocket error");
+  };
+
+  ws.onclose = () => {
+    cbs.onConnState("closed");
+    log("WebSocket cerrado");
+  };
 }
 
 export function disconnect(): void {
@@ -586,7 +657,10 @@ export function disconnect(): void {
   resetSpellLoadoutStore();
   resetClassSession();
   loggedInAccountId = null;
+  loggedInAccountRole = null;
+  pendingEnterCharacterId = null;
   callbacks?.onAccountId?.(null);
+  callbacks?.onAccountRole?.(null);
   selfEntityId = null;
   currentSessionId = null;
   currentMapId = null;

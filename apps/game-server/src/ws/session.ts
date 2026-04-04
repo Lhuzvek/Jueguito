@@ -1,4 +1,5 @@
 import type { WebSocket } from "ws";
+import type { AccountRole } from "../persistence/authDb.js";
 
 export type ConnectionPhase = "await_connect" | "authenticated" | "in_game";
 
@@ -6,6 +7,7 @@ export interface GameConnectionState {
   phase: ConnectionPhase;
   sessionId: string | null;
   accountId: string | null;
+  accountRole: AccountRole | null;
   characterId: string | null;
   entityId: string | null;
   mapId: string | null;
@@ -37,6 +39,7 @@ export function createInitialState(): GameConnectionState {
     phase: "await_connect",
     sessionId: null,
     accountId: null,
+    accountRole: null,
     characterId: null,
     entityId: null,
     mapId: null,

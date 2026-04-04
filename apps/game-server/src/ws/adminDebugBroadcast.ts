@@ -1,15 +1,10 @@
-import {
-  DEV_ADMIN_ACCOUNT_ID,
-  SCHEMA_VERSION,
-  type AdminDebugLogCategory,
-  type ServerToClientMessage,
-} from "@ao-web/shared";
+import { SCHEMA_VERSION, type AdminDebugLogCategory, type ServerToClientMessage } from "@ao-web/shared";
 import { activeConnections } from "./activeConnections.js";
 import { getState } from "./session.js";
 import { sendServerMessage } from "./send.js";
 
 /**
- * Envía un evento de debug solo a sockets cuyo `accountId` es el admin de desarrollo.
+ * Envía un evento de debug solo a sockets admin autenticados.
  * No persiste; el cliente acota la lista en memoria.
  */
 export function broadcastAdminDebugLog(
@@ -29,7 +24,7 @@ export function broadcastAdminDebugLog(
     payload,
   };
   for (const [ws, log] of activeConnections) {
-    if (getState(ws).accountId !== DEV_ADMIN_ACCOUNT_ID) continue;
+    if (getState(ws).accountRole !== "admin") continue;
     sendServerMessage(ws, log, msg);
   }
 }

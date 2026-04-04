@@ -72,3 +72,13 @@ export function formatCooldownSeconds(cooldownMs: number): string {
   const s = Math.round(cooldownMs / 100) / 10;
   return `${s}s`;
 }
+
+/** Una línea para el chat (botón Detalles del libro). */
+export function formatSpellDetailChatLine(spellId: string, def: SpellDef): string {
+  const ui = getSpellAlphaPresentation(spellId, def);
+  const mana = def.manaCost ?? 0;
+  const cd = formatCooldownSeconds(def.cooldownMs);
+  const tgt = targetTypeLabel(def.targetType);
+  const desc = (def.description ?? "").trim() || "—";
+  return `${ui.displayName}: ${desc}. Mana: ${mana}. CD: ${cd}. Objetivo: ${tgt}.`;
+}

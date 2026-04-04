@@ -1,46 +1,43 @@
-import { type PlayerClassId } from "@ao-web/shared";
-import { useEffect, useState, type CSSProperties, type FormEvent } from "react";
-
-interface ClassOption {
-  id: string;
-  name: string;
-}
+import { useState, type CSSProperties, type FormEvent } from "react";
 
 interface Props {
-  onConnect: (username: string, password: string, classId: PlayerClassId) => void;
+  onLogin: (username: string, password: string) => void;
+  onRegister: (username: string, password: string) => void;
   connState: string;
-  classOptions: ClassOption[];
 }
 
-export function LoginScreen({ onConnect, connState, classOptions }: Props) {
-  const [username, setUsername] = useState("test");
-  const [password, setPassword] = useState("test123");
-  const [classId, setClassId] = useState<PlayerClassId>("warrior");
-
-  useEffect(() => {
-    if (classOptions.length === 0) return;
-    if (!classOptions.some((o) => o.id === classId)) {
-      setClassId(classOptions[0]!.id);
-    }
-  }, [classOptions, classId]);
+export function LoginScreen({ onLogin, onRegister, connState }: Props) {
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+  const [mode, setMode] = useState<"login" | "register">("login");
 
   function handleSubmit(e: FormEvent) {
     e.preventDefault();
-    onConnect(username, password, classId);
+    if (mode === "login") onLogin(username, password);
+    else onRegister(username, password);
   }
 
-  const isLoading = connState === "connecting" || connState === "authenticated";
+  const isLoading = connState === "connecting";
 
   return (
     <div style={s.backdrop}>
       <div style={s.card}>
         <div style={s.logo}>Agite</div>
         <h1 style={s.title}>Agite Online</h1>
-        <p style={s.subtitle}>Entorno de desarrollo</p>
+        <p style={s.subtitle}>Acceso de cuenta</p>
 
         {connState === "error" && (
-          <div style={s.errorBanner}>Error de conexion. Verifica credenciales o servidor.</div>
+          <div style={s.errorBanner}>Error de autenticación. Revisa credenciales o servidor.</div>
         )}
+
+        <div style={s.classBtns}>
+          <button type="button" style={{ ...s.classBtn, ...(mode === "login" ? s.classBtnOn : {}) }} onClick={() => setMode("login")}>
+            Login
+          </button>
+          <button type="button" style={{ ...s.classBtn, ...(mode === "register" ? s.classBtnOn : {}) }} onClick={() => setMode("register")}>
+            Registro
+          </button>
+        </div>
 
         <form onSubmit={handleSubmit} style={s.form}>
           <label style={s.label}>
@@ -64,33 +61,10 @@ export function LoginScreen({ onConnect, connState, classOptions }: Props) {
               disabled={isLoading}
             />
           </label>
-          <div style={s.classRow}>
-            <span style={s.labelText}>Clase</span>
-            <div style={s.classBtns}>
-              {classOptions.map((opt) => (
-                <button
-                  key={opt.id}
-                  type="button"
-                  style={{
-                    ...s.classBtn,
-                    ...(classId === opt.id ? s.classBtnOn : {}),
-                  }}
-                  disabled={isLoading}
-                  onClick={() => setClassId(opt.id)}
-                >
-                  {opt.name}
-                </button>
-              ))}
-            </div>
-          </div>
           <button type="submit" style={s.button} disabled={isLoading}>
-            {isLoading ? "Conectando..." : "Entrar al mundo"}
+            {isLoading ? "Procesando..." : mode === "login" ? "Iniciar sesión" : "Crear cuenta"}
           </button>
         </form>
-
-        <p style={s.hint}>
-          Cuentas de prueba: <code style={s.code}>test / test123</code> o <code style={s.code}>admin / admin123</code>
-        </p>
       </div>
     </div>
   );
@@ -161,20 +135,13 @@ const s: Record<string, CSSProperties> = {
     letterSpacing: 1,
     fontWeight: 600,
   },
-  classRow: {
-    display: "flex",
-    flexDirection: "column",
-    gap: 8,
-    textAlign: "left",
-  },
   classBtns: {
     display: "flex",
     gap: 6,
-    flexWrap: "wrap",
+    marginBottom: 12,
   },
   classBtn: {
-    flex: "1 1 30%",
-    minWidth: 88,
+    flex: 1,
     padding: "8px 6px",
     borderRadius: 8,
     border: "1px solid #333",
@@ -211,17 +178,5 @@ const s: Record<string, CSSProperties> = {
     cursor: "pointer",
     letterSpacing: 0.5,
     transition: "opacity 0.15s",
-  },
-  hint: {
-    marginTop: 20,
-    fontSize: 12,
-    color: "#555",
-  },
-  code: {
-    background: "#222",
-    padding: "2px 6px",
-    borderRadius: 4,
-    color: "#aaa",
-    fontSize: 11,
   },
 };

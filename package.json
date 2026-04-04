@@ -5,6 +5,8 @@
   "packageManager": "pnpm@9.15.0",
   "scripts": {
     "build:shared": "pnpm --filter @ao-web/shared build",
+    "build": "pnpm run build:shared && pnpm --filter @ao-web/game-server build",
+    "start": "pnpm --filter @ao-web/game-server start",
     "dev": "pnpm run build:shared && concurrently -n shared,server,web -c magenta,cyan,green \"pnpm --filter @ao-web/shared dev\" \"pnpm --filter @ao-web/game-server dev\" \"pnpm --filter @ao-web/web dev\"",
     "lint": "eslint .",
     "typecheck": "pnpm -r exec tsc --noEmit"

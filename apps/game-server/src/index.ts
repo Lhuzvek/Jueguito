@@ -15,8 +15,11 @@ import {
 } from "./world/persistentGroundEffects.js";
 import { bootstrapPersistentGroundZonesFromMaps } from "./world/mapGroundBootstrap.js";
 import { syncOnlinePlayersVitalsAfterBalanceChange } from "./world/vitalsSync.js";
+import { ensureAdminAccount, initAuthDb } from "./persistence/authDb.js";
 
 const log = pino({ level: process.env.LOG_LEVEL ?? "info" });
+initAuthDb(config.sqlitePath, log.child({ scope: "sqlite" }));
+ensureAdminAccount(config.seedAdminUsername, config.seedAdminPassword, log.child({ scope: "auth-seed" }));
 
 onBalancePatch(() => {
   restartEffectTickFromRuntime();
@@ -26,9 +29,12 @@ onBalancePatch(() => {
 });
 
 const app = express();
+if (config.trustProxy) {
+  app.set("trust proxy", 1);
+}
 app.use(
   cors({
-    origin: ["http://localhost:5173", "http://127.0.0.1:5173"],
+    origin: config.corsOrigins,
     credentials: true,
   }),
 );
@@ -64,8 +70,8 @@ server.listen(config.port, () => {
   log.info(
     {
       port: config.port,
-      health: `http://localhost:${config.port}/health`,
-      ws: `ws://localhost:${config.port}/v0/ws`,
+      paths: { health: "/health", ws: "/v0/ws" },
+      corsOrigins: config.corsOrigins.length,
     },
     "game-server listo",
   );

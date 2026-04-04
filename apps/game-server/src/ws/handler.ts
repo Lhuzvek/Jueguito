@@ -68,7 +68,6 @@ import {
   getManaRegenTickMs,
   getMeleeCooldownMs,
   getPotionGlobalLockMs,
-  isAdminAccount,
   resetBalance,
 } from "../runtimeBalance.js";
 import { activeConnections } from "./activeConnections.js";
@@ -81,7 +80,6 @@ import {
   hasRuntimeClass,
   listRuntimeClassEntries,
   resetRuntimeClassesToDefaults,
-  resolveEnterClassId,
   updateRuntimeClass,
 } from "../runtimeClasses.js";
 import {
@@ -103,8 +101,7 @@ import {
   reconcileWorldAfterSpellRegistryChange,
   sendSpellCatalogSyncToSocket,
 } from "./spellCatalogSync.js";
-
-let charCounter = 0;
+import { getAccountById, getCharacterById, saveCharacterRuntime } from "../persistence/authDb.js";
 
 function buildOnlinePlayersClassRows(): { entityId: string; name: string; classId: string }[] {
   const rows: { entityId: string; name: string; classId: string }[] = [];
@@ -417,8 +414,16 @@ function handleAuthenticatedMessage(
         return;
       }
 
-      charCounter++;
       const characterId = msg.payload.characterId;
+      if (!state.accountId) {
+        sendErrorAuth(ws, log, "FORBIDDEN", "Cuenta no autenticada", msg.correlationId);
+        return;
+      }
+      const persistedCharacter = getCharacterById(characterId);
+      if (!persistedCharacter || persistedCharacter.accountId !== state.accountId) {
+        sendErrorGeneric(ws, log, "CHARACTER_FORBIDDEN", "El personaje no pertenece a esta cuenta", false, msg.correlationId);
+        return;
+      }
       const entityId = randomUUID();
       const mapId = STUB_MAP_ID;
       const mapDef = getMapDefinition(mapId);
@@ -435,13 +440,18 @@ function handleAuthenticatedMessage(
 
       const position = spawnPos;
       const heading = INITIAL_HEADING;
-      const name = `${characterId}#${charCounter}`;
-      const classId = resolveEnterClassId(msg.payload.classId);
+      const name = persistedCharacter.name;
+      const classId = hasRuntimeClass(persistedCharacter.classId) ? persistedCharacter.classId : "warrior";
       const classDef = getRuntimeClassDef(classId);
       const allowedSpellIds = [...classDef.allowedSpellIds];
-      const equippedSpellSlots = defaultEquippedSpellSlots(allowedSpellIds);
+      let equippedSpellSlots = sanitizeEquippedSpellSlots(persistedCharacter.equippedSpellSlots, allowedSpellIds);
+      if (equippedSpellSlots.every((s) => s === null)) {
+        equippedSpellSlots = defaultEquippedSpellSlots(allowedSpellIds);
+      }
       const maxHp = scaledMaxHp(classId);
       const maxMana = scaledMaxMana(classId);
+      const hp = Math.max(1, Math.min(persistedCharacter.hp, maxHp));
+      const mana = Math.max(0, Math.min(persistedCharacter.mana, maxMana));
 
       state.phase = "in_game";
       state.characterId = characterId;
@@ -468,9 +478,9 @@ function handleAuthenticatedMessage(
         position: { ...position },
         heading,
         lastProcessedSequence: -1,
-        hp: maxHp,
+        hp,
         maxHp,
-        mana: maxMana,
+        mana,
         maxMana,
         isDead: false,
         killStreak: 0,
@@ -494,9 +504,9 @@ function handleAuthenticatedMessage(
             entityId,
             position: { ...position },
             heading,
-            hp: maxHp,
+            hp,
             maxHp,
-            mana: maxMana,
+            mana,
             maxMana,
             classId,
             className: classDef.name,
@@ -715,11 +725,6 @@ function handleAuthenticatedMessage(
         );
         return;
       }
-      if (!casterEntry.equippedSpellSlots.some((s) => s === spellId)) {
-        log.debug({ spellId }, "spell.cast: no equipado en la barra");
-        broadcastAdminDebugLog("combat", `Spell rechazado: ${spellId}`, "NOT_ON_ACTION_BAR");
-        return;
-      }
 
       const castPos = msg.payload.targetPosition as { x: number; y: number } | undefined;
       const result = tryCastSpell(state, spellId, msg.payload.targetEntityId, log, castPos);
@@ -846,7 +851,7 @@ function handleAuthenticatedMessage(
     }
 
     case "admin.balance.request": {
-      if (!isAdminAccount(state.accountId)) {
+      if (state.accountRole !== "admin") {
         sendErrorGeneric(ws, log, "ADMIN_ONLY", "No autorizado", false, msg.correlationId);
         return;
       }
@@ -897,7 +902,7 @@ function handleAuthenticatedMessage(
     }
 
     case "admin.classes.request": {
-      if (!isAdminAccount(state.accountId)) {
+      if (state.accountRole !== "admin") {
         sendErrorGeneric(ws, log, "ADMIN_ONLY", "No autorizado", false, msg.correlationId);
         return;
       }
@@ -1003,7 +1008,7 @@ function handleAuthenticatedMessage(
     }
 
     case "admin.spells.request": {
-      if (!isAdminAccount(state.accountId)) {
+      if (state.accountRole !== "admin") {
         sendErrorGeneric(ws, log, "ADMIN_ONLY", "No autorizado", false, msg.correlationId);
         return;
       }
@@ -1125,7 +1130,14 @@ export function attachWebSocketHandlers(ws: WebSocket, log: Logger): void {
 
       try {
         const claims = verifyAccessToken(msg.payload.accessToken);
-        state.accountId = claims.sub;
+        const account = getAccountById(claims.sub);
+        if (!account) {
+          sendErrorAuth(ws, log, "FORBIDDEN", "Cuenta no encontrada", msg.correlationId);
+          ws.close(4001, "auth failed");
+          return;
+        }
+        state.accountId = account.id;
+        state.accountRole = account.role;
         state.sessionId = randomUUID();
         state.phase = "authenticated";
 
@@ -1165,6 +1177,20 @@ export function attachWebSocketHandlers(ws: WebSocket, log: Logger): void {
     if (state.entityId) {
       clearAllEffects(state.entityId);
       clearSpellCooldowns(state.entityId);
+    }
+    if (state.entityId && state.mapId && state.characterId) {
+      const entry = getPlayerById(state.mapId, state.entityId);
+      if (entry) {
+        saveCharacterRuntime({
+          characterId: state.characterId,
+          classId: entry.classId,
+          hp: entry.hp,
+          maxHp: entry.maxHp,
+          mana: entry.mana,
+          maxMana: entry.maxMana,
+          equippedSpellSlots: entry.equippedSpellSlots,
+        });
+      }
     }
     if (state.entityId && state.mapId) {
       removePlayerFromMap(state.entityId, state.mapId, log);
