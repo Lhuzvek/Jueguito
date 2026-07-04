@@ -1,5 +1,23 @@
 # Changelog
 
+## 2026-07-03 - Corrección del robo de fin de ronda
+### Tipo
+- fix
+- test
+- docs
+
+### Resumen
+- Se corrigió el motor para retirar y descartar las cartas jugadas antes de resolver robos.
+- Draw1 ahora se aplica como robo extra y luego cada jugador realiza su robo normal de fin de ronda.
+- Todos los robos respetan el límite de 5 cartas y el mazo disponible.
+- Se añadieron regresiones para robo normal, Draw1, mano llena, mazo vacío, descarte, historial y daño.
+
+### Impacto en reglas
+Sí. La implementación quedó alineada con la regla canónica ya definida para el fin de ronda.
+
+### Seguridad
+Sin cambios en dependencias o controles de seguridad. Se mantiene la deuda conocida de Next.js y PostCSS.
+
 ## 2026-07-03
 - Se incorporó la infraestructura base de CI/CD con workflows para CI, seguridad y checks de documentación.
 - Se añadieron scripts de lint, typecheck, audit, docs check y formato para preparar quality gates.

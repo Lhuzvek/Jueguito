@@ -29,6 +29,7 @@ Hoy el foco es mantener una base prolija, limpia y escalable para continuar sin 
 - Motor local implementado.
 - UI local implementada.
 - Tests del engine existentes.
+- Robo de fin de ronda corregido y cubierto: descarte, Draw1 extra y robo normal con límite de mano.
 - Build funcionando.
 - Docs check funcionando.
 - Lint y typecheck funcionando.
@@ -42,7 +43,7 @@ Hoy el foco es mantener una base prolija, limpia y escalable para continuar sin 
 - La deuda no bloquea el desarrollo local, pero sí bloquea producción pública hasta resolverse.
 
 ## Estado de checks
-Último resultado conocido:
+Último resultado conocido después de verificar el cambio de robo de fin de ronda:
 - lint: aprobado
 - typecheck: aprobado
 - test: aprobado
@@ -52,13 +53,17 @@ Hoy el foco es mantener una base prolija, limpia y escalable para continuar sin 
 
 ## Tests actuales
 - 2 archivos de tests.
-- 10 tests totales pasaron en la última corrida general.
-- Tests actuales del engine: 7.
+- 13 tests totales pasaron en la última corrida general.
+- Tests actuales del engine: 10.
 
 ### Qué validan los tests del engine
 - daño exacto
 - guard reduciendo daño
 - draw
+- robo normal para ambos jugadores al final de ronda
+- Draw1 como robo extra sin superar el límite de mano
+- descarte de cartas jugadas antes de los robos
+- conservación del historial y del daño durante los robos
 - victoria al finalizar al oponente
 - check de fin por HP 0
 - draw con mazo vacío
@@ -67,7 +72,6 @@ Hoy el foco es mantener una base prolija, limpia y escalable para continuar sin 
 ### Casos faltantes por cubrir
 - carta inválida
 - empate con efectos múltiples
-- draw con mano llena
 - victoria del jugador B
 - mazos cortos y varias rondas
 

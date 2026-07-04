@@ -36,7 +36,33 @@ describe('engine', () => {
     expect(state.players.playerB.hp).toBe(10);
   });
 
-  it('resolveRound_draws_one_card_when_possible', () => {
+  it('resolveRound_draws_one_normal_card_for_each_player_and_keeps_history', () => {
+    const baseMatch = createInitialMatch('A', 'B');
+    const match: MatchState = {
+      ...baseMatch,
+      players: {
+        playerA: { ...baseMatch.players.playerA, hand: ['emberling'], deck: ['sunstep', 'mossback'] },
+        playerB: { ...baseMatch.players.playerB, hand: ['sunstep'], deck: ['reedrunner', 'prismWisp'] },
+      },
+    };
+
+    const state = resolveRound(match, { playerId: 'playerA', cardId: 'emberling' }, { playerId: 'playerB', cardId: 'sunstep' });
+
+    expect(state.players.playerA.hand).toEqual(['sunstep']);
+    expect(state.players.playerB.hand).toEqual(['reedrunner']);
+    expect(state.players.playerA.deck).toEqual(['mossback']);
+    expect(state.players.playerB.deck).toEqual(['prismWisp']);
+    expect(state.history).toHaveLength(1);
+    expect(state.history[0]).toMatchObject({
+      roundNumber: 1,
+      playerAcardId: 'emberling',
+      playerBcardId: 'sunstep',
+      damageToPlayerA: 1,
+      damageToPlayerB: 0,
+    });
+  });
+
+  it('resolveRound_applies_Draw1_before_the_additional_normal_draw', () => {
     const baseMatch = createInitialMatch('A', 'B');
     const match: MatchState = {
       ...baseMatch,
@@ -52,6 +78,47 @@ describe('engine', () => {
     expect(state.history[0].playerBDrewCard).toBe(false);
     expect(state.players.playerA.hand).toEqual(['emberling', 'sunstep']);
     expect(state.players.playerA.hand.length).toBe(2);
+    expect(state.players.playerB.hand).toEqual(['sunstep']);
+  });
+
+  it('resolveRound_never_draws_past_the_hand_limit', () => {
+    const baseMatch = createInitialMatch('A', 'B');
+    const match: MatchState = {
+      ...baseMatch,
+      players: {
+        playerA: {
+          ...baseMatch.players.playerA,
+          hand: ['heatBloom', 'cinderfin', 'sunstep', 'mossback', 'reedrunner'],
+          deck: ['emberling', 'prismWisp'],
+        },
+        playerB: { ...baseMatch.players.playerB, hand: ['emberling'], deck: [] },
+      },
+    };
+
+    const state = resolveRound(match, { playerId: 'playerA', cardId: 'heatBloom' }, { playerId: 'playerB', cardId: 'emberling' });
+
+    expect(state.players.playerA.hand).toEqual(['cinderfin', 'sunstep', 'mossback', 'reedrunner', 'emberling']);
+    expect(state.players.playerA.hand).toHaveLength(5);
+    expect(state.players.playerA.deck).toEqual(['prismWisp']);
+    expect(state.history[0].playerADrewCard).toBe(true);
+  });
+
+  it('resolveRound_discards_played_cards_before_drawing', () => {
+    const baseMatch = createInitialMatch('A', 'B');
+    const match: MatchState = {
+      ...baseMatch,
+      players: {
+        playerA: { ...baseMatch.players.playerA, hand: ['emberling'], deck: ['mossback'] },
+        playerB: { ...baseMatch.players.playerB, hand: ['sunstep'], deck: ['reedrunner'] },
+      },
+    };
+
+    const state = resolveRound(match, { playerId: 'playerA', cardId: 'emberling' }, { playerId: 'playerB', cardId: 'sunstep' });
+
+    expect(state.players.playerA.hand).toEqual(['mossback']);
+    expect(state.players.playerA.discarded).toContain('emberling');
+    expect(state.players.playerB.hand).toEqual(['reedrunner']);
+    expect(state.players.playerB.discarded).toContain('sunstep');
   });
 
   it('resolveRound_sets_winner_when_damage_finishes_the_opponent', () => {

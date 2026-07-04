@@ -24,7 +24,7 @@
 ## Efectos del MVP
 - Win+1: si gana la ronda, suma +1 al daño final infligido
 - Guard1: reduce el daño recibido en 1, mínimo 0
-- Draw1: roba 1 carta si hay espacio y quedan cartas
+- Draw1: roba 1 carta extra antes del robo normal de fin de ronda, si hay espacio y quedan cartas
 - Tie+1: en empate, hace 1 daño al rival
 
 ## Balance del MVP

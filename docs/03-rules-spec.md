@@ -9,7 +9,10 @@
 
 ## Robar cartas
 - Al inicio se reparten 4 cartas
-- Al final de cada ronda, si hay espacio y quedan cartas en el mazo, se roba 1
+- La carta jugada sale de la mano y pasa al descarte antes de cualquier robo
+- Draw1 permite robar 1 carta extra si hay espacio y quedan cartas en el mazo
+- Al final de cada ronda, cada jugador roba 1 carta normal si tiene menos de 5 cartas y quedan cartas en el mazo
+- Cada robo respeta de forma independiente el límite de 5 cartas; con mano llena o mazo vacío no se roba
 
 ## Elección de cartas
 - La elección es simultánea simulada

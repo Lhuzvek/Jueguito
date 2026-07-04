@@ -1,8 +1,8 @@
-import { INITIAL_HAND_SIZE, MAX_HAND_SIZE } from './constants';
+import { INITIAL_HAND_SIZE } from './constants';
 import type { MatchState, PlayerSelection } from './types';
-import { createInitialPlayerState, drawCard, shuffleCards } from './utils';
+import { createInitialPlayerState, shuffleCards } from './utils';
 import { resolveRound as resolveRoundCore } from './rules';
-import { applyPostRoundEffects } from './effects';
+import { applyEndOfRoundDraw, applyPostRoundEffects } from './effects';
 import { CARD_DEFINITIONS } from '@/data/cards';
 
 export function createInitialDeck(): string[] {
@@ -59,9 +59,7 @@ export function resolveRound(match: MatchState, selectionA: PlayerSelection, sel
 
   const roundResolution = resolveRoundCore(match, cardA, cardB);
 
-  const nextState = applyPostRoundEffects(match, roundResolution);
-
-  const players = { ...nextState.players };
+  const players = { ...match.players };
   const playerA = players.playerA;
   const playerB = players.playerB;
 
@@ -79,12 +77,19 @@ export function resolveRound(match: MatchState, selectionA: PlayerSelection, sel
     discarded: [...playerB.discarded, selectionB.cardId],
   };
 
-  const afterDrawPlayerA = roundResolution.playerADrewCard ? drawCard(updatedPlayerA) : updatedPlayerA;
-  const afterDrawPlayerB = roundResolution.playerBDrewCard ? drawCard(updatedPlayerB) : updatedPlayerB;
+  const stateAfterCardsPlayed: MatchState = {
+    ...match,
+    players: {
+      playerA: updatedPlayerA,
+      playerB: updatedPlayerB,
+    },
+  };
+
+  const stateAfterDrawEffects = applyPostRoundEffects(stateAfterCardsPlayed, roundResolution);
 
   const finalPlayers = {
-    playerA: { ...afterDrawPlayerA, hand: afterDrawPlayerA.hand.slice(0, MAX_HAND_SIZE) },
-    playerB: { ...afterDrawPlayerB, hand: afterDrawPlayerB.hand.slice(0, MAX_HAND_SIZE) },
+    playerA: applyEndOfRoundDraw(stateAfterDrawEffects.players.playerA),
+    playerB: applyEndOfRoundDraw(stateAfterDrawEffects.players.playerB),
   };
 
   const winner = finalPlayers.playerA.hp <= 0 ? 'playerB' : finalPlayers.playerB.hp <= 0 ? 'playerA' : null;

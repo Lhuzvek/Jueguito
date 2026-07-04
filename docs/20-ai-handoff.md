@@ -8,6 +8,7 @@ Dejar la base del proyecto preparada para que otra instancia continúe el desarr
 - El motor de juego está separado de la UI y es testeable.
 - Las cartas, elementos, reglas y efectos están centralizados.
 - Los tests del motor ya cubren la lógica base del duelo.
+- El fin de ronda descarta las cartas jugadas, aplica Draw1 como robo extra y luego da un robo normal a cada jugador, siempre respetando mano máxima y mazo disponible.
 - Git fue inicializado y se creó el primer commit base documentado.
 - La base del proyecto quedó documentada, con CI/CD, quality gates, OWASP y handoff para otra IA.
 

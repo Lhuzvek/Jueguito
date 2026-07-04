@@ -11,6 +11,8 @@
 - Vitest
 - Tests puros sin React
 - Validación de lógica de juego independiente de UI
+- Regresiones del orden de fin de ronda: descarte, Draw1 extra y robo normal
+- Cobertura del límite de mano, mazo vacío, historial y conservación del daño al resolver robos
 
 ## Tests de seguridad futuros
 - validación de inputs

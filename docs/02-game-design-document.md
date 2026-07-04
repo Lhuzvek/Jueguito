@@ -7,9 +7,10 @@ Un duelo elemental por rondas donde cada jugador elige una carta, se comparan lo
 1. Ambos jugadores eligen una carta.
 2. Se comparan los valores de combate.
 3. Se aplica daño.
-4. Se resuelven efectos.
-5. Se roba si corresponde.
-6. Se repite hasta que uno quede sin vida.
+4. Las cartas jugadas pasan al descarte.
+5. Se resuelven efectos, incluido el robo extra de Draw1.
+6. Cada jugador realiza el robo normal de fin de ronda si tiene espacio y mazo.
+7. Se repite hasta que uno quede sin vida.
 
 ## Experiencia de juego
 - Partida corta
