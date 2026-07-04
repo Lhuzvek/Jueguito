@@ -17,6 +17,8 @@
 - Cobertura de efectos Tie+1 simultáneos, victoria de ambos jugadores y rondas consecutivas con mazos cortos
 - Test de integridad i18n que recorre las 30 cartas en ES/EN/PT y exige nombre, elemento, tipo, rareza y efecto visibles
 - Regresión explícita de que inglés conserva nombres canónicos mientras español y portugués localizan nombre y elemento
+- 23 tests totales: 18 de juego, 2 de i18n y 3 de contratos/proyección online.
+- Cobertura del mazo quickplay de 16 cartas, privacidad de mano/selección y rechazo de viewers ajenos.
 
 ## Tests de seguridad futuros
 - validación de inputs
@@ -46,6 +48,24 @@ Ninguna implementación online se considera lista sin estos gates y sin resolver
 - Probar que fallar persistencia impide emitir `round_resolved`.
 - Probar rehidratación desde snapshot cuando Broadcast se pierde, duplica o reordena.
 - Probar abuso de anonymous sign-up, rate limits, expiración y limpieza de guests.
+
+`npm run test:online:local` valida con Supabase y Next activos: Auth anonymous, cola FIFO, vistas por jugador, bloqueo RLS directo, viewer ajeno, carta inválida, retry idempotente/conflictivo, resolución server-side y Broadcast privado para ambos guests.
+
+El smoke es exclusivo para entornos de prueba: exige service role y limpia `quickplay_queue` al comenzar para evitar interferencia de sesiones residuales. Nunca debe ejecutarse contra producción.
+
+`npm run supabase:lint` también pasa sin errores de schema en el stack local.
+
+## Validación del rebuild visual
+- Smoke headless con dos navegadores reales hasta el tablero quickplay.
+- Capturas inspeccionadas en viewport desktop 1440×1000 y mobile 390×844.
+- Overlay verificado: apertura por carta, foco inicial y cierre con Esc.
+- Drawer de historial verificado en mobile.
+- Drag/drop sintético sobre DOM verificado contra API real: la selección queda privada y el jugador pasa a espera.
+- `prefers-reduced-motion` reduce animaciones y transiciones globalmente.
+
+Esta cobertura fue ejecutada manualmente durante el rebuild; queda como deuda convertirla en tests browser-level versionados en CI.
+
+Siguen pendientes pruebas de carga/concurrencia alta, navegador automatizado, pérdida/reordenamiento de eventos y ambiente remoto; bloquean declarar el online listo para producción.
 
 ## Tests de CI
 - pipeline debe ejecutar lint, typecheck, tests y build

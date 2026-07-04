@@ -1,7 +1,7 @@
 # 09. Realtime Architecture
 
 ## Estado
-Supabase Realtime fue elegido, pero no está configurado. No existen canales, backend, persistencia ni salas implementadas.
+La migración crea Broadcast privado por jugador y su política RLS. El cliente se suscribe a `player:{playerId}` y rehidrata por API. Dos guests locales recibieron de forma independiente el evento de ronda en el smoke test.
 
 ## Proveedor aprobado
 - Broadcast privado para eventos explícitos y filtrados.
@@ -10,28 +10,19 @@ Supabase Realtime fue elegido, pero no está configurado. No existen canales, ba
 - PostgreSQL/snapshots para rehidratación ante duda o gap.
 - No usar Postgres Changes sobre tablas privadas completas.
 
-## Topología futura de canales
+## Topología mínima de quickplay
 
 ```text
-room:{roomId} -> lobby privado y presencia previa al match
-match:{matchId} -> eventos públicos para participantes autorizados
-player:{playerId} -> información privada del jugador autorizado
+player:{playerId} -> notificación privada de match/round actualizados
 ```
 
-- `room:{roomId}` solo acepta miembros de la sala y publica cambios de lobby, nunca manos.
-- `match:{matchId}` publica estado compartido: HP, conteos, readiness sin identidad de carta, revelaciones y resultados.
-- `player:{playerId}` publica mano propia, selección confirmada, acciones disponibles, errores privados y reconexión propia.
+- El Broadcast contiene solo `matchId` y `stateVersion`; nunca manos ni selecciones.
+- El cliente recupera `PublicMatchView + PrivatePlayerView` desde API después de cada aviso.
+- Polling de cola cada dos segundos sirve como fallback si se pierde el evento efímero.
 - Suscribirse a cualquier canal exige autorización server-side; conocer un ID no concede acceso.
 - Si el proveedor no soporta canales privados suficientes, el servidor debe producir payloads individualizados por conexión.
 
-## Flujo futuro de sala privada
-1. El creador solicita una sala y recibe `roomId` más credencial de participación temporal.
-2. El segundo jugador solicita unirse; el servidor valida capacidad, estado e identidad invitada.
-3. Cada jugador confirma `player_ready` en el lobby.
-4. El servidor crea el match autoritativo y vincula exactamente dos participantes.
-5. Se publica `match_started` en el canal de sala con el `matchId`, sin estado privado.
-6. Cada jugador recibe `private_hand_dealt` únicamente en su canal privado.
-7. Los clientes dejan el lobby operativo y consumen snapshot público más snapshot privado propio.
+No hay canales de room ni lobby en este sprint.
 
 ## Flujo futuro de selección simultánea
 1. El cliente envía intención de seleccionar `cardInstanceId`, `matchId`, `roundNumber` e `idempotencyKey`.

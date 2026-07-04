@@ -34,7 +34,7 @@ export function ResultScreen({ winnerName, roundsPlayed, finalRound, onRevancha,
           <div className="mt-4 overflow-x-auto pb-2">
             <div className="mx-auto flex min-w-[23rem] items-center justify-center gap-4">
               {finalCardA && <GameCard card={finalCardA} />}
-              <div className="rounded-full border border-white/10 bg-slate-950 px-3 py-2 text-xs font-black text-slate-500">VS</div>
+              <div className="rounded-full border border-white/10 bg-slate-950 px-3 py-2 text-xs font-black text-slate-500">{t('common.vs')}</div>
               {finalCardB && <GameCard card={finalCardB} />}
             </div>
           </div>

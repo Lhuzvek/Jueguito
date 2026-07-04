@@ -1,7 +1,7 @@
 # 11. API Contracts
 
 ## Estado
-Contratos conceptuales para Route Handlers server-authoritative en Vercel. No hay endpoints ni schemas implementados.
+Contratos TypeScript y Route Handlers mínimos implementados. La validación usa checks explícitos; schemas declarativos quedan como deuda antes de ampliar la API.
 
 ## Principios
 - JSON tipado y validado server-side.
@@ -58,21 +58,18 @@ type PrivatePlayerView = {
 
 `PublicRevealedCard`, `PublicRoundHistory`, `CardInstance`, `PlayerAction` y `PrivateActionError` deberán definirse como schemas antes de implementar.
 
-## Endpoints futuros mínimos
-- `POST /api/rooms`: crear sala privada.
-- `POST /api/rooms/:roomId/join`: unirse con credencial/invitación.
-- `POST /api/rooms/:roomId/ready`: confirmar readiness.
-- `GET /api/matches/:matchId/view`: obtener `PublicMatchView` autorizada.
-- `GET /api/matches/:matchId/private-view`: obtener `PrivatePlayerView` propia.
-- `POST /api/matches/:matchId/selections`: enviar intención de carta.
-- `POST /api/matches/:matchId/rematch`: solicitar revancha.
+## Endpoints implementados
+- `POST /api/quickplay` `{ nickname }`: encola o devuelve `{ status, matchId }`.
+- `DELETE /api/quickplay`: abandona la espera.
+- `GET /api/matches/:matchId`: devuelve en un solo envelope la vista pública y únicamente la privada del solicitante.
+- `POST /api/matches/:matchId/select`: acepta `SelectCardIntent` y devuelve snapshot actualizado.
 
 ## Intención de selección
 
 ```ts
 type SelectCardIntent = {
-  roundNumber: number;
-  cardInstanceId: string;
+  cardId: string;
+  expectedStateVersion: number;
   idempotencyKey: string;
 };
 ```
@@ -80,13 +77,9 @@ type SelectCardIntent = {
 El `playerId` se obtiene de la sesión autorizada y no se confía en uno enviado por el body.
 
 ## Respuesta de selección
-- Éxito: acknowledgement privado con `accepted`, `roundNumber`, `stateVersion` e `idempotencyKey`.
+- Éxito: snapshot allowlisted actualizado; si fue la segunda selección, la respuesta ya deriva del engine y snapshot persistido.
 - Error: código privado estable como `CARD_NOT_IN_HAND`, `ROUND_NOT_ACCEPTING_SELECTION`, `MATCH_ACCESS_DENIED` o `STALE_STATE`.
 - Nunca incluye selección, mano o error privado del rival.
 
-## Flujo de lectura inicial y reconexión
-1. Obtener `PublicMatchView`.
-2. Obtener `PrivatePlayerView` propia.
-3. Verificar que ambas comparten `matchId`, `roundNumber` y `stateVersion`.
-4. Suscribirse a canales autorizados.
-5. Repetir snapshots si hay gap de versión.
+## Autorización
+Todos los endpoints exigen Bearer JWT de Supabase Auth y derivan `playerId` con `auth.getUser(token)`. La service role se usa solo dentro del runtime server-side.

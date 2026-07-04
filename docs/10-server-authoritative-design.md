@@ -1,7 +1,7 @@
 # 10. Server Authoritative Design
 
 ## Estado
-Diseño aprobado con Route Handlers de Next.js/Vercel y Supabase PostgreSQL; todavía no implementado.
+Primer corte implementado en Route Handlers y migración Supabase, validado end-to-end contra Supabase local. Sigue pendiente configurar y endurecer un ambiente remoto.
 
 ## Principio
 El servidor será la única fuente de verdad del match. El cliente enviará intenciones y presentará vistas autorizadas; nunca decidirá resultados.
@@ -29,6 +29,8 @@ El servidor será la única fuente de verdad del match. El cliente enviará inte
 8. Cuando ambas selecciones existen, resolver daño, efectos, robos y victoria en el servidor.
 9. Persistir evento autoritativo y snapshot versionado antes de notificar éxito público.
 10. Proyectar y emitir vistas pública/privadas filtradas.
+
+La implementación usa RPCs para registrar/reclamar y ejecuta `resolveRound` exclusivamente dentro del Route Handler. El navegador no importa el engine en el flujo quickplay.
 
 ## Estado de ronda futuro
 - `waiting_for_players`

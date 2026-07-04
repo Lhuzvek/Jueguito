@@ -1,0 +1,1 @@
+-- Quickplay uses the TypeScript card catalog and requires no seed data.

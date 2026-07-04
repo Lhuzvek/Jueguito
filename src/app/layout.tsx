@@ -5,7 +5,7 @@ import { I18nProvider } from '@/lib/i18n/useI18n';
 
 export const metadata: Metadata = {
   title: 'Veyra Clash MVP',
-  description: 'Prototipo local de duelo 1v1',
+  description: 'Duelo elemental 1v1 con quickplay online',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

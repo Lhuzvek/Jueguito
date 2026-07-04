@@ -79,6 +79,8 @@ Aplicar límites para acciones costosas como crear sala, entrar a una sala, envi
 - No otorgar al cliente escritura directa sobre estado canónico, resultados o snapshots.
 - Aplicar CAPTCHA/Turnstile, rate limiting y limpieza programada para evitar abuso de guest users.
 - Preferir Broadcast privado con payload explícito; prohibir Postgres Changes sobre tablas que contengan manos, selecciones o snapshots internos.
+- El schema quickplay deja tablas canónicas sin políticas cliente; solo Route Handlers con service role acceden después de validar el JWT guest.
+- La proyección está cubierta por una regresión que impide serializar mano/selección rival y nombres de campos privados prohibidos.
 
 ## Threat cases mínimos para pruebas
 - Acceso a room/match ajeno y suscripción a `player:{otroPlayerId}`

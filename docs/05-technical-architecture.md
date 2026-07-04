@@ -6,7 +6,7 @@
 - Tailwind CSS
 - Vitest para pruebas
 
-## Stack aprobado para Fase 3 online
+## Stack de Fase 3 online
 - Next.js en Vercel para frontend y Route Handlers server-authoritative
 - Supabase PostgreSQL como fuente de verdad y almacenamiento de snapshots/eventos
 - Supabase Auth anonymous para sesiones guest temporales
@@ -14,7 +14,23 @@
 - RLS para autorización de datos y suscripciones
 - `stateVersion`, restricciones únicas e `idempotencyKey` para concurrencia
 
-La decisión está aceptada en ADR-012, pero todavía no está implementada ni configurada.
+ADR-012 define el stack. El primer corte de quickplay incluye SDK, CLI/config local, migración, Route Handlers, contratos y UI. El flujo fue validado end-to-end en Supabase local; un ambiente remoto todavía requiere configuración y migración propias.
+
+## Flujo implementado de quickplay
+- `src/lib/online`: contrato de vistas, mazo de 16 cartas, proyecciones allowlisted y servicio autoritativo.
+- `src/app/api/quickplay`: alta/cancelación en cola FIFO.
+- `src/app/api/matches/[matchId]`: snapshot combinado público + privado propio.
+- `src/app/api/matches/[matchId]/select`: intención idempotente y resolución mediante engine server-side.
+- `supabase/migrations`: schema, RLS cerrado, RPCs transaccionales y Broadcast privado.
+- La portada usa Auth anonymous y quickplay; `/game` conserva temporalmente el QA local.
+
+## Arquitectura de presentación del duelo
+- `GameCard` concentra marco premium, identidad elemental, estados de selección/drag/reveal y dorso reutilizable sin assets externos.
+- `CardDetailOverlay` gestiona inspección accesible, cierre exterior/Esc y fallback de selección para touch/teclado.
+- `Battlefield` presenta drop zone y fases visuales `prepared`, `reveal`, `impact`, `settled` sin calcular resultados.
+- `OnlineDuelBoard` difiere únicamente la presentación de HP hasta `impact`; el snapshot recibido permanece intacto.
+- `RoundHistory` funciona como timeline lateral y drawer mobile con detalle por hover/click.
+- `ElementalBackdrop` y estilos en `globals.css` generan identidad mediante gradientes, glows y grietas CSS, sin assets ni dependencias de animación.
 
 ## Arquitectura del MVP
 - UI en App Router para landing, ingreso de nicknames y tablero de duelo

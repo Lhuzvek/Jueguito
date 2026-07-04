@@ -40,7 +40,7 @@ export function PlayerZone({ player, cards, role, hasPreparedCard, disabled, onS
           <div className={`grid h-9 w-9 shrink-0 place-items-center rounded-full border text-xs font-black ${isLocal ? 'border-cyan-300/30 bg-cyan-300/10 text-cyan-100' : 'border-violet-300/30 bg-violet-300/10 text-violet-100'}`}>{player.name.slice(0, 2).toUpperCase()}</div>
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2"><h2 className="truncate text-base font-black text-white">{player.name}</h2><span className="rounded-full bg-white/[0.05] px-2 py-0.5 text-[8px] font-bold uppercase tracking-wider text-slate-500">{t(isLocal ? 'player.local' : 'player.opponent')}</span></div>
-            <div className="mt-1 flex items-center gap-2"><span className="text-[11px] font-bold text-white">{player.hp}/{INITIAL_HP} HP</span><div className="h-1.5 w-24 overflow-hidden rounded-full bg-slate-800"><div className={`h-full rounded-full transition-all duration-500 ${isLocal ? 'bg-cyan-300' : 'bg-violet-300'}`} style={{ width: `${hpPercentage}%` }} /></div></div>
+            <div className="mt-1 flex items-center gap-2"><span className="text-[11px] font-bold text-white">{player.hp}/{INITIAL_HP} {t('common.hp')}</span><div className="h-1.5 w-24 overflow-hidden rounded-full bg-slate-800"><div className={`h-full rounded-full transition-all duration-500 ${isLocal ? 'bg-cyan-300' : 'bg-violet-300'}`} style={{ width: `${hpPercentage}%` }} /></div></div>
           </div>
         </div>
 

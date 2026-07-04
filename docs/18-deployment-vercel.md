@@ -47,3 +47,12 @@
 - deuda crítica Next.js/PostCSS resuelta antes de preview público o producción
 - migraciones, RLS y tests negativos aprobados
 - variables públicas/privadas auditadas por ambiente
+- Auth anonymous habilitado en Supabase y controles antiabuso configurados
+- migración `202607040001_quickplay.sql` aplicada y verificada
+- canales privados de Realtime habilitados y política `realtime.messages` probada con dos guests
+
+## Desarrollo local verificado
+- `supabase start` levanta PostgreSQL, Auth anonymous y Realtime con `supabase/config.toml`.
+- `supabase db reset` aplica migraciones y seed vacío.
+- Con Next ejecutándose con las credenciales locales en variables de proceso, `npm run test:online:local` valida el flujo completo.
+- Las claves que imprime la CLI son exclusivas del stack local y no deben copiarse al repositorio ni reutilizarse en producción.

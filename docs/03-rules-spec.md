@@ -1,9 +1,10 @@
 # 03. Rules Specification
 
 ## Regla base
-- Dos jugadores locales
+- Dos jugadores
 - 10 HP por jugador
-- 20 cartas por mazo
+- Prototipo local de QA: 20 cartas por mazo
+- Quickplay online: mazo base fijo de 16 cartas, idéntico en composición y mezclado por separado para cada jugador
 - 4 cartas iniciales
 - Máximo 5 cartas en mano
 
@@ -15,8 +16,9 @@
 - Cada robo respeta de forma independiente el límite de 5 cartas; con mano llena o mazo vacío no se roba
 
 ## Elección de cartas
-- La elección es simultánea simulada
+- La elección es simultánea; en quickplay cada selección permanece privada hasta que ambas existen
 - Cada jugador elige una carta de su mano
+- El servidor valida propiedad y resuelve la ronda; el cliente solo envía la intención
 
 ## Resolución de ronda
 1. Calcular valorCombate = poderBase + bonusElemento

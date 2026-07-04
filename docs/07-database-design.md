@@ -1,7 +1,7 @@
 # 07. Database Design
 
 ## Estado
-Supabase PostgreSQL fue elegido para Fase 3, pero no hay proyecto configurado, schema, migraciones ni datos persistidos.
+La migración `202607040001_quickplay.sql` define el schema mínimo y fue aplicada con `supabase db reset` en el entorno local. Tablas, RLS, funciones y política Realtime fueron verificadas directamente en PostgreSQL.
 
 ## Fuente de verdad
 - PostgreSQL y sus snapshots versionados serán la fuente de verdad.
@@ -9,29 +9,18 @@ Supabase PostgreSQL fue elegido para Fase 3, pero no hay proyecto configurado, s
 - El cliente nunca escribirá resultados, HP, efectos o snapshots directamente.
 - Los Route Handlers server-authoritative validarán intenciones y ejecutarán el motor.
 
-## Tablas candidatas para diseñar
-- `guest_profiles`: vínculo con `auth.users`, nickname, estado y timestamps.
-- `rooms`: código/invitación, host, estado, capacidad y expiración.
-- `room_members`: pertenencia, rol, readiness y conexión.
-- `matches`: estado, ronda, ganador, `state_version` y timestamps.
-- `match_players`: asiento, HP, conteos y pertenencia al match.
-- `card_instances`: definición de carta, propietario, zona y posición.
-- `round_selections`: selección privada por jugador, ronda e idempotencia.
-- `round_results`: información pública de rondas resueltas.
-- `match_events`: event log append-only autorizado.
-- `match_snapshots`: snapshot interno versionado para recuperación.
-- `idempotency_records`: resultado estable de mutaciones reintentadas.
+## Tablas del sprint
+- `quickplay_queue`: jugador guest, nickname y orden FIFO.
+- `matches`: snapshot JSONB privado, estado, ronda, `state_version` y lease de resolución.
+- `match_players`: exactamente dos membresías/asientos por partida creada.
+- `match_selections`: carta privada por jugador/ronda e `idempotency_key` único.
+- `match_events`: evento persistido, versión, payload público mínimo y destinatarios privados.
 
-Esta lista no constituye una migración final. Nombres, columnas, retención y normalización deben aprobarse antes de crear schema.
-
-## Constraints e índices obligatorios a diseñar
-- Unicidad de `room_members(room_id, guest_profile_id)`.
-- Unicidad de asiento por match y máximo de dos jugadores.
-- Unicidad de `round_selections(match_id, round_number, player_id)`.
-- Unicidad de `idempotency_records(actor_id, idempotency_key)`.
-- Unicidad de `match_snapshots(match_id, state_version)`.
-- Compare-and-swap sobre `matches.state_version` para evitar doble resolución.
-- Índices por membresía, estado/expiración, match/ronda y versión.
+## Concurrencia implementada
+- `join_quickplay` usa advisory transaction lock y `FOR UPDATE SKIP LOCKED` para reclamar el primer rival.
+- Unicidad de asiento, selección por jugador/ronda e idempotency key.
+- `claim_round_resolution` concede un lease único con recuperación tras 30 segundos.
+- `complete_round_resolution` exige versión/ronda esperadas y persiste snapshot + evento antes del Broadcast.
 
 ## RLS y acceso
 - Anonymous users de Supabase Auth usan identidad autenticada temporal.
@@ -48,4 +37,4 @@ Esta lista no constituye una migración final. Nombres, columnas, retención y n
 5. PostgreSQL persiste resultado, evento y snapshot versionado.
 6. Solo después se publica Broadcast privado explícito y filtrado.
 
-No usar Postgres Changes sobre tablas privadas completas.
+No usar Postgres Changes sobre tablas privadas completas. Todas las tablas canónicas tienen RLS habilitado y ninguna política de lectura cliente.

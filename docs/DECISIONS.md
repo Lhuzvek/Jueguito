@@ -124,7 +124,7 @@ Usar Supabase como proveedor principal para Fase 3 online:
 ## ADR-013 - Unificar la experiencia local y online por perspectiva de jugador
 
 ### Estado
-Aceptada como dirección; no implementada.
+Aceptada e implementada en la UI quickplay.
 
 ### Contexto
 La UI local actual permite controlar ambos jugadores y mostrar ambas manos porque nació como herramienta de QA. Esa interacción no representa el duelo final y duplicarla junto a una UI online aumentaría drift y costo de mantenimiento.
@@ -159,3 +159,20 @@ El reveal debe ser el clímax de cada ronda, pero animar la resolución en clien
 - La UI necesitará un state machine de presentación separado del estado canónico.
 - Reconexión, refresh o animación interrumpida convergerán al snapshot autoritativo.
 - El transporte y el motor no dependerán de tiempos de animación.
+- La implementación usa fases puramente visuales y difiere el HP mostrado hasta impacto; no muta ni recalcula el snapshot.
+
+## ADR-015 - Priorizar quickplay online sobre salas y Mock intermedio
+
+### Estado
+Aceptada e implementada parcialmente.
+
+### Decisión
+- Priorizar guest → cola FIFO → match 1v1 sobre lobby, códigos de sala y matchmaking avanzado.
+- Implementar directamente `SupabaseMatchService` detrás de Route Handlers, manteniendo contratos/proyecciones separados del motor.
+- Usar snapshot JSONB privado como fuente de verdad inicial y Broadcast privado solo como invalidación para rehidratar por API.
+- Usar un mazo base online de 16 cartas, mezclado independientemente por jugador.
+
+### Consecuencias
+- Reduce tiempo hasta el primer duelo online y elimina UI de lobby no esencial.
+- Posterga `InMemoryMatchService`, salas privadas, timer, PASS y reconexión avanzada.
+- Exige probar migración, RLS, RPC y realtime en Supabase antes de afirmar operación end-to-end.

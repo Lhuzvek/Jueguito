@@ -32,6 +32,11 @@
 - No se agregan reglas persistentes complejas
 - El rango de poder y efectos se mantiene legible
 
+## Mazo base de quickplay
+- Cada jugador usa las mismas 16 definiciones: `emberling`, `cinderfin`, `heatBloom`, `emberCoil`, `sunstep`, `reedrunner`, `rainroot`, `siltBurst`, `tideLens`, `driftVeil`, `zephyrSprite`, `windVane`, `gustSlice`, `skyThread`, `driftSigil` y `mossback`.
+- La composición es idéntica, pero el servidor mezcla cada copia de forma independiente antes de repartir cuatro cartas.
+- Los IDs permanecen canónicos; la traducción es exclusivamente visual.
+
 ## Lista exacta de cartas del MVP
 
 | Nombre | Elemento | Tipo | Poder base | Efecto | Rareza |

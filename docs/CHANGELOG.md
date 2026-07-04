@@ -1,5 +1,54 @@
 # Changelog
 
+## 2026-07-04 - Rebuild elemental de la UI del duelo
+### Tipo
+- feat
+- ui
+- ux
+- accessibility
+- docs
+
+### Resumen
+- Se reconstruyó el tablero quickplay con superficie oscura procedural, grietas elementales, glows y jerarquía de duelo.
+- `GameCard` ahora usa marco premium, identidad por elemento y estados normal, hover, seleccionada, disabled, dragging y revealed.
+- Click abre un overlay ampliado con cierre exterior/Esc; overlay y botón conservan fallback accesible.
+- Drag & drop hacia el centro envía la intención de carta sin exponer ni permitir cartas rivales.
+- El reveal presenta preparación, revelación, impacto/HP y resultado sin recalcular el snapshot del servidor.
+- El historial es un timeline lateral con detalles y drawer mobile; victoria/derrota reciben VFX CSS propios.
+- Todos los textos nuevos están localizados en ES/EN/PT y `prefers-reduced-motion` sigue respetado.
+
+### Validación
+- Quickplay local completo continuó pasando con dos guests.
+- Se validaron desktop, mobile, modal/Esc, drawer e interacción drag/drop en Chromium headless.
+
+### Impacto en reglas y seguridad
+- Ninguno. Motor, daño, efectos, privacidad y autoridad server-side permanecen intactos.
+
+## 2026-07-04 - Primer flujo online de quickplay
+### Tipo
+- feat
+- online
+- database
+- security
+- docs
+
+### Resumen
+- La portada inicia sesión guest, encola al jugador y lo empareja FIFO con el primer rival disponible.
+- Se añadieron vistas pública/privada, mazo base de 16 cartas, shuffle independiente y UI que solo recibe la mano propia.
+- Route Handlers autentican intenciones, PostgreSQL guarda selecciones privadas y un lease evita doble resolución.
+- El engine se ejecuta server-side; snapshot/evento se persisten antes del Broadcast privado.
+- Realtime invalida estado y el cliente rehidrata por API, con polling de cola como respaldo.
+
+### Infraestructura
+- Se agregaron SDK/CLI oficiales de Supabase, configuración local y la migración `202607040001_quickplay.sql`.
+- No se agregaron secretos ni se configuró un proyecto Supabase real.
+
+### Estado
+- Migración aplicada y flujo validado en Supabase local con dos sesiones guest reales.
+- El smoke reproducible cubre RLS, viewer ajeno, carta inválida, idempotencia, resolución y Broadcast privado.
+- Falta QA browser-level, carga/concurrencia alta y ambiente remoto antes de preview público.
+- Timer, PASS, salas privadas, ranked, chat, deckbuilder, replay y spectator permanecen fuera de alcance.
+
 ## 2026-07-04 - Filosofía canónica de producto y duelo
 ### Tipo
 - docs

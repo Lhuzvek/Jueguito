@@ -12,8 +12,12 @@ export function createInitialDeck(): string[] {
 
 export function createInitialMatch(playerAName: string, playerBName: string): MatchState {
   const deck = createInitialDeck();
-  const playerA = createInitialPlayerState('playerA', playerAName, deck);
-  const playerB = createInitialPlayerState('playerB', playerBName, deck);
+  return createMatchFromDecks(playerAName, playerBName, deck, deck);
+}
+
+export function createMatchFromDecks(playerAName: string, playerBName: string, playerADeck: string[], playerBDeck: string[]): MatchState {
+  const playerA = createInitialPlayerState('playerA', playerAName, playerADeck);
+  const playerB = createInitialPlayerState('playerB', playerBName, playerBDeck);
 
   const preparedPlayerA = Array.from({ length: INITIAL_HAND_SIZE }, (_, index) => {
     const next = playerA.deck[index];

@@ -37,6 +37,15 @@ Dejar la base del proyecto preparada para que otra instancia continúe el desarr
 - ADR-013 reemplaza la dirección futura del modo local compartido: deberá ofrecer perspectiva A/B contra bot simple usando la misma UI y `MatchService` del online.
 - ADR-014 separa el resultado autoritativo de su secuencia visual; el cliente anima reveal → efectos → HP → robos sin calcular nada.
 - PASS y timeout→PASS son exploraciones no implementadas. Los contratos deben ser extensibles, pero no deben declarar esa regla anticipadamente.
+- ADR-015 cambia la prioridad hacia quickplay: guest, cola FIFO y primer rival disponible; salas privadas y Mock intermedio quedan postergados.
+- Existe un primer corte de código online con SDK Supabase, migración, Route Handlers, proyecciones, UI de mano propia y resolución server-side.
+- El stack local fue levantado y el smoke test pasó con dos guests, RLS directo bloqueado, RPCs, idempotencia, resolución y Broadcast privado.
+- Falta QA visual/browser automatizado, carga/concurrencia alta y repetir el flujo en un ambiente remoto controlado.
+- Quickplay usa un mazo base de 16 cartas por jugador, con shuffle independiente; el QA local conserva su perfil histórico de 20.
+- La UI quickplay fue reconstruida con identidad elemental procedural: tablero oscuro, cartas premium, grietas/glows, timeline y responsive.
+- Click abre detalle accesible; drag/drop envía la carta al centro y overlay+botón mantiene fallback touch/teclado.
+- El reveal usa fases `prepared → reveal → impact → settled`; HP visual cambia en impacto, siempre desde el resultado server-authoritative.
+- Desktop/mobile, modal, drawer y drag/drop se validaron en navegadores headless; falta convertir esa validación en suite browser-level de CI.
 
 ## Qué está definido y no debe cambiar sin revisión
 - Reglas del duelo 1v1
@@ -86,7 +95,7 @@ Dejar la base del proyecto preparada para que otra instancia continúe el desarr
 - Mantener dos UIs divergentes para local y online en vez de una vista por jugador sobre `MatchService`.
 
 ## Puntos de continuidad recomendados
-- Próximo paso aprobado: Sprint 1, definir contratos compartidos online sin implementación; después vendrán MatchService en memoria, lobby local y recién entonces Supabase.
+- Próximo paso: automatización browser-level, auditoría de accesibilidad y QA tablet/mobile horizontal antes de desplegar un ambiente remoto.
 - Mantener todos los cálculos y resultados exclusivamente en el motor; los componentes solo presentan su estado.
 - Mantener documentada la separación futura entre `PublicMatchView` y `PrivatePlayerView`; no implementarla sin aprobación de la fase online.
 - Mantener `stateVersion`, idempotencia y proyecciones filtradas como requisitos obligatorios de cualquier implementación futura.

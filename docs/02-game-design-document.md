@@ -75,17 +75,17 @@ Un duelo elemental por rondas donde cada jugador elige una carta, se comparan lo
 - La vista online se construirá a partir de información filtrada por jugador; el cliente no recibirá la mano ni la selección privada del rival
 
 ## Objetivos futuros de interacción y presentación
-- Click o activación por teclado sobre una carta abrirá una vista ampliada con toda su información
-- Jugar una carta podrá hacerse mediante drag & drop hacia una zona válida, con feedback visible antes de confirmar
-- La interacción tendrá una alternativa accesible sin drag para teclado, touch asistido y usuarios con movilidad reducida
-- El historial definitivo ocupará un panel lateral izquierdo compacto en desktop; hover, focus o tap revelarán el detalle completo
-- En mobile horizontal se priorizarán tablero y mano; en vertical el historial podrá abrirse desde un botón y no ocupar espacio permanente
+- Click o activación por teclado sobre una carta abre una vista ampliada con toda su información; se cierra con botón, Esc o click exterior
+- En quickplay, una carta puede arrastrarse a la zona central para enviarla, con highlight de destino y feedback de arrastre
+- Touch y teclado conservan alternativa sin drag mediante overlay, preparación y botón de confirmación
+- El historial ocupa un panel lateral compacto en desktop; hover, focus o tap revelan el detalle completo
+- En mobile el historial se abre como drawer desde un botón flotante para priorizar tablero y mano
 - Los efectos deberán comunicar con extrema claridad qué ocurrió, a quién afectó y qué valores cambiaron
-- Victoria, derrota y resolución podrán incorporar animaciones/VFX originales respetando movimiento reducido
-- El reveal seguirá una secuencia perceptible: cartas al centro → revelación → efectos → HP → robos → siguiente ronda
+- Victoria, derrota y resolución incorporan una primera capa de animaciones/VFX CSS originales respetando movimiento reducido
+- El reveal implementa una secuencia perceptible: preparación → revelación → impacto/HP → resultado → siguiente ronda
 - La duración y el feedback podrán acelerarse o reducirse por accesibilidad sin alterar el resultado autoritativo
 
-Estos objetivos no están implementados y deberán dividirse en tareas pequeñas con criterios de accesibilidad, responsive y tests propios.
+La presentación está implementada en quickplay; partículas avanzadas, audio y automatización visual continúan fuera del alcance actual.
 
 ## Timer y PASS — Exploración, no regla vigente
 - Un timer futuro será autoritativo en servidor; el cliente solo presentará tiempo/estado recibido

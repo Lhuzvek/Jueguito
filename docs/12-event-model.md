@@ -1,7 +1,7 @@
 # 12. Event Model
 
 ## Estado
-Taxonomía futura para Supabase Realtime Broadcast privado; ningún evento está implementado.
+El sprint persiste y emite `match_started`, `round_resolved` y `match_finished`. El resto continúa como taxonomía futura.
 
 ## Envelope común
 
@@ -61,6 +61,7 @@ Los eventos privados agregan destinatario server-side; no se confía en un `play
 - Los eventos se persisten antes de emitir Broadcast.
 - Presence comunica conectividad efímera y no reemplaza `stateVersion` ni snapshots.
 - No se suscriben clientes a Postgres Changes de tablas privadas completas.
+- El trigger de quickplay envía a cada `player:{playerId}` únicamente `matchId` y `stateVersion`; el payload completo se obtiene por API.
 
 ## Orden feliz esperado
 `room_created` → `player_joined` → `player_ready` → `match_started` → `private_hand_dealt` → `card_selected_ack` → `both_players_selected` → `round_revealed` → `round_resolved` → `match_finished`.
