@@ -1,5 +1,85 @@
 # Changelog
 
+## 2026-07-03 - Compactación del battlefield local
+### Tipo
+- style
+- ui
+- docs
+
+### Resumen
+- Se redujeron las alturas y anchos de cartas, zonas de jugador y campo central para mejorar el uso en desktop.
+- Las manos mantienen scroll horizontal y ocupan menos altura.
+- El historial ahora es plegable y solo usa columna lateral en pantallas muy anchas; en el resto fluye debajo del tablero.
+- Se amplió el ancho máximo útil de la mesa y se redujo overflow innecesario en mobile.
+
+### Impacto en reglas
+No. Es un ajuste exclusivamente visual del modo local de QA.
+
+## 2026-07-03 - Tablero local con preparación y revelación
+### Tipo
+- feat
+- ui
+- docs
+
+### Resumen
+- Se reorganizó la mesa local con rival arriba, campo central y jugador local abajo.
+- Se añadieron cartas verticales reutilizables, pilas visuales de mazo/descarte y manos horizontales responsive.
+- Las selecciones se representan como cartas preparadas boca abajo y se revelan juntas al resolver la ronda.
+- El centro muestra el cálculo entregado por el motor: poder, bonus, valor, efecto y daño.
+- Se incorporaron animaciones ligeras de preparación/revelación y soporte para movimiento reducido.
+- Se documentaron 2–3 cartas simultáneas, apoyos, preparación y combos únicamente como exploraciones futuras.
+
+### Impacto en reglas
+No. Se mantiene una carta por jugador y toda resolución continúa en el motor puro.
+
+### Seguridad y privacidad
+El ocultamiento visual solo simula el flujo en QA local. La privacidad online futura continúa dependiendo de vistas filtradas server-side.
+
+## 2026-07-03 - Separación entre UI local y vistas online
+### Tipo
+- docs
+- architecture
+- security
+
+### Resumen
+- Se aclaró que la UI local de Fase 2 es una herramienta de testing y QA en una sola máquina, no la experiencia online final.
+- Se definió conceptualmente la separación futura entre `PublicMatchView` y `PrivatePlayerView`.
+- Se documentaron eventos, canales y snapshots públicos del match y privados por jugador.
+- Se estableció que manos y selecciones pendientes deben filtrarse server-side y nunca enviarse al cliente rival.
+- Se reforzaron las reglas anti-cheat y de logging para evitar fugas de información antes de la revelación.
+
+### Decisión
+- ADR-010 registra la separación obligatoria entre el prototipo local con estado completo y las futuras vistas online autorizadas por jugador.
+
+### Implementación
+- Solo documentación. No se añadió realtime, backend, persistencia, autenticación ni código online.
+
+### Impacto en reglas
+No.
+
+## 2026-07-03 - Inicio de Fase 2 UI local
+### Tipo
+- feat
+- ui
+- docs
+
+### Resumen
+- Se renovó el tablero local con jerarquía visual responsive y estado claro de ronda.
+- Las manos muestran elemento, rareza, poder, efecto y selección activa de cada carta.
+- Se añadieron indicadores visuales de HP, mazo, mano, descarte y preparación por jugador.
+- El resultado muestra poder base, bonus elemental, valor de combate, efecto aplicado y daño recibido.
+- Se mejoraron el historial, la pantalla de victoria, la revancha y el feedback al avanzar de ronda.
+- Los componentes consumen resultados del motor sin duplicar ni modificar sus reglas.
+
+### Impacto en reglas
+No.
+
+### Tests
+No se añadieron tests de componentes porque el proyecto no dispone todavía de entorno DOM ni librería de testing React. Se conserva la suite pura del motor y se valida la UI con lint, typecheck y build.
+
+### Seguridad
+Sin cambios en dependencias. Se mantiene la deuda conocida de Next.js y PostCSS.
+
 ## 2026-07-03 - Cobertura de victoria del jugador A
 ### Tipo
 - test

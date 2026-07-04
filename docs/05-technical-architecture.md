@@ -25,6 +25,40 @@
 - Reglas del juego en funciones puras
 - Preparación para escalado a partidas online sin reescribir el motor
 
+## Separación de vistas para el futuro online
+- La UI local actual opera sobre el estado completo únicamente como herramienta de QA en una sola máquina
+- La UI online no debe recibir ni consumir un `MatchState` completo
+- El backend deberá proyectar por separado el estado público de la partida y el estado privado de cada jugador
+- Cada respuesta, snapshot o evento se filtrará server-side antes de enviarse al cliente
+- Los componentes del cliente solo podrán presentar la vista autorizada recibida; ocultar datos ya enviados no es una frontera de seguridad
+
+Dirección conceptual, todavía no implementada:
+
+```ts
+type PublicMatchView = {
+  matchId: string;
+  roundNumber: number;
+  players: {
+    playerId: string;
+    nickname: string;
+    hp: number;
+    handCount: number;
+    deckCount: number;
+    discardCount: number;
+  }[];
+  history: PublicRoundHistory[];
+};
+
+type PrivatePlayerView = {
+  playerId: string;
+  hand: CardInstance[];
+  deckCount: number;
+  availableActions: PlayerAction[];
+};
+```
+
+`PublicRoundHistory`, `CardInstance` y `PlayerAction` son contratos futuros y no existen todavía en el código.
+
 ## Seguridad OWASP
 - La arquitectura debe preservar la separación entre cliente y servidor en fases futuras.
 - Las acciones de juego no deben confiar en datos del cliente para decidir el resultado final.

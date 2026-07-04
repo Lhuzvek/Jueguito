@@ -1,0 +1,17 @@
+ HANDOFF_FOR_CODEX.md                   |   9 [32m++++[m[31m-[m
+ docs/02-game-design-document.md        |  44 [32m++++++++++++++++++++[m[31m--[m
+ docs/05-technical-architecture.md      |  34 [32m+++++++++++++++++[m
+ docs/09-realtime-architecture.md       |  29 [32m++++++++++[m[31m----[m
+ docs/10-server-authoritative-design.md |  15 [32m++++++++[m
+ docs/13-logging-and-observability.md   |   9 [32m++++[m[31m-[m
+ docs/14-anti-cheat-and-security.md     |  10 [32m+++++[m
+ docs/19-roadmap.md                     |  13 [32m++++++[m[31m-[m
+ docs/20-ai-handoff.md                  |  10 [32m++++[m[31m-[m
+ docs/CHANGELOG.md                      |  65 [32m++++++++++++++++++++++++++++++++[m
+ docs/DECISIONS.md                      |   6 [32m+++[m
+ src/app/globals.css                    |  81 [32m++++++++++++++++++++++++++++++++++++++[m[31m-[m
+ src/components/game/DuelBoard.tsx      | 136 [32m++++++++++++++++++++++++++++[m[31m--------------------------------------[m
+ src/components/game/HandPanel.tsx      |  43 [32m+++++++++++[m[31m----------[m
+ src/components/game/ResultScreen.tsx   |  47 [32m+++++++++++++++++++[m[31m----[m
+ src/components/game/RoundHistory.tsx   |  81 [32m+++++++++++++++++++++++++++++[m[31m----------[m
+ 16 files changed, 485 insertions(+), 147 deletions(-)

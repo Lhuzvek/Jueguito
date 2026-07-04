@@ -1,32 +1,74 @@
+import { CARD_DEFINITIONS } from '@/data/cards';
 import type { RoundResolution } from '@/lib/game/types';
 
 interface RoundHistoryProps {
   history: RoundResolution[];
+  playerAName: string;
+  playerBName: string;
 }
 
-export function RoundHistory({ history }: RoundHistoryProps) {
+function resultLabel(round: RoundResolution, playerAName: string, playerBName: string) {
+  if (round.result === 'tie') {
+    return 'Empate';
+  }
+
+  return `Ganó ${round.result === 'playerA' ? playerAName : playerBName}`;
+}
+
+export function RoundHistory({ history, playerAName, playerBName }: RoundHistoryProps) {
   return (
-    <div className="rounded-2xl border border-slate-700 bg-slate-900/80 p-4">
-      <h3 className="text-lg font-semibold text-white">Historial</h3>
-      <div className="mt-4 space-y-3">
+    <aside className="2xl:sticky 2xl:top-4 2xl:self-start">
+      <details open className="group rounded-2xl border border-white/10 bg-slate-950/65 shadow-2xl shadow-black/20">
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 marker:hidden">
+          <div><span className="text-[9px] font-bold uppercase tracking-[0.2em] text-slate-600">Registro</span><h3 className="text-base font-bold text-white">Historial</h3></div>
+          <div className="flex items-center gap-2"><span className="rounded-full border border-slate-700 bg-slate-900 px-2.5 py-1 text-[10px] text-slate-400">{history.length} rondas</span><span className="text-xs text-slate-500 transition group-open:rotate-180">⌄</span></div>
+        </summary>
+
+        <div className="max-h-[26rem] space-y-2 overflow-y-auto border-t border-white/[0.06] p-3 2xl:max-h-[calc(100vh-7rem)]">
         {history.length === 0 ? (
-          <p className="text-sm text-slate-400">Aún no hay rondas jugadas.</p>
+          <div className="rounded-2xl border border-dashed border-slate-700 p-6 text-center">
+            <div className="mx-auto grid h-10 w-10 place-items-center rounded-full bg-slate-900 text-lg text-slate-500">0</div>
+            <p className="mt-3 text-sm text-slate-400">Todavía no se resolvió ninguna ronda.</p>
+            <p className="mt-1 text-xs text-slate-600">El cálculo completo aparecerá acá.</p>
+          </div>
         ) : (
-          history.map((round) => (
-            <div key={`${round.roundNumber}-${round.playerAcardId}-${round.playerBcardId}`} className="rounded-xl border border-slate-800 bg-slate-950/80 p-3 text-sm text-slate-300">
-              <div className="font-semibold text-white">Ronda {round.roundNumber}</div>
-              <div className="mt-1">A: {round.playerAcardId} • B: {round.playerBcardId}</div>
-              <div className="mt-1">Elemento: {round.playerAElement}/{round.playerBElement}</div>
-              <div className="mt-1">Poder base: {round.playerAPower}/{round.playerBPower}</div>
-              <div className="mt-1">Bonus elemental: {round.playerABonus}/{round.playerBBonus}</div>
-              <div className="mt-1">Valor combate: {round.playerAValueCombate}/{round.playerBValueCombate}</div>
-              <div className="mt-1">Efecto: {round.effectApplied}</div>
-              <div className="mt-1">Daño final: A {round.damageToPlayerA} • B {round.damageToPlayerB}</div>
-              <div className="mt-1">Resultado: {round.result}</div>
-            </div>
-          ))
+          [...history].reverse().map((round, index) => {
+            const cardA = CARD_DEFINITIONS[round.playerAcardId];
+            const cardB = CARD_DEFINITIONS[round.playerBcardId];
+            const isLatest = index === 0;
+
+            return (
+              <article key={`${round.roundNumber}-${round.playerAcardId}-${round.playerBcardId}`} className={`rounded-xl border p-3 ${isLatest ? 'border-cyan-400/30 bg-cyan-400/[0.06]' : 'border-slate-800 bg-slate-900/70'}`}>
+                <div className="flex items-center justify-between gap-3">
+                  <span className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">Ronda {round.roundNumber}</span>
+                  <span className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${round.result === 'tie' ? 'bg-amber-400/10 text-amber-200' : 'bg-emerald-400/10 text-emerald-200'}`}>
+                    {resultLabel(round, playerAName, playerBName)}
+                  </span>
+                </div>
+
+                <div className="mt-4 grid grid-cols-[1fr_auto_1fr] items-center gap-2 text-sm">
+                  <div>
+                    <div className="truncate font-semibold text-white">{cardA?.name ?? round.playerAcardId}</div>
+                    <div className="mt-1 text-xs text-slate-500">{round.playerAPower} {round.playerABonus >= 0 ? '+' : '−'} {Math.abs(round.playerABonus)}</div>
+                  </div>
+                  <div className="rounded-lg bg-slate-950 px-2 py-1 font-bold text-slate-400">{round.playerAValueCombate} : {round.playerBValueCombate}</div>
+                  <div className="text-right">
+                    <div className="truncate font-semibold text-white">{cardB?.name ?? round.playerBcardId}</div>
+                    <div className="mt-1 text-xs text-slate-500">{round.playerBPower} {round.playerBBonus >= 0 ? '+' : '−'} {Math.abs(round.playerBBonus)}</div>
+                  </div>
+                </div>
+
+                <div className="mt-4 flex flex-wrap gap-2 border-t border-white/5 pt-3 text-[11px] text-slate-400">
+                  <span className="rounded-md bg-slate-950/80 px-2 py-1">Efecto: {round.effectApplied}</span>
+                  <span className="rounded-md bg-slate-950/80 px-2 py-1">Daño a {playerAName}: {round.damageToPlayerA}</span>
+                  <span className="rounded-md bg-slate-950/80 px-2 py-1">Daño a {playerBName}: {round.damageToPlayerB}</span>
+                </div>
+              </article>
+            );
+          })
         )}
-      </div>
-    </div>
+        </div>
+      </details>
+    </aside>
   );
 }

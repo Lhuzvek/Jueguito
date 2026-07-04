@@ -21,7 +21,44 @@ Un duelo elemental por rondas donde cada jugador elige una carta, se comparan lo
 ## MVP de UX
 - Pantalla de inicio
 - Ingreso de nickname
-- Tablero de duelo
-- Mano visible
-- Historial de rondas
-- Resultado y revancha
+- Tablero de duelo responsive con ronda y fase visibles
+- Estado de cada jugador con HP, mazo, mano y descarte
+- Mano visible con cartas diferenciadas por elemento, poder, efecto, rareza y selección
+- Confirmación clara cuando ambos jugadores prepararon sus cartas
+- Resultado de ronda con poder base, bonus elemental, valor de combate, efecto y daño final
+- Historial de rondas en orden reciente con nombres y cartas legibles
+- Pantalla de victoria con ronda decisiva y revancha destacada
+
+## Principios de interacción local
+- La UI representa el estado producido por el motor y no recalcula resultados
+- La selección específica permanece oculta en la mesa compartida y se representa con una carta preparada boca abajo
+- Cuando ambos jugadores están listos, las cartas se revelan juntas en el centro y se presenta el resultado del motor
+- Cada ronda requiere una acción explícita para resolver y otra para avanzar
+- El feedback visual no altera reglas, orden de efectos ni estado del duelo
+
+## Composición del tablero local
+- Zona del rival arriba, con mano visible únicamente por tratarse de QA en una máquina
+- Campo central con dos espacios para cartas preparadas o reveladas
+- Zona del jugador local abajo, con su mano al pie del tablero
+- Mazo y descarte representados como pilas visuales con conteos
+- En desktop, historial lateral; en mobile, tablero vertical, manos horizontales desplazables e historial debajo
+- Animaciones sutiles para preparación, revelación y transición de HP, con soporte para movimiento reducido
+- El layout compacto reduce alturas de cartas y paneles; el historial puede plegarse y solo ocupa una columna lateral en pantallas muy anchas
+
+## Alcance de la UI local
+- La UI local es una herramienta de testing y QA manual para probar el motor, las reglas y el flujo completo en una sola máquina
+- Puede mostrar ambas manos y selecciones porque los dos jugadores comparten el mismo navegador durante estas pruebas
+- No representa la experiencia final del juego online ni debe usarse como referencia de privacidad o seguridad
+- Que una carta esté oculta o visible mediante React o CSS no constituye un control de seguridad
+
+## Experiencia online futura
+- Cada jugador jugará desde su propio navegador y solo verá las cartas de su propia mano
+- La selección será privada hasta que el servidor resuelva la ronda
+- Del rival solo se expondrán HP, cantidades públicas de mano, mazo y descarte, la carta ya revelada y el historial público
+- La vista online se construirá a partir de información filtrada por jugador; el cliente no recibirá la mano ni la selección privada del rival
+
+## Exploraciones futuras fuera del alcance actual
+- Evaluar rondas con 2 o 3 cartas jugadas simultáneamente
+- Explorar cartas de apoyo, preparación, defensa y modificadores más complejos
+- Explorar combos entre cartas
+- Cualquier exploración requerirá diseño, balance, actualización de reglas, motor y tests antes de implementarse

@@ -29,6 +29,11 @@ Hoy el foco es mantener una base prolija, limpia y escalable para continuar sin 
 - Security audit con deuda conocida.
 - Motor local implementado.
 - UI local implementada.
+- Fase 2 iniciada con tablero local responsive, selección clara, estadísticas, desglose de cálculo, historial renovado y victoria/revancha mejoradas.
+- El tablero usa rival arriba, jugador local abajo, manos horizontales, pilas visuales y campo central con preparación boca abajo y revelación simultánea.
+- El layout de QA está compactado para evitar alturas y overflow innecesarios; el historial es plegable y lateral solo cuando el ancho lo permite.
+- La UI local es solo una herramienta de testing/QA en una máquina y puede mostrar ambas manos; no representa la UX online final.
+- El futuro modo online debe separar estado público y vista privada por jugador; jamás debe enviar la mano o selección pendiente del rival al cliente.
 - Tests del engine existentes.
 - Robo de fin de ronda corregido y cubierto: descarte, Draw1 extra y robo normal con límite de mano.
 - Selecciones inválidas cubiertas: el engine rechaza cartas inexistentes o ajenas a la mano del jugador.
@@ -140,6 +145,7 @@ La lógica de juego debe vivir en src/lib/game y no dentro de componentes React.
 13. No usar npm audit fix --force sin análisis previo.
 14. No marcar una tarea como terminada si falla lint, typecheck, test, build o docs:check.
 15. security:audit puede fallar solo por la deuda conocida ya documentada, pero debe reportarse siempre.
+16. No usar la visibilidad de React/CSS como control de privacidad; en online, filtrar manos y selecciones server-side antes de emitir respuestas, snapshots o eventos.
 
 ## Comandos útiles
 ```bash
@@ -175,5 +181,7 @@ Después debe responder:
 - próximos pasos recomendados
 
 Siguiente tarea recomendada:
-- avanzar a Fase 2 UI local con mejoras visuales y refinamiento de UX, sin cambiar reglas
+- continuar Fase 2 con validación manual y refinamiento de UX, sin cambiar reglas ni duplicar lógica del motor
+- recordar que esta UI compartida es para QA local y no debe convertirse directamente en la vista online
 - no avanzar a realtime, salas, quickplay, torneos ni ranked sin aprobación
+- no implementar todavía múltiples cartas, apoyos, preparación, combos ni efectos defensivos nuevos; son solo ideas futuras

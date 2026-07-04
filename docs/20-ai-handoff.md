@@ -14,6 +14,11 @@ Dejar la base del proyecto preparada para que otra instancia continúe el desarr
 - Git fue inicializado y se creó el primer commit base documentado.
 - La base del proyecto quedó documentada, con CI/CD, quality gates, OWASP y handoff para otra IA.
 - Los checks de cierre pasan para lint, typecheck, tests, build y documentación; security:audit continúa fallando por la deuda conocida de Next.js y PostCSS.
+- La Fase 2 comenzó con una primera iteración de UI local: tablero responsive, selección visible, estadísticas completas, desglose de ronda, historial mejorado y pantalla de victoria con revancha.
+- El tablero local ahora organiza rival arriba, campo de duelo central y jugador local abajo; las selecciones aparecen boca abajo y se revelan juntas al resolver.
+- El battlefield fue compactado para desktop y mobile: cartas más pequeñas, paneles bajos, manos horizontales e historial plegable que pasa al lateral en pantallas muy anchas.
+- Esa UI local es solo una herramienta de testing/QA en una máquina: puede mostrar ambas manos y no representa la experiencia ni la seguridad del futuro modo online.
+- Para online, cada cliente deberá recibir una vista pública del match y únicamente su vista privada; la mano y selección del rival nunca deben llegar al navegador.
 
 ## Qué está definido y no debe cambiar sin revisión
 - Reglas del duelo 1v1
@@ -56,8 +61,12 @@ Dejar la base del proyecto preparada para que otra instancia continúe el desarr
 - Mezclar persistencia, backend y UI en el mismo flujo antes de cerrar la arquitectura.
 - Resolver seguridad con npm audit fix --force sin revisar compatibilidad ni impacto.
 - Considerar el proyecto como listo para producción pública mientras persista la deuda de Next.js y PostCSS.
+- Reutilizar el estado completo de la UI local como payload online o intentar proteger manos ocultándolas solo con React/CSS.
 
 ## Puntos de continuidad recomendados
-- Avanzar a Fase 2 con mejoras visuales y refinamiento de UX, sin cambiar reglas.
+- Continuar Fase 2 con validación manual y refinamiento de la UI local, sin cambiar reglas.
+- Mantener todos los cálculos y resultados exclusivamente en el motor; los componentes solo presentan su estado.
+- Mantener documentada la separación futura entre `PublicMatchView` y `PrivatePlayerView`; no implementarla sin aprobación de la fase online.
 - Resolver la deuda de Next.js y PostCSS antes de cualquier producción pública.
 - Mantener realtime, salas, quickplay, torneos y ranked fuera de alcance hasta aprobación expresa.
+- Las ideas de múltiples cartas, apoyos, preparación y combos son exploraciones futuras documentadas, no alcance aprobado.

@@ -35,3 +35,9 @@
 ## ADR-009: Sin login en el MVP
 - Decisión: no incorporar autenticación ni cuentas en la primera fase.
 - Motivo: mantener el acceso rápido y simple para probar el juego.
+
+## ADR-010: Separación entre UI local y vistas online por jugador
+- Decisión: tratar la UI local como herramienta de testing en una sola máquina y diseñar el futuro modo online con una vista pública del match y una vista privada individual por jugador.
+- Motivo: la privacidad de mano no puede depender de ocultar información en React o CSS; el servidor debe impedir que datos privados del rival lleguen al cliente.
+- Consecuencia: los futuros endpoints, snapshots y eventos deberán filtrar información server-side y separar canales o payloads públicos de los privados.
+- Estado: aceptada como dirección futura; no implementada durante Fase 2.

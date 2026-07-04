@@ -16,6 +16,16 @@
 - Mantener el estado del juego en estructuras simples y explícitas
 - Preparar el diseño para una arquitectura server-authoritative en el futuro
 
+## Privacidad de mano en el modo online futuro
+- No confiar en ocultar cartas con CSS, React, estado visual o DevTools
+- No enviar al cliente la mano ni la selección pendiente del rival
+- No resolver daño, efectos, robos o victoria en el cliente
+- No aceptar una selección si la carta no pertenece a la mano del jugador autorizado
+- No emitir eventos realtime con manos o selecciones privadas al canal público del match
+- Usar canales privados por jugador o payloads individualizados, filtrados y autorizados server-side
+- Revelar ambas cartas únicamente después de que el servidor valide las selecciones y resuelva la ronda
+- Mantener el historial público limitado a información de rondas ya resueltas
+
 ## Recomendación para la siguiente fase
 Cuando haya backend, toda acción de juego debe validarse en el servidor antes de aplicar cambios al estado global.
 
