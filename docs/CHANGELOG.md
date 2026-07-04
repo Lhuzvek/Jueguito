@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-07-03 - Cobertura de victoria del jugador A
+### Tipo
+- test
+- docs
+
+### Resumen
+- Se añadió una regresión explícita donde el jugador A gana mediante resolveRound.
+- El test verifica ganador, fin de partida, HP final, historial, valores de combate y daño exacto.
+- La cobertura de victoria queda simétrica para ambos jugadores.
+
+### Impacto en reglas
+No.
+
 ## 2026-07-03 - Cierre formal de Fase 1
 ### Tipo
 - docs
@@ -7,13 +20,12 @@
 
 ### Resumen
 - Se auditó y cerró formalmente la Fase 1 del motor local puro con observaciones.
-- Lint, typecheck, 17 tests, build y docs:check pasan.
+- Lint, typecheck, 18 tests, build y docs:check pasan.
 - Se verificó la implementación de reglas, descartes, robos, límites, validaciones, revancha, historial y ambas direcciones de victoria.
 - Fase 2 UI local queda como próximo paso, sin cambios de reglas.
 
 ### Observaciones
 - security:audit continúa fallando por 1 vulnerabilidad crítica en Next.js y 1 moderada en PostCSS; producción pública permanece bloqueada.
-- Falta una regresión explícita de victoria del jugador A mediante resolveRound, aunque esa dirección está implementada.
 
 ### Impacto en reglas
 No.

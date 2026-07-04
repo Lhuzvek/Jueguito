@@ -197,6 +197,34 @@ describe('engine', () => {
     expect(state.players.playerA.hp).toBe(0);
   });
 
+  it('resolveRound_sets_playerA_as_winner_when_playerB_reaches_zero_hp', () => {
+    const baseMatch = createInitialMatch('A', 'B');
+    const match: MatchState = {
+      ...baseMatch,
+      players: {
+        playerA: { ...baseMatch.players.playerA, hand: ['emberling'], deck: [] },
+        playerB: { ...baseMatch.players.playerB, hp: 3, hand: ['mossback'], deck: [] },
+      },
+    };
+
+    const state = resolveRound(match, { playerId: 'playerA', cardId: 'emberling' }, { playerId: 'playerB', cardId: 'mossback' });
+
+    expect(state.winner).toBe('playerA');
+    expect(state.isFinished).toBe(true);
+    expect(state.players.playerB.hp).toBeLessThanOrEqual(0);
+    expect(state.history).toHaveLength(1);
+    expect(state.history[0]).toMatchObject({
+      roundNumber: 1,
+      playerAcardId: 'emberling',
+      playerBcardId: 'mossback',
+      playerAValueCombate: 4,
+      playerBValueCombate: 1,
+      damageToPlayerB: 3,
+      result: 'playerA',
+      effectApplied: 'Win+1',
+    });
+  });
+
   it('resolveRound_supports_consecutive_rounds_with_short_decks', () => {
     const baseMatch = createInitialMatch('A', 'B');
     const match: MatchState = {

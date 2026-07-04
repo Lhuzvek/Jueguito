@@ -55,8 +55,8 @@ Resultado de la auditoría final de Fase 1:
 
 ## Tests actuales
 - 2 archivos de tests.
-- 17 tests totales pasaron en la última corrida general.
-- Tests actuales del engine: 14.
+- 18 tests totales pasaron en la última corrida general.
+- Tests actuales del engine: 15.
 
 ### Qué validan los tests del engine
 - daño exacto
@@ -72,11 +72,9 @@ Resultado de la auditoría final de Fase 1:
 - revancha
 - carta inexistente y carta fuera de la mano
 - empate con Tie+1 en ambos jugadores
+- victoria explícita del jugador A
 - victoria explícita del jugador B
 - mazos cortos durante rondas consecutivas
-
-### Cobertura pendiente no bloqueante
-- test explícito de victoria del jugador A mediante resolveRound; la implementación contempla esa dirección, pero la regresión actual cubre explícitamente al jugador B
 
 ## Estructura importante
 - docs/
@@ -178,5 +176,4 @@ Después debe responder:
 
 Siguiente tarea recomendada:
 - avanzar a Fase 2 UI local con mejoras visuales y refinamiento de UX, sin cambiar reglas
-- mantener documentada la regresión pendiente de victoria del jugador A
 - no avanzar a realtime, salas, quickplay, torneos ni ranked sin aprobación

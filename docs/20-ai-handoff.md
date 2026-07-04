@@ -10,7 +10,7 @@ Dejar la base del proyecto preparada para que otra instancia continúe el desarr
 - Las cartas, elementos, reglas y efectos están centralizados.
 - Los tests del motor ya cubren la lógica base del duelo.
 - El fin de ronda descarta las cartas jugadas, aplica Draw1 como robo extra y luego da un robo normal a cada jugador, siempre respetando mano máxima y mazo disponible.
-- El engine rechaza cartas inexistentes y cartas que no estén en la mano del jugador; las regresiones cubren además Tie+1 simultáneo, victoria del jugador B y mazos cortos durante rondas consecutivas.
+- El engine rechaza cartas inexistentes y cartas que no estén en la mano del jugador; las regresiones cubren además Tie+1 simultáneo, victoria de ambos jugadores y mazos cortos durante rondas consecutivas.
 - Git fue inicializado y se creó el primer commit base documentado.
 - La base del proyecto quedó documentada, con CI/CD, quality gates, OWASP y handoff para otra IA.
 - Los checks de cierre pasan para lint, typecheck, tests, build y documentación; security:audit continúa fallando por la deuda conocida de Next.js y PostCSS.
@@ -59,6 +59,5 @@ Dejar la base del proyecto preparada para que otra instancia continúe el desarr
 
 ## Puntos de continuidad recomendados
 - Avanzar a Fase 2 con mejoras visuales y refinamiento de UX, sin cambiar reglas.
-- Añadir la regresión explícita de victoria del jugador A cuando se retome cobertura del motor.
 - Resolver la deuda de Next.js y PostCSS antes de cualquier producción pública.
 - Mantener realtime, salas, quickplay, torneos y ranked fuera de alcance hasta aprobación expresa.
