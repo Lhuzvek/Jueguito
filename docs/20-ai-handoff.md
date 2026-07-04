@@ -1,0 +1,53 @@
+# 20. AI Handoff
+
+## Objetivo
+Dejar la base del proyecto preparada para que otra instancia continúe el desarrollo sin depender de este chat.
+
+## Resumen de estado
+- El proyecto ya tiene un prototipo local 1v1 funcional en Next.js con TypeScript.
+- El motor de juego está separado de la UI y es testeable.
+- Las cartas, elementos, reglas y efectos están centralizados.
+- Los tests del motor ya cubren la lógica base del duelo.
+
+## Qué está definido y no debe cambiar sin revisión
+- Reglas del duelo 1v1
+- Vida inicial, mazo, mano inicial y límite de mano
+- Sistema elemental y tabla de ventajas
+- Efectos del MVP: Win+1, Guard1, Draw1 y Tie+1
+- Lista exacta de 30 cartas del MVP
+- Alcance del MVP local: sin login, sin realtime, sin salas, sin torneos
+
+## Qué hacer si se continúa con el desarrollo
+1. Mantener la lógica del juego en el motor puro y no moverla a componentes.
+2. Mejorar la UI visual sin introducir nuevas reglas.
+3. Añadir nuevas funciones solo después de validar el estado actual.
+4. Mantener la documentación alineada si cambian reglas o arquitectura.
+5. No cambiar reglas de juego ni contratos sin actualizar docs, tests y changelog.
+6. Respetar la baseline OWASP y los quality gates antes de merge.
+7. Usar la estrategia de ramas y releases definida.
+
+## Comandos esperados
+- npm install
+- npm run lint
+- npm run typecheck
+- npm run test
+- npm run build
+- npm run docs:check
+- npm run security:audit
+
+## Infraestructura añadida
+- Workflows de CI, seguridad y docs check en .github/workflows.
+- Plantilla de PR en .github/pull_request_template.md.
+- Archivo .env.example con variables de entorno placeholder.
+- Quality gates base para PRs y releases.
+
+## Riesgos a evitar
+- Añadir realtime o matchmaking antes de estabilizar el prototipo local.
+- Introducir lógica compleja de efectos que no esté en la especificación del MVP.
+- Mezclar persistencia, backend y UI en el mismo flujo antes de cerrar la arquitectura.
+
+## Puntos de continuidad recomendados
+- Optimizar la interfaz de duelo
+- Refinar el equilibrio de cartas
+- Añadir más pruebas de motor
+- Preparar la migración hacia partidas online en una fase posterior

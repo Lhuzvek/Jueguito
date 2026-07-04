@@ -1,0 +1,15 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #07111f, #13253f 55%, #1d3557);
+  color: #f8fafc;
+  font-family: Arial, Helvetica, sans-serif;
+}

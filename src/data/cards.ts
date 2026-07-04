@@ -1,0 +1,36 @@
+import type { CardDefinition } from '@/lib/game/types';
+
+export const CARD_DEFINITIONS: Record<string, CardDefinition> = {
+  emberling: { id: 'emberling', name: 'Emberling', element: 'Ember', type: 'Criatura', power: 2, effect: 'Win+1', rarity: 'Common' },
+  cinderfin: { id: 'cinderfin', name: 'Cinderfin', element: 'Ember', type: 'Criatura', power: 3, effect: 'Win+1', rarity: 'Rare' },
+  heatBloom: { id: 'heatBloom', name: 'Heat Bloom', element: 'Ember', type: 'Técnica', power: 2, effect: 'Draw1', rarity: 'Common' },
+  emberCoil: { id: 'emberCoil', name: 'Ember Coil', element: 'Ember', type: 'Energía', power: 1, effect: 'Win+1', rarity: 'Common' },
+  sunstep: { id: 'sunstep', name: 'Sunstep', element: 'Ember', type: 'Técnica', power: 3, effect: 'Guard1', rarity: 'Rare' },
+  reedrunner: { id: 'reedrunner', name: 'Reedrunner', element: 'Rill', type: 'Criatura', power: 2, effect: 'Win+1', rarity: 'Common' },
+  rainroot: { id: 'rainroot', name: 'Rainroot', element: 'Rill', type: 'Criatura', power: 3, effect: 'Guard1', rarity: 'Rare' },
+  siltBurst: { id: 'siltBurst', name: 'Silt Burst', element: 'Rill', type: 'Técnica', power: 2, effect: 'Win+1', rarity: 'Common' },
+  tideLens: { id: 'tideLens', name: 'Tide Lens', element: 'Rill', type: 'Energía', power: 1, effect: 'Draw1', rarity: 'Common' },
+  driftVeil: { id: 'driftVeil', name: 'Drift Veil', element: 'Rill', type: 'Modificador', power: 1, effect: 'Guard1', rarity: 'Rare' },
+  zephyrSprite: { id: 'zephyrSprite', name: 'Zephyr Sprite', element: 'Gale', type: 'Criatura', power: 2, effect: 'Win+1', rarity: 'Common' },
+  windVane: { id: 'windVane', name: 'Wind Vane', element: 'Gale', type: 'Energía', power: 1, effect: 'Draw1', rarity: 'Common' },
+  gustSlice: { id: 'gustSlice', name: 'Gust Slice', element: 'Gale', type: 'Técnica', power: 2, effect: 'Win+1', rarity: 'Common' },
+  skyThread: { id: 'skyThread', name: 'Sky Thread', element: 'Gale', type: 'Técnica', power: 3, effect: 'Tie+1', rarity: 'Rare' },
+  driftSigil: { id: 'driftSigil', name: 'Drift Sigil', element: 'Gale', type: 'Modificador', power: 1, effect: 'Guard1', rarity: 'Rare' },
+  mossback: { id: 'mossback', name: 'Mossback', element: 'Moss', type: 'Criatura', power: 3, effect: 'Guard1', rarity: 'Common' },
+  flarecap: { id: 'flarecap', name: 'Flarecap', element: 'Moss', type: 'Criatura', power: 2, effect: 'Win+1', rarity: 'Rare' },
+  mudVeil: { id: 'mudVeil', name: 'Mud Veil', element: 'Moss', type: 'Técnica', power: 2, effect: 'Guard1', rarity: 'Common' },
+  mossSeed: { id: 'mossSeed', name: 'Moss Seed', element: 'Moss', type: 'Energía', power: 1, effect: 'Draw1', rarity: 'Common' },
+  stoneTalisman: { id: 'stoneTalisman', name: 'Stone Talisman', element: 'Moss', type: 'Modificador', power: 1, effect: 'Guard1', rarity: 'Rare' },
+  prismWisp: { id: 'prismWisp', name: 'Prism Wisp', element: 'Crystal', type: 'Criatura', power: 2, effect: 'Tie+1', rarity: 'Common' },
+  glasswing: { id: 'glasswing', name: 'Glasswing', element: 'Crystal', type: 'Criatura', power: 3, effect: 'Win+1', rarity: 'Rare' },
+  staticThread: { id: 'staticThread', name: 'Static Thread', element: 'Crystal', type: 'Técnica', power: 2, effect: 'Tie+1', rarity: 'Rare' },
+  prismCharge: { id: 'prismCharge', name: 'Prism Charge', element: 'Crystal', type: 'Energía', power: 1, effect: 'Draw1', rarity: 'Common' },
+  lanternVeil: { id: 'lanternVeil', name: 'Lantern Veil', element: 'Crystal', type: 'Modificador', power: 1, effect: 'Guard1', rarity: 'Rare' },
+  shadeMoth: { id: 'shadeMoth', name: 'Shade Moth', element: 'Shade', type: 'Criatura', power: 2, effect: 'Guard1', rarity: 'Common' },
+  duskpaw: { id: 'duskpaw', name: 'Duskpaw', element: 'Shade', type: 'Criatura', power: 3, effect: 'Draw1', rarity: 'Rare' },
+  nightThread: { id: 'nightThread', name: 'Night Thread', element: 'Shade', type: 'Técnica', power: 2, effect: 'Win+1', rarity: 'Common' },
+  shadowCoil: { id: 'shadowCoil', name: 'Shadow Coil', element: 'Shade', type: 'Energía', power: 1, effect: 'Win+1', rarity: 'Common' },
+  echoLoom: { id: 'echoLoom', name: 'Echo Loom', element: 'Shade', type: 'Modificador', power: 1, effect: 'Tie+1', rarity: 'Rare' },
+};
+
+export const CARD_IDS = Object.keys(CARD_DEFINITIONS);
