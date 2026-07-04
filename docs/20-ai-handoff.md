@@ -8,6 +8,8 @@ Dejar la base del proyecto preparada para que otra instancia continúe el desarr
 - El motor de juego está separado de la UI y es testeable.
 - Las cartas, elementos, reglas y efectos están centralizados.
 - Los tests del motor ya cubren la lógica base del duelo.
+- Git fue inicializado y se creó el primer commit base documentado.
+- La base del proyecto quedó documentada, con CI/CD, quality gates, OWASP y handoff para otra IA.
 
 ## Qué está definido y no debe cambiar sin revisión
 - Reglas del duelo 1v1
@@ -25,6 +27,9 @@ Dejar la base del proyecto preparada para que otra instancia continúe el desarr
 5. No cambiar reglas de juego ni contratos sin actualizar docs, tests y changelog.
 6. Respetar la baseline OWASP y los quality gates antes de merge.
 7. Usar la estrategia de ramas y releases definida.
+8. No implementar features fuera de alcance ni añadir realtime/ranked/salas antes de estabilizar la base.
+9. Reportar siempre la deuda de seguridad conocida en security:audit.
+10. Si se modifica algo grande, actualizar este handoff y el changelog.
 
 ## Comandos esperados
 - npm install
@@ -45,6 +50,8 @@ Dejar la base del proyecto preparada para que otra instancia continúe el desarr
 - Añadir realtime o matchmaking antes de estabilizar el prototipo local.
 - Introducir lógica compleja de efectos que no esté en la especificación del MVP.
 - Mezclar persistencia, backend y UI en el mismo flujo antes de cerrar la arquitectura.
+- Resolver seguridad con npm audit fix --force sin revisar compatibilidad ni impacto.
+- Considerar el proyecto como listo para producción pública mientras persista la deuda de Next.js y PostCSS.
 
 ## Puntos de continuidad recomendados
 - Optimizar la interfaz de duelo

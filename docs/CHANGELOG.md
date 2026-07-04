@@ -13,3 +13,31 @@
 - Se reforzaron las pruebas del engine para cubrir daño, guard, draw, historial y fin de partida con expectativas concretas.
 - Se inicializó Git y se añadió un .gitignore profesional para Next.js/Node.
 - Se documentó la deuda de seguridad actual detectada por npm audit: 1 vulnerabilidad crítica en Next.js y 1 moderada en PostCSS.
+
+## 2026-07-03 - Handoff para Codex y commit base
+### Tipo
+- docs
+- chore
+
+### Resumen
+Se preparó el traspaso del proyecto para continuar con otra IA. Se creó el primer commit base documentado y se agregó HANDOFF_FOR_CODEX.md.
+
+### Archivos modificados
+- HANDOFF_FOR_CODEX.md
+- docs/20-ai-handoff.md
+- docs/CHANGELOG.md
+
+### Impacto en reglas
+No.
+
+### Impacto en datos
+No.
+
+### Impacto en API/eventos
+No.
+
+### Impacto en tests
+No.
+
+### Seguridad
+Se mantiene deuda conocida: vulnerabilidades en Next.js y PostCSS. No se aplicó npm audit fix --force.

@@ -1,0 +1,175 @@
+# Handoff para Codex
+
+## Contexto del proyecto
+Este proyecto es un juego web de cartas 1v1, con un sistema elemental original, inspirado conceptualmente en duelos elementales simples. No usa marcas, personajes, assets, nombres ni reglas protegidas de ninguna IP.
+
+El objetivo es crecer desde un MVP local hacia un producto más completo en etapas posteriores:
+- quickplay
+- salas privadas
+- torneos hasta 16 amigos
+- cuentas opcionales
+- colección de cartas
+- mazos editables
+- ranked
+- temporadas
+- balance patches
+- analytics
+- dashboard admin
+
+Hoy el foco es mantener una base prolija, limpia y escalable para continuar sin introducir deuda innecesaria.
+
+## Estado actual real del proyecto
+- Git inicializado.
+- Primer commit base creado.
+- Documentación completa en /docs.
+- CI/CD base creado.
+- Quality gates documentados.
+- OWASP baseline documentada.
+- Security audit con deuda conocida.
+- Motor local implementado.
+- UI local implementada.
+- Tests del engine existentes.
+- Build funcionando.
+- Docs check funcionando.
+- Lint y typecheck funcionando.
+
+### Deuda conocida de seguridad
+- security:audit falla por deuda conocida.
+- 2 vulnerabilidades detectadas.
+- 1 crítica en Next.js.
+- 1 moderada en PostCSS.
+- No se aplicó npm audit fix --force.
+- La deuda no bloquea el desarrollo local, pero sí bloquea producción pública hasta resolverse.
+
+## Estado de checks
+Último resultado conocido:
+- lint: aprobado
+- typecheck: aprobado
+- test: aprobado
+- build: aprobado
+- docs:check: aprobado
+- security:audit: falla por deuda conocida
+
+## Tests actuales
+- 2 archivos de tests.
+- 10 tests totales pasaron en la última corrida general.
+- Tests actuales del engine: 7.
+
+### Qué validan los tests del engine
+- daño exacto
+- guard reduciendo daño
+- draw
+- victoria al finalizar al oponente
+- check de fin por HP 0
+- draw con mazo vacío
+- revancha
+
+### Casos faltantes por cubrir
+- carta inválida
+- empate con efectos múltiples
+- draw con mano llena
+- victoria del jugador B
+- mazos cortos y varias rondas
+
+## Estructura importante
+- docs/
+- src/
+  - app/
+  - components/
+  - data/
+  - lib/
+    - game/
+  - tests/
+- .github/
+- scripts/
+
+La lógica de juego debe vivir en src/lib/game y no dentro de componentes React.
+
+## Documentos que Codex debe leer primero
+1. docs/20-ai-handoff.md
+2. docs/03-rules-spec.md
+3. docs/04-card-system-and-balance.md
+4. docs/05-technical-architecture.md
+5. docs/17-testing-strategy.md
+6. docs/21-owasp-security-baseline.md
+7. docs/22-ci-cd-pipeline.md
+8. docs/23-quality-gates.md
+9. docs/24-branching-and-release-strategy.md
+10. docs/19-roadmap.md
+
+## Reglas cerradas del MVP
+- Vida inicial: 10.
+- Mazo: 20 cartas.
+- Mano inicial: 4.
+- Límite de mano: 5.
+- Elección simultánea.
+- Ambos jugadores usan mazo base en MVP.
+- Resolución por valor de combate.
+- Bonus elemental:
+  - +2 ventaja
+  - -2 desventaja
+  - 0 neutral
+- Efectos:
+  - Win+1
+  - Guard1
+  - Draw1
+  - Tie+1
+- Revancha reinicia partida.
+- No hay realtime todavía.
+- No hay base de datos todavía.
+- No hay ranked todavía.
+
+## Reglas permanentes para Codex
+1. Antes de tocar código, leer HANDOFF_FOR_CODEX.md y docs/20-ai-handoff.md.
+2. Todo cambio de código debe actualizar documentación relacionada.
+3. Todo cambio relevante debe actualizar docs/CHANGELOG.md.
+4. Decisiones importantes deben registrarse en docs/DECISIONS.md.
+5. Si cambia algo grande, actualizar docs/20-ai-handoff.md.
+6. No cambiar reglas del juego sin actualizar docs y tests.
+7. No implementar features fuera de alcance.
+8. No meter realtime antes de estabilizar motor y UI local.
+9. No meter ranked sin OWASP, anti-cheat, logs, tests, CI y rollback.
+10. No hardcodear secretos.
+11. No usar NEXT_PUBLIC_ para claves privadas.
+12. No usar assets ni contenido con copyright.
+13. No usar npm audit fix --force sin análisis previo.
+14. No marcar una tarea como terminada si falla lint, typecheck, test, build o docs:check.
+15. security:audit puede fallar solo por la deuda conocida ya documentada, pero debe reportarse siempre.
+
+## Comandos útiles
+```bash
+npm install
+npm run dev
+npm run lint
+npm run typecheck
+npm test
+npm run build
+npm run docs:check
+npm run security:audit
+git status --short
+git log --oneline -5
+```
+
+## Próximo paso recomendado para Codex
+Antes de implementar features, Codex debe auditar el repo recién recibido:
+
+```bash
+git status --short
+npm run lint
+npm run typecheck
+npm test
+npm run build
+npm run docs:check
+npm run security:audit
+```
+
+Después debe responder:
+- estado real del proyecto
+- checks que pasan/fallan
+- deuda conocida
+- próximos pasos recomendados
+
+Siguiente tarea probable:
+- mejorar cobertura de tests faltantes del engine
+- o cerrar Fase 1 motor local
+- o avanzar a Fase 2 UI local, pero solo después de aprobar estado base
