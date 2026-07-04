@@ -38,7 +38,9 @@ La decisión está aceptada en ADR-012, pero todavía no está implementada ni c
 ## Convención de localización
 - Implementación liviana propia bajo `src/lib/i18n`, sin dependencias externas
 - `types.ts` define idiomas soportados; `dictionaries.ts` define keys planas tipadas; `useI18n.ts` expone `I18nProvider` y `useI18n`
+- `cardPresentation.ts` proyecta nombre, elemento, tipo, rareza y efecto visibles a partir de una `CardDefinition` y un idioma
 - Los componentes usan `t('namespace.key', params)` y no hardcodean texto visible para jugadores
+- Los IDs y datos canónicos de cartas no se traducen: solo la capa de presentación usa las claves `card.name.*` y `card.element.*`
 - El provider usa español por defecto, restaura `jueguito.language` desde `localStorage` y actualiza `<html lang>`
 - `LanguageSwitcher` es global y ofrece ES/EN/PT
 - `localStorage` guarda únicamente la preferencia de idioma, sin datos sensibles ni estado de partida

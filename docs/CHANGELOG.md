@@ -1,5 +1,25 @@
 # Changelog
 
+## 2026-07-03 - Localización completa del catálogo
+### Tipo
+- fix
+- i18n
+- test
+- docs
+
+### Resumen
+- Se localizaron visualmente los nombres de las 30 cartas y los seis elementos en ES/EN/PT.
+- Inglés conserva los nombres canónicos; español y portugués ofrecen nombres traducidos.
+- IDs, catálogo, motor y reglas permanecen sin cambios.
+- La presentación visible de nombre, elemento, tipo, rareza y efecto quedó centralizada en `cardPresentation.ts`.
+- Un test de integridad recorre todas las cartas en los tres idiomas para impedir traducciones faltantes.
+
+### Próxima etapa
+- Sprint 1 definirá contratos online compartidos sin implementación; Mock, lobby y Supabase quedan para commits posteriores.
+
+### Impacto en reglas
+No.
+
 ## 2026-07-03 - Localización ES/EN/PT
 ### Tipo
 - feat

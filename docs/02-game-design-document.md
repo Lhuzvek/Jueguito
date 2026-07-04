@@ -33,7 +33,9 @@ Un duelo elemental por rondas donde cada jugador elige una carta, se comparan lo
 ## Localización de UI
 - Todos los textos visibles de navegación, preparación, duelo, historial, resultado y revancha salen de diccionarios centralizados
 - Español (`es`) es el idioma inicial; inglés (`en`) y portugués (`pt`) pueden seleccionarse en cualquier pantalla
-- Nombres propios de cartas y elementos conservan su identidad; tipos, rarezas y explicaciones de efectos sí se traducen
+- Los IDs, nombres canónicos y elementos internos permanecen estables, pero su presentación visible se localiza en ES/EN/PT
+- Las 30 cartas actuales tienen nombre localizado en español y portugués; inglés conserva el nombre canónico
+- Elementos, tipos, rarezas y explicaciones de efectos se traducen sin alterar reglas ni datos del catálogo
 - Las explicaciones localizadas describen Win+1, Guard1, Draw1 y Tie+1 sin modificar su lógica
 
 ## Principios de interacción local

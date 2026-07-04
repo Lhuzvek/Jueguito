@@ -37,7 +37,8 @@ Hoy el foco es mantener una base prolija, limpia y escalable para continuar sin 
 - El futuro modo online debe separar estado público y vista privada por jugador; jamás debe enviar la mano o selección pendiente del rival al cliente.
 - El motor no fue modificado durante Fase 2.
 - UI localizada en ES/EN/PT con español por defecto, selector global y preferencia `jueguito.language` en `localStorage`.
-- Los textos visibles deben agregarse a los tres diccionarios; nombres de cartas/elementos pueden permanecer sin traducir.
+- Los textos visibles, nombres de las 30 cartas y elementos están localizados en ES/EN/PT; inglés conserva nombres canónicos y nunca deben traducirse los IDs internos.
+- La presentación localizada de cartas se centraliza en `src/lib/i18n/cardPresentation.ts` y su cobertura debe mantenerse exhaustiva.
 - Preparación documental de Fase 3 completada: contratos públicos/privados, canales, eventos, snapshots, reconexión, validaciones, logs y gates de testing.
 - No hay implementación de Fase 3: sin backend, realtime, base de datos, salas ni persistencia.
 - Stack de Fase 3 aprobado en ADR-012: Supabase DB/Auth anonymous/Realtime, Route Handlers en Vercel y PostgreSQL como fuente de verdad.
@@ -72,9 +73,10 @@ Resultado verificado al cierre de Fase 2:
 - La UI compartida muestra ambas manos solo para testing local y no puede reutilizarse como contrato de datos online.
 
 ## Tests actuales
-- 2 archivos de tests.
-- 18 tests totales pasaron en la última corrida general.
+- 3 archivos de tests.
+- 20 tests totales pasaron en la última corrida general.
 - Tests actuales del engine: 15.
+- Tests de presentación localizada: 2.
 
 ### Qué validan los tests del engine
 - daño exacto
@@ -197,7 +199,9 @@ Después debe responder:
 - próximos pasos recomendados
 
 Siguiente tarea recomendada:
-- documentar schema/modelos y diseñar tablas, RLS, constraints e índices antes de crear migraciones
+- implementar únicamente Sprint 1: contratos online compartidos, sin servicio, lobby, Supabase ni realtime
+- mantener `MatchState` para el motor local y usar `OnlineMatchState` para el futuro estado autoritativo
+- después implementar `MatchService` en memoria y el lobby local antes de comenzar Supabase
 - recordar que esta UI compartida es para QA local y no debe convertirse directamente en la vista online
 - no avanzar a realtime, salas, quickplay, torneos ni ranked sin aprobación
 - no implementar todavía múltiples cartas, apoyos, preparación, combos ni efectos defensivos nuevos; son solo ideas futuras

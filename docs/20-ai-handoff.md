@@ -22,7 +22,9 @@ Dejar la base del proyecto preparada para que otra instancia continúe el desarr
 - Para online, cada cliente deberá recibir una vista pública del match y únicamente su vista privada; la mano y selección del rival nunca deben llegar al navegador.
 - El motor no fue modificado durante Fase 2; la UI consume `MatchState` y `RoundResolution` únicamente para el prototipo local.
 - La UI visible está localizada en ES/EN/PT mediante un provider liviano; español es el default y `jueguito.language` persiste la preferencia en `localStorage`.
-- Cartas y elementos mantienen sus nombres; labels, estados, tipos, rarezas y explicaciones de efectos usan diccionarios tipados.
+- Las 30 cartas y sus elementos ya tienen presentación localizada en ES/EN/PT; inglés conserva nombres canónicos y los IDs internos no cambiaron.
+- `cardPresentation.ts` centraliza nombre, elemento, tipo, rareza y efecto visibles, y un test de integridad recorre todo el catálogo en los tres idiomas.
+- La suite actual tiene 20 tests: 18 preexistentes del juego y 2 de presentación localizada.
 - Las observaciones de cierre son la ausencia de tests automatizados de componentes/visual y la deuda conocida de Next.js/PostCSS, que bloquea producción pública.
 - La preparación documental de Fase 3 está completa: vistas pública/privada, canales de room/match/player, contratos API, eventos, snapshots, reconexión, autoridad, logs y tests requeridos.
 - Fase 3 no está implementada: no hay backend, realtime, base de datos, salas ni persistencia.
@@ -73,7 +75,7 @@ Dejar la base del proyecto preparada para que otra instancia continúe el desarr
 - Reutilizar el estado completo de la UI local como payload online o intentar proteger manos ocultándolas solo con React/CSS.
 
 ## Puntos de continuidad recomendados
-- Próximo paso: documentar schema/modelos y luego diseñar tablas, RLS, constraints e índices; todavía sin crear migraciones.
+- Próximo paso aprobado: Sprint 1, definir contratos compartidos online sin implementación; después vendrán MatchService en memoria, lobby local y recién entonces Supabase.
 - Mantener todos los cálculos y resultados exclusivamente en el motor; los componentes solo presentan su estado.
 - Mantener documentada la separación futura entre `PublicMatchView` y `PrivatePlayerView`; no implementarla sin aprobación de la fase online.
 - Mantener `stateVersion`, idempotencia y proyecciones filtradas como requisitos obligatorios de cualquier implementación futura.

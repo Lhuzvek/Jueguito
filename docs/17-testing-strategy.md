@@ -15,6 +15,8 @@
 - Cobertura del límite de mano, mazo vacío, historial y conservación del daño al resolver robos
 - Validación de cartas inexistentes y cartas que no pertenecen a la mano del jugador
 - Cobertura de efectos Tie+1 simultáneos, victoria de ambos jugadores y rondas consecutivas con mazos cortos
+- Test de integridad i18n que recorre las 30 cartas en ES/EN/PT y exige nombre, elemento, tipo, rareza y efecto visibles
+- Regresión explícita de que inglés conserva nombres canónicos mientras español y portugués localizan nombre y elemento
 
 ## Tests de seguridad futuros
 - validación de inputs

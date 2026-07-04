@@ -22,6 +22,7 @@
 
 ### Mejora posterior de UI local
 - Localización ES/EN/PT incorporada con español por defecto, selector global y persistencia local de preferencia
+- Localización visual del catálogo completada: 30 nombres de cartas, elementos, tipos, rarezas y efectos en ES/EN/PT, sin cambiar IDs ni datos canónicos
 - No cambia reglas, motor ni el cierre funcional de Fase 2
 
 ## Exploración futura de gameplay — No planificada
@@ -37,16 +38,18 @@
 - Próximo paso requiere aprobación explícita de alcance, tecnología, seguridad y rollout antes de escribir código
 
 ### Orden aprobado de ejecución futura
-1. Documentar schema y modelos.
-2. Diseñar tablas, RLS, constraints e índices.
-3. Crear migraciones Supabase.
-4. Implementar guest sessions.
-5. Implementar salas privadas.
-6. Implementar endpoints server-authoritative.
-7. Implementar realtime privado.
-8. Implementar reconexión.
-9. Agregar tests de RLS, API y flujo online.
+1. Sprint 1: contratos compartidos sin implementación (`OnlineMatchState`, vistas, comandos y eventos).
+2. Sprint 2: interfaz `MatchService` e implementación en memoria, sin Supabase ni realtime.
+3. Sprint 3: lobby local consumiendo exclusivamente `MatchService`.
+4. Sprint 4.1: schema, RLS, constraints, índices y migraciones Supabase.
+5. Sprint 4.2: sesiones guest y controles de abuso.
+6. Sprint 4.3: salas privadas y Route Handlers.
+7. Sprint 4.4: comandos server-authoritative, snapshots, idempotencia y concurrencia.
+8. Sprint 4.5: Broadcast privado, Presence y reconexión.
+9. Sprint 4.6: tests de RLS, API, privacidad y flujo online.
 10. Recién después evaluar quickplay.
+
+Cada sprint debe entregarse y revisarse por separado. La UI dependerá de `MatchService`, no de una implementación concreta; la segunda selección válida disparará la resolución internamente y no desde la UI.
 
 ## Fase 4
 - Añadir realtime y backend
