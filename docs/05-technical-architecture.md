@@ -35,6 +35,14 @@ La decisión está aceptada en ADR-012, pero todavía no está implementada ni c
 - Reglas del juego en funciones puras
 - Preparación para escalado a partidas online sin reescribir el motor
 
+## Convención de localización
+- Implementación liviana propia bajo `src/lib/i18n`, sin dependencias externas
+- `types.ts` define idiomas soportados; `dictionaries.ts` define keys planas tipadas; `useI18n.ts` expone `I18nProvider` y `useI18n`
+- Los componentes usan `t('namespace.key', params)` y no hardcodean texto visible para jugadores
+- El provider usa español por defecto, restaura `jueguito.language` desde `localStorage` y actualiza `<html lang>`
+- `LanguageSwitcher` es global y ofrece ES/EN/PT
+- `localStorage` guarda únicamente la preferencia de idioma, sin datos sensibles ni estado de partida
+
 ## Separación de vistas para el futuro online
 - La UI local actual opera sobre el estado completo únicamente como herramienta de QA en una sola máquina
 - La UI online no debe recibir ni consumir un `MatchState` completo

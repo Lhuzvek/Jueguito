@@ -6,6 +6,7 @@ import { RoundHistory } from './RoundHistory';
 import { CARD_DEFINITIONS } from '@/data/cards';
 import { createInitialMatch, createRevanchaState, resolveRound } from '@/lib/game/engine';
 import type { MatchState, RoundResolution } from '@/lib/game/types';
+import { useI18n } from '@/lib/i18n/useI18n';
 
 interface DuelBoardProps {
   playerAName: string;
@@ -14,6 +15,7 @@ interface DuelBoardProps {
 }
 
 export function DuelBoard({ playerAName, playerBName, onRestart }: DuelBoardProps) {
+  const { t } = useI18n();
   const [match, setMatch] = useState<MatchState>(() => createInitialMatch(playerAName, playerBName));
   const [selectedA, setSelectedA] = useState<string | null>(null);
   const [selectedB, setSelectedB] = useState<string | null>(null);
@@ -71,15 +73,15 @@ export function DuelBoard({ playerAName, playerBName, onRestart }: DuelBoardProp
       <header className="mb-3 flex flex-col gap-3 rounded-[1.5rem] border border-white/10 bg-slate-950/75 p-4 shadow-2xl shadow-black/30 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-full border border-cyan-400/20 bg-cyan-400/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.22em] text-cyan-200">Mesa de pruebas local</span>
-            <span className="text-xs text-slate-600">Ambas manos visibles · mismo dispositivo</span>
+            <span className="rounded-full border border-cyan-400/20 bg-cyan-400/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.22em] text-cyan-200">{t('duel.testTable')}</span>
+            <span className="text-xs text-slate-600">{t('duel.sharedDevice')}</span>
           </div>
-          <h1 className="mt-2 text-xl font-black tracking-tight text-white">Duelo elemental</h1>
-          <p className="mt-1 text-sm text-slate-400">{phase === 'choosing' ? 'Elegí una carta para cada jugador. Las selecciones se preparan boca abajo.' : 'Las cartas fueron reveladas. Revisá el resultado antes de continuar.'}</p>
+          <h1 className="mt-2 text-xl font-black tracking-tight text-white">{t('duel.title')}</h1>
+          <p className="mt-1 text-sm text-slate-400">{t(phase === 'choosing' ? 'duel.choosingHelp' : 'duel.resolvedHelp')}</p>
         </div>
         <div className="flex shrink-0 items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3">
           <div className="grid h-11 w-11 place-items-center rounded-xl bg-cyan-300 text-xl font-black text-slate-950">{displayedRoundNumber}</div>
-          <div><div className="text-[9px] font-bold uppercase tracking-[0.2em] text-slate-600">Ronda</div><div className="text-sm font-bold text-slate-200">{phase === 'choosing' ? 'Preparación' : 'Revelación'}</div></div>
+          <div><div className="text-[9px] font-bold uppercase tracking-[0.2em] text-slate-600">{t('duel.round')}</div><div className="text-sm font-bold text-slate-200">{t(phase === 'choosing' ? 'duel.preparation' : 'duel.reveal')}</div></div>
         </div>
       </header>
 
@@ -93,12 +95,12 @@ export function DuelBoard({ playerAName, playerBName, onRestart }: DuelBoardProp
 
           <div className="sticky bottom-4 z-20 flex flex-col gap-3 rounded-2xl border border-white/10 bg-slate-950/90 p-3 shadow-2xl shadow-black/50 backdrop-blur sm:flex-row sm:items-center sm:justify-between">
             <div className="px-2 text-sm text-slate-400">
-              {phase === 'resolved' ? 'Resultado guardado. Las cartas jugadas ya están en descarte.' : bothReady ? 'Ambas cartas están preparadas. Ya podés revelar.' : !selectedA && !selectedB ? 'Esperando las dos selecciones.' : `Esperando a ${!selectedA ? playerA.name : playerB.name}.`}
+              {phase === 'resolved' ? t('duel.resultSaved') : bothReady ? t('duel.bothReady') : !selectedA && !selectedB ? t('duel.waitingBoth') : t('duel.waitingPlayer', { name: !selectedA ? playerA.name : playerB.name })}
             </div>
             <div className="flex gap-2">
-              {phase === 'choosing' && (selectedA || selectedB) && <button className="rounded-xl border border-slate-700 px-4 py-3 text-sm font-semibold text-slate-300 transition hover:border-slate-500 hover:bg-slate-900" onClick={clearSelections} type="button">Reiniciar selección</button>}
+              {phase === 'choosing' && (selectedA || selectedB) && <button className="rounded-xl border border-slate-700 px-4 py-3 text-sm font-semibold text-slate-300 transition hover:border-slate-500 hover:bg-slate-900" onClick={clearSelections} type="button">{t('duel.resetSelection')}</button>}
               <button className="flex-1 rounded-xl bg-cyan-300 px-5 py-3 text-sm font-black text-slate-950 transition hover:bg-cyan-200 disabled:cursor-not-allowed disabled:bg-slate-800 disabled:text-slate-600 sm:flex-none" onClick={phase === 'resolved' ? prepareNextRound : revealAndResolveRound} disabled={phase === 'choosing' && !bothReady} type="button">
-                {phase === 'resolved' ? 'Siguiente ronda' : 'Revelar y resolver'}
+                {t(phase === 'resolved' ? 'duel.nextRound' : 'duel.revealAndResolve')}
               </button>
             </div>
           </div>

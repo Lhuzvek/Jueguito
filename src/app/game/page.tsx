@@ -3,11 +3,19 @@
 import { useState } from 'react';
 import { NicknameScreen } from '@/components/game/NicknameScreen';
 import { DuelBoard } from '@/components/game/DuelBoard';
+import { useI18n } from '@/lib/i18n/useI18n';
 
 export default function GamePage() {
-  const [playerAName, setPlayerAName] = useState('Jugador 1');
-  const [playerBName, setPlayerBName] = useState('Jugador 2');
+  const { t } = useI18n();
+  const [playerAName, setPlayerAName] = useState('');
+  const [playerBName, setPlayerBName] = useState('');
   const [started, setStarted] = useState(false);
+
+  function startDuel() {
+    if (!playerAName.trim()) setPlayerAName(t('nickname.player1'));
+    if (!playerBName.trim()) setPlayerBName(t('nickname.player2'));
+    setStarted(true);
+  }
 
   if (!started) {
     return (
@@ -23,7 +31,7 @@ export default function GamePage() {
                 setPlayerBName(value);
               }
             }}
-            onStart={() => setStarted(true)}
+            onStart={startDuel}
           />
         </div>
       </main>

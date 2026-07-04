@@ -20,6 +20,10 @@
 - La UI de esta fase es una herramienta de testing/QA en una sola máquina; no representa la UX ni el modelo de privacidad online
 - Observaciones: no existe todavía una suite automatizada de componentes/visual y continúa la deuda de seguridad de Next.js/PostCSS antes de producción pública
 
+### Mejora posterior de UI local
+- Localización ES/EN/PT incorporada con español por defecto, selector global y persistencia local de preferencia
+- No cambia reglas, motor ni el cierre funcional de Fase 2
+
 ## Exploración futura de gameplay — No planificada
 - Investigar 2 o 3 cartas simultáneas, apoyos, preparación, combos y defensas complejas solo después de una decisión explícita de producto
 - No forma parte de Fase 2 y no debe implementarse sin actualizar reglas, balance, motor, tests y documentación

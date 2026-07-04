@@ -28,6 +28,13 @@ Un duelo elemental por rondas donde cada jugador elige una carta, se comparan lo
 - Resultado de ronda con poder base, bonus elemental, valor de combate, efecto y daño final
 - Historial de rondas en orden reciente con nombres y cartas legibles
 - Pantalla de victoria con ronda decisiva y revancha destacada
+- Selector de idioma ES/EN/PT con español por defecto y preferencia persistida localmente
+
+## Localización de UI
+- Todos los textos visibles de navegación, preparación, duelo, historial, resultado y revancha salen de diccionarios centralizados
+- Español (`es`) es el idioma inicial; inglés (`en`) y portugués (`pt`) pueden seleccionarse en cualquier pantalla
+- Nombres propios de cartas y elementos conservan su identidad; tipos, rarezas y explicaciones de efectos sí se traducen
+- Las explicaciones localizadas describen Win+1, Guard1, Draw1 y Tie+1 sin modificar su lógica
 
 ## Principios de interacción local
 - La UI representa el estado producido por el motor y no recalcula resultados

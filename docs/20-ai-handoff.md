@@ -21,6 +21,8 @@ Dejar la base del proyecto preparada para que otra instancia continúe el desarr
 - Esa UI local es solo una herramienta de testing/QA en una máquina: puede mostrar ambas manos y no representa la experiencia ni la seguridad del futuro modo online.
 - Para online, cada cliente deberá recibir una vista pública del match y únicamente su vista privada; la mano y selección del rival nunca deben llegar al navegador.
 - El motor no fue modificado durante Fase 2; la UI consume `MatchState` y `RoundResolution` únicamente para el prototipo local.
+- La UI visible está localizada en ES/EN/PT mediante un provider liviano; español es el default y `jueguito.language` persiste la preferencia en `localStorage`.
+- Cartas y elementos mantienen sus nombres; labels, estados, tipos, rarezas y explicaciones de efectos usan diccionarios tipados.
 - Las observaciones de cierre son la ausencia de tests automatizados de componentes/visual y la deuda conocida de Next.js/PostCSS, que bloquea producción pública.
 - La preparación documental de Fase 3 está completa: vistas pública/privada, canales de room/match/player, contratos API, eventos, snapshots, reconexión, autoridad, logs y tests requeridos.
 - Fase 3 no está implementada: no hay backend, realtime, base de datos, salas ni persistencia.

@@ -36,6 +36,8 @@ Hoy el foco es mantener una base prolija, limpia y escalable para continuar sin 
 - La UI local es solo una herramienta de testing/QA en una máquina y puede mostrar ambas manos; no representa la UX online final.
 - El futuro modo online debe separar estado público y vista privada por jugador; jamás debe enviar la mano o selección pendiente del rival al cliente.
 - El motor no fue modificado durante Fase 2.
+- UI localizada en ES/EN/PT con español por defecto, selector global y preferencia `jueguito.language` en `localStorage`.
+- Los textos visibles deben agregarse a los tres diccionarios; nombres de cartas/elementos pueden permanecer sin traducir.
 - Preparación documental de Fase 3 completada: contratos públicos/privados, canales, eventos, snapshots, reconexión, validaciones, logs y gates de testing.
 - No hay implementación de Fase 3: sin backend, realtime, base de datos, salas ni persistencia.
 - Stack de Fase 3 aprobado en ADR-012: Supabase DB/Auth anonymous/Realtime, Route Handlers en Vercel y PostgreSQL como fuente de verdad.
@@ -159,6 +161,7 @@ La lógica de juego debe vivir en src/lib/game y no dentro de componentes React.
 16. No usar la visibilidad de React/CSS como control de privacidad; en online, filtrar manos y selecciones server-side antes de emitir respuestas, snapshots o eventos.
 17. Realtime no es fuente de verdad: persistir snapshot/evento en PostgreSQL antes de emitir Broadcast privado.
 18. No usar Postgres Changes sobre tablas privadas completas ni exponer `SUPABASE_SERVICE_ROLE_KEY` al cliente.
+19. Todo texto nuevo visible para jugadores debe usar una key de i18n presente en ES/EN/PT.
 
 ## Comandos útiles
 ```bash

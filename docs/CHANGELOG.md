@@ -1,5 +1,27 @@
 # Changelog
 
+## 2026-07-03 - Localización ES/EN/PT
+### Tipo
+- feat
+- ui
+- docs
+
+### Resumen
+- Se añadió un sistema liviano de i18n sin dependencias externas.
+- Español es el idioma por defecto y el selector global permite cambiar a inglés o portugués.
+- La preferencia se guarda en `localStorage` bajo `jueguito.language` y actualiza el idioma del documento.
+- Landing, nombres, tablero, manos, pilas, historial, resultados, botones y estados visibles usan keys tipadas.
+- Tipos, rarezas y explicaciones de Win+1, Guard1, Draw1 y Tie+1 están traducidos; nombres de cartas y elementos se conservan.
+
+### Convención
+- Todo texto nuevo para jugadores debe agregarse a los diccionarios ES/EN/PT y consumirse con `t(...)`.
+
+### Impacto en reglas
+No. El motor y el comportamiento del duelo no cambiaron.
+
+### Seguridad
+- `localStorage` contiene solo la preferencia de idioma, no secretos ni estado de partida.
+
 ## 2026-07-03 - Selección de Supabase para MVP online
 ### Tipo
 - docs
