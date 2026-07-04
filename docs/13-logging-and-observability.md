@@ -36,3 +36,21 @@
 - Métricas de partidas
 - Trazas de matchmaking y torneos
 - Alertas de error
+
+## Logging mínimo antes de implementar Fase 3
+- `requestId`, `eventId`, `matchId`, `roomId` cuando aplique, `roundNumber`, `stateVersion` y tipo de evento
+- actor interno o pseudónimo autorizado, nunca tokens ni credenciales
+- resultado de autenticación/autorización y código de rechazo estable
+- `idempotencyKey` hasheada o identificador correlacionable seguro
+- transición de estado anterior/nueva y duración de resolución del motor
+- éxito o fallo de persistencia y publicación realtime
+- desconexión, reconexión, gap de versión y recuperación por snapshot
+
+## Métricas mínimas futuras
+- selecciones aceptadas/rechazadas por código
+- latencia desde segunda selección hasta `round_resolved`
+- tasa de reintentos idempotentes y eventos duplicados descartados
+- reconexiones exitosas/fallidas y gaps de snapshot
+- errores de autorización y suscripciones denegadas
+
+Los logs operativos con cartas privadas deben estar restringidos; dashboards generales solo usan agregados o información ya pública.

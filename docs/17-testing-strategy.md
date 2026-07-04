@@ -23,6 +23,20 @@
 - casos de sesión inválida
 - rate limiting básico
 
+## Gates de testing antes de implementar Fase 3
+- Unit tests de proyección: `PublicMatchView` nunca contiene manos o selecciones pendientes
+- Unit tests de proyección privada: cada jugador recibe solo su mano, selección y errores
+- Tests de autorización de room, match, snapshots y canales privados
+- Tests de intención válida, carta inexistente, carta fuera de mano, ronda inválida y match finalizado
+- Tests de idempotencia, concurrencia y doble selección
+- Tests contractuales de schemas API y todos los event envelopes
+- Tests de orden, duplicación, gap de versión, snapshot y reconexión
+- Tests de integración server-authoritative comparando resolución online con el motor puro
+- Tests de filtrado de logs para impedir tokens, manos completas o selecciones no reveladas
+- Tests end-to-end de lobby → match → selección → reveal → resolución → revancha
+
+Ninguna implementación online se considera lista sin estos gates y sin resolver la deuda crítica de dependencias para producción pública.
+
 ## Tests de CI
 - pipeline debe ejecutar lint, typecheck, tests y build
 - los PRs deben quedar bloqueados si alguno falla

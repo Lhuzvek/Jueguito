@@ -32,32 +32,12 @@
 - Cada respuesta, snapshot o evento se filtrará server-side antes de enviarse al cliente
 - Los componentes del cliente solo podrán presentar la vista autorizada recibida; ocultar datos ya enviados no es una frontera de seguridad
 
-Dirección conceptual, todavía no implementada:
+Los contratos conceptuales canónicos están en `docs/11-api-contracts.md`:
+- `PublicMatchView`: ronda/estado, HP, conteos, cartas reveladas, historial público, conexión y ganador
+- `PrivatePlayerView`: mano propia, selección propia, acciones, errores privados y reconexión
+- Ambas vistas comparten `matchId`, `roundNumber` y `stateVersion` para sincronización y recuperación
 
-```ts
-type PublicMatchView = {
-  matchId: string;
-  roundNumber: number;
-  players: {
-    playerId: string;
-    nickname: string;
-    hp: number;
-    handCount: number;
-    deckCount: number;
-    discardCount: number;
-  }[];
-  history: PublicRoundHistory[];
-};
-
-type PrivatePlayerView = {
-  playerId: string;
-  hand: CardInstance[];
-  deckCount: number;
-  availableActions: PlayerAction[];
-};
-```
-
-`PublicRoundHistory`, `CardInstance` y `PlayerAction` son contratos futuros y no existen todavía en el código.
+Estos contratos no existen todavía en el código.
 
 ## Seguridad OWASP
 - La arquitectura debe preservar la separación entre cliente y servidor en fases futuras.

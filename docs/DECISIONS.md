@@ -41,3 +41,10 @@
 - Motivo: la privacidad de mano no puede depender de ocultar información en React o CSS; el servidor debe impedir que datos privados del rival lleguen al cliente.
 - Consecuencia: los futuros endpoints, snapshots y eventos deberán filtrar información server-side y separar canales o payloads públicos de los privados.
 - Estado: aceptada como dirección futura; no implementada durante Fase 2.
+
+## ADR-011: Canales separados y snapshots versionados para partidas online
+- Decisión: separar lobby, eventos públicos de match e información privada por jugador en `room:{roomId}`, `match:{matchId}` y `player:{playerId}`.
+- Decisión: proyectar `PublicMatchView` y `PrivatePlayerView` con el mismo `stateVersion`, usando snapshots para inicio, gaps y reconexión.
+- Motivo: impedir fugas de mano/selección, ordenar eventos, tolerar duplicados y recuperar clientes sin exponer el estado interno.
+- Consecuencia: toda implementación futura requiere autorización por canal, allowlists de campos, idempotencia y persistencia previa a la publicación de resoluciones.
+- Estado: aceptada como diseño de preparación; proveedor y tecnología de persistencia aún no decididos.

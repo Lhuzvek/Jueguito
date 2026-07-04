@@ -1,5 +1,29 @@
 # Changelog
 
+## 2026-07-03 - Preparación de arquitectura online Fase 3
+### Tipo
+- docs
+- architecture
+- security
+
+### Resumen
+- Se completó la preparación documental de Fase 3 sin implementar código online.
+- Se definieron `PublicMatchView` y `PrivatePlayerView` con `stateVersion` compartida.
+- Se diseñaron el flujo futuro de sala privada, selección simultánea, reveal, resolución, snapshots y reconexión.
+- Se separaron canales y eventos de lobby, match público y jugador privado.
+- Se documentaron contratos API de intención, errores privados, idempotencia y recuperación por snapshot.
+- Se ampliaron logging, observabilidad, anti-cheat y gates de tests necesarios antes de implementar.
+- ADR-011 registra canales separados y snapshots versionados como requisitos futuros.
+
+### Implementación
+- Solo documentación. No se agregó backend, realtime, base de datos, salas, quickplay, torneos ni ranked.
+
+### Impacto en reglas
+No. El servidor futuro deberá ejecutar el motor ya validado sin cambiar gameplay.
+
+### Seguridad
+- La deuda conocida de Next.js/PostCSS continúa pendiente y bloquea producción pública.
+
 ## 2026-07-03 - Cierre formal de Fase 2 UI local
 ### Tipo
 - docs

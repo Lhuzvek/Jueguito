@@ -22,6 +22,8 @@ Dejar la base del proyecto preparada para que otra instancia continúe el desarr
 - Para online, cada cliente deberá recibir una vista pública del match y únicamente su vista privada; la mano y selección del rival nunca deben llegar al navegador.
 - El motor no fue modificado durante Fase 2; la UI consume `MatchState` y `RoundResolution` únicamente para el prototipo local.
 - Las observaciones de cierre son la ausencia de tests automatizados de componentes/visual y la deuda conocida de Next.js/PostCSS, que bloquea producción pública.
+- La preparación documental de Fase 3 está completa: vistas pública/privada, canales de room/match/player, contratos API, eventos, snapshots, reconexión, autoridad, logs y tests requeridos.
+- Fase 3 no está implementada: no hay backend, realtime, base de datos, salas ni persistencia.
 
 ## Qué está definido y no debe cambiar sin revisión
 - Reglas del duelo 1v1
@@ -67,9 +69,10 @@ Dejar la base del proyecto preparada para que otra instancia continúe el desarr
 - Reutilizar el estado completo de la UI local como payload online o intentar proteger manos ocultándolas solo con React/CSS.
 
 ## Puntos de continuidad recomendados
-- Preparar el alcance documental y arquitectónico de Fase 3, sin implementarla todavía.
+- Revisar y aprobar el diseño documental de Fase 3 antes de elegir proveedor, persistencia o empezar código.
 - Mantener todos los cálculos y resultados exclusivamente en el motor; los componentes solo presentan su estado.
 - Mantener documentada la separación futura entre `PublicMatchView` y `PrivatePlayerView`; no implementarla sin aprobación de la fase online.
+- Mantener `stateVersion`, idempotencia y proyecciones filtradas como requisitos obligatorios de cualquier implementación futura.
 - Resolver la deuda de Next.js y PostCSS antes de cualquier producción pública.
 - Mantener realtime, salas, quickplay, torneos y ranked fuera de alcance hasta aprobación expresa.
 - Las ideas de múltiples cartas, apoyos, preparación y combos son exploraciones futuras documentadas, no alcance aprobado.

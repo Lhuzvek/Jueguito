@@ -24,10 +24,13 @@
 - Investigar 2 o 3 cartas simultáneas, apoyos, preparación, combos y defensas complejas solo después de una decisión explícita de producto
 - No forma parte de Fase 2 y no debe implementarse sin actualizar reglas, balance, motor, tests y documentación
 
-## Fase 3 — Próxima fase recomendada, no iniciada
-- Preparar arquitectura para salas y matchmaking
-- Diseñar contratos públicos/privados por jugador antes de implementar cualquier transporte online
-- No implementar realtime, salas, quickplay ni persistencia sin una aprobación específica de alcance
+## Fase 3 — Preparación documental completada; implementación no iniciada
+- Definidas `PublicMatchView` y `PrivatePlayerView` versionadas
+- Definidos lobby privado, selección simultánea, snapshots, reconexión y validaciones server-authoritative
+- Definidos canales `room:{roomId}`, `match:{matchId}` y `player:{playerId}` con eventos públicos/privados
+- Definidos logs, threat cases y gates de testing previos a implementación
+- No existen todavía backend, realtime, base de datos, salas, quickplay ni persistencia
+- Próximo paso requiere aprobación explícita de alcance, tecnología, seguridad y rollout antes de escribir código
 
 ## Fase 4
 - Añadir realtime y backend

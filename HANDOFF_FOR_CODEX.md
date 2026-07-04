@@ -36,6 +36,8 @@ Hoy el foco es mantener una base prolija, limpia y escalable para continuar sin 
 - La UI local es solo una herramienta de testing/QA en una máquina y puede mostrar ambas manos; no representa la UX online final.
 - El futuro modo online debe separar estado público y vista privada por jugador; jamás debe enviar la mano o selección pendiente del rival al cliente.
 - El motor no fue modificado durante Fase 2.
+- Preparación documental de Fase 3 completada: contratos públicos/privados, canales, eventos, snapshots, reconexión, validaciones, logs y gates de testing.
+- No hay implementación de Fase 3: sin backend, realtime, base de datos, salas ni persistencia.
 - Tests del engine existentes.
 - Robo de fin de ronda corregido y cubierto: descarte, Draw1 extra y robo normal con límite de mano.
 - Selecciones inválidas cubiertas: el engine rechaza cartas inexistentes o ajenas a la mano del jugador.
@@ -188,7 +190,7 @@ Después debe responder:
 - próximos pasos recomendados
 
 Siguiente tarea recomendada:
-- preparar Fase 3 a nivel de alcance y arquitectura, sin implementarla todavía
+- revisar y aprobar el diseño documental de Fase 3 antes de cualquier implementación
 - recordar que esta UI compartida es para QA local y no debe convertirse directamente en la vista online
 - no avanzar a realtime, salas, quickplay, torneos ni ranked sin aprobación
 - no implementar todavía múltiples cartas, apoyos, preparación, combos ni efectos defensivos nuevos; son solo ideas futuras

@@ -57,3 +57,24 @@ Aplicar límites para acciones costosas como crear sala, entrar a una sala, envi
 - expiración de sesión
 - invalidación al cerrar o desconectar
 - protección contra fixation
+
+## Validaciones obligatorias para Fase 3 futura
+- Autenticar la sesión o credencial guest antes de cualquier room, match o canal
+- Derivar `playerId` desde la sesión, no desde un payload confiado
+- Validar pertenencia del jugador al room y match
+- Validar schema, tamaño, ronda esperada y fase `waiting_for_selections`
+- Validar que la carta existe y pertenece a la mano autoritativa del jugador
+- Aplicar idempotencia y protección contra replay/doble selección
+- Resolver daño, efectos, robos, descarte y victoria exclusivamente en servidor
+- Persistir evento/snapshot antes de emitir confirmación pública de resolución
+- Proyectar payloads mediante allowlist y probar que el canal público nunca contiene manos o selecciones pendientes
+
+## Threat cases mínimos para pruebas
+- Acceso a room/match ajeno y suscripción a `player:{otroPlayerId}`
+- Carta inexistente, carta del rival o carta ya descartada
+- Selección para ronda vieja/futura o match terminado
+- Dos selecciones concurrentes y retry con igual/distinta idempotencyKey
+- Payload malformado, sobredimensionado o con campos privados inyectados
+- Evento público que accidentalmente contiene mano o selección pendiente
+- Reconexión intentando obtener snapshot privado ajeno
+- Reordenamiento, duplicación o pérdida de eventos realtime

@@ -1,30 +1,52 @@
 # 10. Server Authoritative Design
 
+## Estado
+Diseño futuro documentado; no hay servidor ni persistencia implementados.
+
 ## Principio
-El servidor debe ser la fuente de verdad del estado del juego.
+El servidor será la única fuente de verdad del match. El cliente enviará intenciones y presentará vistas autorizadas; nunca decidirá resultados.
 
-## Reglas del MVP local
-- La UI local puede simular la lógica de juego
-- La lógica debe estar encapsulada en un motor puro
-- En futuras versiones, el servidor validará cada movimiento
-- El acceso del prototipo local al estado completo se acepta solo para testing manual en una máquina y no define el contrato online
+## Límite con el prototipo local
+- La UI local ejecuta el motor y accede al estado completo solo para QA en una máquina.
+- Ese flujo no define contratos online ni controles de seguridad.
+- El motor puro se reutilizará del lado autoritativo sin mover reglas a componentes React.
 
-## Autoridad y privacidad futuras
-- El servidor mantendrá el estado completo y será el único responsable de resolver rondas, daño, efectos y victoria
-- El cliente enviará intenciones de acción, no resultados calculados
-- Antes de aceptar una selección, el servidor comprobará que la carta existe, pertenece a la mano del jugador y puede jugarse en la ronda actual
-- La selección permanecerá privada hasta que la ronda sea resuelta por el servidor
-- El servidor derivará una vista pública común y una vista privada distinta para cada jugador
-- El historial público solo incluirá rondas ya resueltas e información que haya sido revelada
+## Estado interno y proyecciones
+- El servidor mantiene un estado interno completo no serializable directamente hacia clientes.
+- `PublicMatchView` es una proyección común para participantes autorizados.
+- `PrivatePlayerView` es una proyección distinta para cada jugador.
+- Toda respuesta, snapshot y evento se construye desde una allowlist de campos; no se elimina información sensible después de serializar.
 
-## Contratos conceptuales de lectura
-- `PublicMatchView`: estado compartido, HP, conteos y rondas resueltas
-- `PrivatePlayerView`: mano propia y acciones disponibles para el jugador autorizado
-- Ningún endpoint, snapshot o evento deberá serializar el estado completo del match hacia un cliente
-- Estos contratos son una dirección arquitectónica; no se implementan durante la Fase 2 local
+## Pipeline obligatorio de una intención
+1. Autenticar sesión o credencial guest.
+2. Autorizar pertenencia a room y match.
+3. Validar schema, tamaño, tipos e `idempotencyKey`.
+4. Validar que el match sigue activo y la ronda espera selección.
+5. Validar que la carta existe y pertenece a la mano del jugador.
+6. Rechazar selección duplicada conflictiva o replay; aceptar retry idempotente.
+7. Guardar selección de forma privada sin emitirla al canal público.
+8. Cuando ambas selecciones existen, resolver daño, efectos, robos y victoria en el servidor.
+9. Persistir evento autoritativo y snapshot versionado antes de notificar éxito público.
+10. Proyectar y emitir vistas pública/privadas filtradas.
 
-## Medidas de control
-- Validación de cartas disponibles
-- Validación de turnos y rondas
-- Rechazo de movimientos inválidos
-- Registros de eventos
+## Estado de ronda futuro
+- `waiting_for_players`
+- `waiting_for_selections`
+- `ready_to_resolve`
+- `resolved`
+- `finished`
+
+Las transiciones solo pueden producirse server-side. `both_players_selected` revela readiness, no contenido.
+
+## Persistencia conceptual
+- Event log append-only para acciones aceptadas y resultados autoritativos.
+- Snapshot versionado después de cada ronda resuelta y al terminar el match.
+- Escritura atómica o transaccional entre cambio de estado, evento y versión.
+- Restricción de unicidad por `matchId + roundNumber + playerId` para selección activa.
+- Retención y tecnología de almacenamiento se decidirán antes de implementar; no hay base de datos elegida.
+
+## Fallos y recuperación
+- Un retry con la misma `idempotencyKey` devuelve el resultado original sin duplicar la acción.
+- Si persiste el evento pero falla la emisión realtime, los clientes recuperan estado mediante snapshot.
+- Si el servidor no puede persistir la resolución, no publica `round_resolved`.
+- La reconexión nunca cambia la selección ni resuelve una ronda por sí sola.
