@@ -57,6 +57,10 @@ export function resolveRound(match: MatchState, selectionA: PlayerSelection, sel
     throw new Error('Invalid card selected');
   }
 
+  if (!match.players.playerA.hand.includes(selectionA.cardId) || !match.players.playerB.hand.includes(selectionB.cardId)) {
+    throw new Error('Selected card is not in player hand');
+  }
+
   const roundResolution = resolveRoundCore(match, cardA, cardB);
 
   const players = { ...match.players };

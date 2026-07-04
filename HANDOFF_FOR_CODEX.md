@@ -19,6 +19,7 @@ El objetivo es crecer desde un MVP local hacia un producto más completo en etap
 Hoy el foco es mantener una base prolija, limpia y escalable para continuar sin introducir deuda innecesaria.
 
 ## Estado actual real del proyecto
+- Fase 1 del motor local puro cerrada formalmente con observaciones el 2026-07-03.
 - Git inicializado.
 - Primer commit base creado.
 - Documentación completa en /docs.
@@ -30,6 +31,7 @@ Hoy el foco es mantener una base prolija, limpia y escalable para continuar sin 
 - UI local implementada.
 - Tests del engine existentes.
 - Robo de fin de ronda corregido y cubierto: descarte, Draw1 extra y robo normal con límite de mano.
+- Selecciones inválidas cubiertas: el engine rechaza cartas inexistentes o ajenas a la mano del jugador.
 - Build funcionando.
 - Docs check funcionando.
 - Lint y typecheck funcionando.
@@ -43,7 +45,7 @@ Hoy el foco es mantener una base prolija, limpia y escalable para continuar sin 
 - La deuda no bloquea el desarrollo local, pero sí bloquea producción pública hasta resolverse.
 
 ## Estado de checks
-Último resultado conocido después de verificar el cambio de robo de fin de ronda:
+Resultado de la auditoría final de Fase 1:
 - lint: aprobado
 - typecheck: aprobado
 - test: aprobado
@@ -53,8 +55,8 @@ Hoy el foco es mantener una base prolija, limpia y escalable para continuar sin 
 
 ## Tests actuales
 - 2 archivos de tests.
-- 13 tests totales pasaron en la última corrida general.
-- Tests actuales del engine: 10.
+- 17 tests totales pasaron en la última corrida general.
+- Tests actuales del engine: 14.
 
 ### Qué validan los tests del engine
 - daño exacto
@@ -68,12 +70,13 @@ Hoy el foco es mantener una base prolija, limpia y escalable para continuar sin 
 - check de fin por HP 0
 - draw con mazo vacío
 - revancha
+- carta inexistente y carta fuera de la mano
+- empate con Tie+1 en ambos jugadores
+- victoria explícita del jugador B
+- mazos cortos durante rondas consecutivas
 
-### Casos faltantes por cubrir
-- carta inválida
-- empate con efectos múltiples
-- victoria del jugador B
-- mazos cortos y varias rondas
+### Cobertura pendiente no bloqueante
+- test explícito de victoria del jugador A mediante resolveRound; la implementación contempla esa dirección, pero la regresión actual cubre explícitamente al jugador B
 
 ## Estructura importante
 - docs/
@@ -173,7 +176,7 @@ Después debe responder:
 - deuda conocida
 - próximos pasos recomendados
 
-Siguiente tarea probable:
-- mejorar cobertura de tests faltantes del engine
-- o cerrar Fase 1 motor local
-- o avanzar a Fase 2 UI local, pero solo después de aprobar estado base
+Siguiente tarea recomendada:
+- avanzar a Fase 2 UI local con mejoras visuales y refinamiento de UX, sin cambiar reglas
+- mantener documentada la regresión pendiente de victoria del jugador A
+- no avanzar a realtime, salas, quickplay, torneos ni ranked sin aprobación

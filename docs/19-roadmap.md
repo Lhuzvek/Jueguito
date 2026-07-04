@@ -9,10 +9,11 @@
 - Establecer estrategia de branching y release
 - Documentar seguridad y observabilidad desde el inicio
 
-## Fase 1
-- Implementar prototipo local 1v1
+## Fase 1 — Completada
+- Prototipo local 1v1 y motor puro implementados y verificados
+- Cierre formal con observaciones: deuda de seguridad de dependencias para producción y test explícito de victoria del jugador A pendiente
 
-## Fase 2
+## Fase 2 — Próximo paso
 - Añadir mejoras visuales y refinamiento de UX
 
 ## Fase 3

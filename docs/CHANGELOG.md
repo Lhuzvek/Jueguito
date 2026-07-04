@@ -1,5 +1,40 @@
 # Changelog
 
+## 2026-07-03 - Cierre formal de Fase 1
+### Tipo
+- docs
+- audit
+
+### Resumen
+- Se auditó y cerró formalmente la Fase 1 del motor local puro con observaciones.
+- Lint, typecheck, 17 tests, build y docs:check pasan.
+- Se verificó la implementación de reglas, descartes, robos, límites, validaciones, revancha, historial y ambas direcciones de victoria.
+- Fase 2 UI local queda como próximo paso, sin cambios de reglas.
+
+### Observaciones
+- security:audit continúa fallando por 1 vulnerabilidad crítica en Next.js y 1 moderada en PostCSS; producción pública permanece bloqueada.
+- Falta una regresión explícita de victoria del jugador A mediante resolveRound, aunque esa dirección está implementada.
+
+### Impacto en reglas
+No.
+
+## 2026-07-03 - Cobertura restante del engine
+### Tipo
+- fix
+- test
+- docs
+
+### Resumen
+- El engine ahora rechaza cartas existentes que no estén en la mano del jugador, además de cartas inexistentes.
+- Los tests del engine usan estados de mano deterministas para validar selecciones reales.
+- Se cubrieron Tie+1 simultáneo, victoria del jugador B y rondas consecutivas con mazos cortos.
+
+### Impacto en reglas
+No. Se reforzó la regla existente que limita la selección a cartas de la mano.
+
+### Seguridad
+Sin cambios en dependencias o controles de seguridad. Se mantiene la deuda conocida de Next.js y PostCSS.
+
 ## 2026-07-03 - Corrección del robo de fin de ronda
 ### Tipo
 - fix

@@ -13,6 +13,11 @@
 - Validación de lógica de juego independiente de UI
 - Regresiones del orden de fin de ronda: descarte, Draw1 extra y robo normal
 - Cobertura del límite de mano, mazo vacío, historial y conservación del daño al resolver robos
+- Validación de cartas inexistentes y cartas que no pertenecen a la mano del jugador
+- Cobertura de efectos Tie+1 simultáneos, victoria del jugador B y rondas consecutivas con mazos cortos
+
+## Cobertura pendiente tras Fase 1
+- Añadir una regresión explícita de victoria del jugador A mediante `resolveRound`; la dirección está implementada, pero la suite solo prueba de forma explícita la victoria del jugador B
 
 ## Tests de seguridad futuros
 - validación de inputs
