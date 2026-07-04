@@ -54,3 +54,10 @@
 - errores de autorización y suscripciones denegadas
 
 Los logs operativos con cartas privadas deben estar restringidos; dashboards generales solo usan agregados o información ya pública.
+
+## Observabilidad del stack aprobado
+- Correlacionar request de Vercel, escritura PostgreSQL y Broadcast mediante `requestId`, `eventId` y `stateVersion`.
+- Medir por separado fallo de persistencia y fallo de publicación Realtime.
+- Alertar cuando un Broadcast queda detrás del último snapshot persistido.
+- Registrar denegaciones RLS sin incluir JWT, service role, mano o selección privada.
+- Auditar tareas de limpieza de anonymous users y rooms expiradas sin almacenar datos innecesarios.

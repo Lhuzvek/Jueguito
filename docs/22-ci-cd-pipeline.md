@@ -38,6 +38,14 @@ Debe correr:
 - CodeQL si aplica
 - secret scanning si está habilitado en GitHub
 
+### Gates futuros de Fase 3
+- levantar Supabase local/efímero
+- aplicar migraciones desde cero
+- generar/verificar tipos de DB si se adoptan
+- ejecutar tests de RLS, constraints, idempotencia y proyecciones
+- verificar que ningún bundle cliente contenga service role, DB URL o secretos Turnstile/Cron
+- bloquear preview público mientras persista deuda crítica o fallen tests de autorización
+
 ### docs-check.yml
 Debe validar:
 - que cambios en src/ incluyan cambios en docs/ salvo excepciones explícitas

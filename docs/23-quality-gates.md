@@ -43,6 +43,17 @@ Si cambia auth/session/API:
 - tests de abuso básicos
 - OWASP baseline actualizado si corresponde
 
+## Gate de Fase 3 Supabase
+- migraciones reproducibles y rollback documentado
+- RLS habilitada y tests positivos/negativos aprobados
+- constraints de selección, idempotencia y `stateVersion` verificadas
+- `PublicMatchView` y `PrivatePlayerView` sin fugas cruzadas
+- persistencia confirmada antes de Broadcast
+- service role ausente del cliente
+- límites, CAPTCHA y limpieza de guests definidos
+- snapshots y reconexión probados ante pérdida/duplicación de eventos
+- sin preview público ni producción mientras exista vulnerabilidad crítica conocida
+
 ## Gate de deploy
 Antes de producción:
 - build OK

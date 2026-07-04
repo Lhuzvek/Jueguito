@@ -6,6 +6,16 @@
 - Tailwind CSS
 - Vitest para pruebas
 
+## Stack aprobado para Fase 3 online
+- Next.js en Vercel para frontend y Route Handlers server-authoritative
+- Supabase PostgreSQL como fuente de verdad y almacenamiento de snapshots/eventos
+- Supabase Auth anonymous para sesiones guest temporales
+- Supabase Realtime con Broadcast privado y Presence como transporte
+- RLS para autorización de datos y suscripciones
+- `stateVersion`, restricciones únicas e `idempotencyKey` para concurrencia
+
+La decisión está aceptada en ADR-012, pero todavía no está implementada ni configurada.
+
 ## Arquitectura del MVP
 - UI en App Router para landing, ingreso de nicknames y tablero de duelo
 - Motor de juego separado en módulos puros bajo src/lib/game
@@ -60,3 +70,5 @@ Estos contratos no existen todavía en el código.
 - Sin login
 - Sin realtime
 - Sin persistencia entre sesiones
+
+Estas restricciones describen la implementación actual. La Fase 3 futura tiene stack aprobado, no código ni servicios activos.

@@ -1,7 +1,14 @@
 # 09. Realtime Architecture
 
 ## Estado
-Fase 3 tiene preparación documental, pero no implementación. No existen proveedor realtime, canales, backend, persistencia ni salas.
+Supabase Realtime fue elegido, pero no está configurado. No existen canales, backend, persistencia ni salas implementadas.
+
+## Proveedor aprobado
+- Broadcast privado para eventos explícitos y filtrados.
+- Presence para conexión/readiness efímeros, nunca como fuente de verdad.
+- RLS de Realtime para autorizar room, match y player.
+- PostgreSQL/snapshots para rehidratación ante duda o gap.
+- No usar Postgres Changes sobre tablas privadas completas.
 
 ## Topología futura de canales
 
@@ -61,5 +68,5 @@ La visibilidad y payload de cada evento se especifican en `docs/12-event-model.m
 - Nunca se reconstruye la vista enviando el estado interno completo del match.
 - La selección privada confirmada puede restaurarse solo al jugador propietario.
 
-## Recomendación técnica futura
-Preferir un servicio gestionado de realtime, sujeto a una evaluación posterior. La decisión de proveedor, autenticación y persistencia queda fuera de esta preparación documental.
+## Regla de consistencia
+Persistir primero, emitir después. Si Broadcast falla, el cliente recupera el estado desde snapshots en PostgreSQL; nunca se reconstruye la verdad solo desde Presence o mensajes efímeros.

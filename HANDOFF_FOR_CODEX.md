@@ -38,6 +38,8 @@ Hoy el foco es mantener una base prolija, limpia y escalable para continuar sin 
 - El motor no fue modificado durante Fase 2.
 - Preparación documental de Fase 3 completada: contratos públicos/privados, canales, eventos, snapshots, reconexión, validaciones, logs y gates de testing.
 - No hay implementación de Fase 3: sin backend, realtime, base de datos, salas ni persistencia.
+- Stack de Fase 3 aprobado en ADR-012: Supabase DB/Auth anonymous/Realtime, Route Handlers en Vercel y PostgreSQL como fuente de verdad.
+- No hay Supabase configurado, dependencias agregadas, schema ni migraciones; el siguiente paso es documentar modelos/tablas/RLS/constraints.
 - Tests del engine existentes.
 - Robo de fin de ronda corregido y cubierto: descarte, Draw1 extra y robo normal con límite de mano.
 - Selecciones inválidas cubiertas: el engine rechaza cartas inexistentes o ajenas a la mano del jugador.
@@ -155,6 +157,8 @@ La lógica de juego debe vivir en src/lib/game y no dentro de componentes React.
 14. No marcar una tarea como terminada si falla lint, typecheck, test, build o docs:check.
 15. security:audit puede fallar solo por la deuda conocida ya documentada, pero debe reportarse siempre.
 16. No usar la visibilidad de React/CSS como control de privacidad; en online, filtrar manos y selecciones server-side antes de emitir respuestas, snapshots o eventos.
+17. Realtime no es fuente de verdad: persistir snapshot/evento en PostgreSQL antes de emitir Broadcast privado.
+18. No usar Postgres Changes sobre tablas privadas completas ni exponer `SUPABASE_SERVICE_ROLE_KEY` al cliente.
 
 ## Comandos útiles
 ```bash
@@ -190,7 +194,7 @@ Después debe responder:
 - próximos pasos recomendados
 
 Siguiente tarea recomendada:
-- revisar y aprobar el diseño documental de Fase 3 antes de cualquier implementación
+- documentar schema/modelos y diseñar tablas, RLS, constraints e índices antes de crear migraciones
 - recordar que esta UI compartida es para QA local y no debe convertirse directamente en la vista online
 - no avanzar a realtime, salas, quickplay, torneos ni ranked sin aprobación
 - no implementar todavía múltiples cartas, apoyos, preparación, combos ni efectos defensivos nuevos; son solo ideas futuras

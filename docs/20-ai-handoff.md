@@ -24,6 +24,8 @@ Dejar la base del proyecto preparada para que otra instancia continúe el desarr
 - Las observaciones de cierre son la ausencia de tests automatizados de componentes/visual y la deuda conocida de Next.js/PostCSS, que bloquea producción pública.
 - La preparación documental de Fase 3 está completa: vistas pública/privada, canales de room/match/player, contratos API, eventos, snapshots, reconexión, autoridad, logs y tests requeridos.
 - Fase 3 no está implementada: no hay backend, realtime, base de datos, salas ni persistencia.
+- ADR-012 aprobó Supabase PostgreSQL, Auth anonymous y Realtime, con Route Handlers en Vercel; la decisión está documentada pero no configurada.
+- PostgreSQL/snapshots serán la fuente de verdad; Realtime solo transportará Broadcast privado/Presence después de persistir.
 
 ## Qué está definido y no debe cambiar sin revisión
 - Reglas del duelo 1v1
@@ -69,7 +71,7 @@ Dejar la base del proyecto preparada para que otra instancia continúe el desarr
 - Reutilizar el estado completo de la UI local como payload online o intentar proteger manos ocultándolas solo con React/CSS.
 
 ## Puntos de continuidad recomendados
-- Revisar y aprobar el diseño documental de Fase 3 antes de elegir proveedor, persistencia o empezar código.
+- Próximo paso: documentar schema/modelos y luego diseñar tablas, RLS, constraints e índices; todavía sin crear migraciones.
 - Mantener todos los cálculos y resultados exclusivamente en el motor; los componentes solo presentan su estado.
 - Mantener documentada la separación futura entre `PublicMatchView` y `PrivatePlayerView`; no implementarla sin aprobación de la fase online.
 - Mantener `stateVersion`, idempotencia y proyecciones filtradas como requisitos obligatorios de cualquier implementación futura.

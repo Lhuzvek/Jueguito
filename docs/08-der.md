@@ -1,21 +1,33 @@
 # 08. DER
 
-## Entidades principales
-- PlayerState: representa a cada jugador y su estado de partida
-- MatchState: representa la partida completa
-- RoundResolution: representa una ronda resuelta
-- CardDefinition: representa la definición base de una carta
+## Estado
+DER conceptual de Fase 3. No representa tablas creadas ni migraciones aplicadas.
 
-## Relaciones conceptuales
-- Un MatchState tiene dos PlayerState
-- Un MatchState tiene cero o muchas RoundResolution
-- Cada RoundResolution referencia exactamente dos cartas jugadas
-- Cada CardDefinition puede aparecer en muchas rondas y muchas manos
+## Relaciones candidatas
 
-## Resumen de dominio
-- El motor de juego genera MatchState a partir de reglas puras
-- La UI consume el MatchState para renderizar tablero, mano e historial
-- El historial permite reconstruir el transcurso de la partida
+```text
+auth.users (Supabase Auth)
+  1 ── 1 guest_profiles
+guest_profiles
+  1 ── N room_members N ── 1 rooms
+rooms
+  1 ── 0..1 matches
+matches
+  1 ── 2 match_players
+  1 ── N card_instances
+  1 ── N round_selections
+  1 ── N round_results
+  1 ── N match_events
+  1 ── N match_snapshots
+guest_profiles
+  1 ── N idempotency_records
+```
 
-## Observación
-El modelo de dominio debe mantenerse estable antes de introducir persistencia, realtime o salas.
+## Límites de privacidad
+- `round_results` contiene únicamente información ya pública.
+- `round_selections`, manos en `card_instances` y snapshots internos son privados.
+- `PublicMatchView` y `PrivatePlayerView` son proyecciones, no tablas expuestas directamente.
+- Realtime publica payloads derivados y allowlisted; no replica filas privadas completas.
+
+## Próximo paso de diseño
+Definir columnas, claves, enums, retención, políticas RLS, constraints e índices antes de crear la primera migración Supabase.

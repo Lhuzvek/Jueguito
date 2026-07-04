@@ -37,6 +37,14 @@
 
 Ninguna implementación online se considera lista sin estos gates y sin resolver la deuda crítica de dependencias para producción pública.
 
+## Gates específicos del stack Supabase
+- Ejecutar migraciones y tests contra un entorno Supabase local/efímero, nunca contra producción.
+- Probar RLS con jugador A, jugador B, guest ajeno y service role diferenciados.
+- Probar autorización negativa de topics `room:*`, `match:*` y `player:*`.
+- Probar que fallar persistencia impide emitir `round_resolved`.
+- Probar rehidratación desde snapshot cuando Broadcast se pierde, duplica o reordena.
+- Probar abuso de anonymous sign-up, rate limits, expiración y limpieza de guests.
+
 ## Tests de CI
 - pipeline debe ejecutar lint, typecheck, tests y build
 - los PRs deben quedar bloqueados si alguno falla

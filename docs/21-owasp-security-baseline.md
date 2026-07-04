@@ -76,6 +76,15 @@ Establecer una baseline de seguridad desde el inicio del proyecto, aunque el MVP
 - Estas vulnerabilidades deben tratarse como deuda de seguridad pendiente y como bloqueo para producción hasta que se actualicen las dependencias o se aplique un parche compatible.
 - Mientras tanto, el pipeline de seguridad debe marcar el estado como fallido o warning explícito en PRs y no permitir despliegues a producción sin seguimiento.
 
+## Baseline aprobada para Supabase futuro
+- Auth anonymous entrega identidad temporal; no equivale a usar acceso público con una publishable key.
+- RLS obligatoria para datos, Broadcast y Presence.
+- Service role exclusivamente server-side, nunca en browser, logs ni variables `NEXT_PUBLIC_`.
+- Turnstile/CAPTCHA, rate limiting y limpieza programada para abuso de guests.
+- PostgreSQL/snapshots son fuente de verdad; eventos Realtime pueden perderse y deben recuperarse por versión.
+- No usar Postgres Changes sobre tablas privadas completas.
+- Resolver la deuda actual de Next.js/PostCSS antes de cualquier preview público o producción.
+
 ## OWASP ASVS / controles futuros
 Controles recomendados para implementar progresivamente:
 - validación de inputs

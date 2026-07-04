@@ -1,5 +1,30 @@
 # Changelog
 
+## 2026-07-03 - Selección de Supabase para MVP online
+### Tipo
+- docs
+- architecture
+- security
+
+### Resumen
+- ADR-012 aprueba Supabase PostgreSQL, Auth anonymous y Realtime para Fase 3.
+- Next.js/Vercel Route Handlers serán la capa server-authoritative.
+- PostgreSQL, eventos persistidos y snapshots versionados serán la fuente de verdad.
+- Supabase Broadcast privado y Presence transportarán notificaciones posteriores a la persistencia.
+- Se documentaron entidades candidatas, DER, RLS, constraints, idempotencia, deploy, CI y quality gates.
+- Se añadió `.env.example` con placeholders públicos y privados, sin credenciales reales.
+
+### Implementación
+- Solo documentación y placeholders. No se configuró Supabase, no se crearon schema/migraciones, no se agregaron dependencias ni servicios realtime.
+
+### Impacto en reglas
+No.
+
+### Seguridad
+- Service role y DB URL quedan restringidas al servidor.
+- Se prohíbe Postgres Changes sobre tablas privadas completas.
+- Continúa el bloqueo de producción pública por la deuda conocida de Next.js/PostCSS.
+
 ## 2026-07-03 - Preparación de arquitectura online Fase 3
 ### Tipo
 - docs

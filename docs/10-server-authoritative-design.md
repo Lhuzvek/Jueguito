@@ -1,7 +1,7 @@
 # 10. Server Authoritative Design
 
 ## Estado
-Diseño futuro documentado; no hay servidor ni persistencia implementados.
+Diseño aprobado con Route Handlers de Next.js/Vercel y Supabase PostgreSQL; todavía no implementado.
 
 ## Principio
 El servidor será la única fuente de verdad del match. El cliente enviará intenciones y presentará vistas autorizadas; nunca decidirá resultados.
@@ -43,7 +43,14 @@ Las transiciones solo pueden producirse server-side. `both_players_selected` rev
 - Snapshot versionado después de cada ronda resuelta y al terminar el match.
 - Escritura atómica o transaccional entre cambio de estado, evento y versión.
 - Restricción de unicidad por `matchId + roundNumber + playerId` para selección activa.
-- Retención y tecnología de almacenamiento se decidirán antes de implementar; no hay base de datos elegida.
+- Supabase PostgreSQL fue elegido; schema, retención y estrategia transaccional todavía deben diseñarse.
+
+## Responsabilidades aprobadas
+- Route Handlers: autenticar, autorizar, validar schemas/idempotencia y ejecutar el motor.
+- PostgreSQL: constraints, estado canónico, eventos y snapshots versionados.
+- Supabase Auth: identidad anonymous/guest.
+- Supabase Realtime: Broadcast privado y Presence posteriores a la persistencia.
+- Cliente: enviar intenciones, presentar vistas y rehidratar desde snapshot ante duda.
 
 ## Fallos y recuperación
 - Un retry con la misma `idempotencyKey` devuelve el resultado original sin duplicar la acción.

@@ -69,6 +69,14 @@ Aplicar límites para acciones costosas como crear sala, entrar a una sala, envi
 - Persistir evento/snapshot antes de emitir confirmación pública de resolución
 - Proyectar payloads mediante allowlist y probar que el canal público nunca contiene manos o selecciones pendientes
 
+## Controles específicos de Supabase
+- Activar RLS en toda tabla expuesta y en autorización de Broadcast/Presence.
+- Tratar anonymous users como identidades autenticadas temporales, no como acceso público anónimo.
+- Mantener `SUPABASE_SERVICE_ROLE_KEY` exclusivamente server-side y con uso mínimo/auditable.
+- No otorgar al cliente escritura directa sobre estado canónico, resultados o snapshots.
+- Aplicar CAPTCHA/Turnstile, rate limiting y limpieza programada para evitar abuso de guest users.
+- Preferir Broadcast privado con payload explícito; prohibir Postgres Changes sobre tablas que contengan manos, selecciones o snapshots internos.
+
 ## Threat cases mínimos para pruebas
 - Acceso a room/match ajeno y suscripción a `player:{otroPlayerId}`
 - Carta inexistente, carta del rival o carta ya descartada

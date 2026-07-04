@@ -1,13 +1,14 @@
 # 11. API Contracts
 
 ## Estado
-Contratos conceptuales para preparación de Fase 3. No hay backend, endpoints ni schemas implementados.
+Contratos conceptuales para Route Handlers server-authoritative en Vercel. No hay endpoints ni schemas implementados.
 
 ## Principios
 - JSON tipado y validado server-side.
 - El cliente envía intenciones, no mutaciones de estado ni resultados.
 - Toda lectura devuelve una proyección autorizada, nunca el estado interno completo.
 - Errores públicos no filtran existencia de salas, jugadores, cartas privadas ni selecciones rivales.
+- Route Handlers usan la sesión Supabase Auth para derivar `playerId`; la service role no llega al cliente.
 
 ## Vistas de lectura futuras
 

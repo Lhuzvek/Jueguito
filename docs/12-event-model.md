@@ -1,7 +1,7 @@
 # 12. Event Model
 
 ## Estado
-Taxonomía futura; ningún evento realtime está implementado.
+Taxonomía futura para Supabase Realtime Broadcast privado; ningún evento está implementado.
 
 ## Envelope común
 
@@ -58,6 +58,9 @@ Los eventos privados agregan destinatario server-side; no se confía en un `play
 - `round_resolved` deriva exclusivamente del motor ejecutado por el servidor.
 - Todo evento con estado incluye `stateVersion`; consumidores aplican orden e idempotencia.
 - El historial público se construye solo con eventos revelados/resueltos.
+- Los eventos se persisten antes de emitir Broadcast.
+- Presence comunica conectividad efímera y no reemplaza `stateVersion` ni snapshots.
+- No se suscriben clientes a Postgres Changes de tablas privadas completas.
 
 ## Orden feliz esperado
 `room_created` → `player_joined` → `player_ready` → `match_started` → `private_hand_dealt` → `card_selected_ack` → `both_players_selected` → `round_revealed` → `round_resolved` → `match_finished`.

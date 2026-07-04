@@ -32,6 +32,18 @@
 - No existen todavía backend, realtime, base de datos, salas, quickplay ni persistencia
 - Próximo paso requiere aprobación explícita de alcance, tecnología, seguridad y rollout antes de escribir código
 
+### Orden aprobado de ejecución futura
+1. Documentar schema y modelos.
+2. Diseñar tablas, RLS, constraints e índices.
+3. Crear migraciones Supabase.
+4. Implementar guest sessions.
+5. Implementar salas privadas.
+6. Implementar endpoints server-authoritative.
+7. Implementar realtime privado.
+8. Implementar reconexión.
+9. Agregar tests de RLS, API y flujo online.
+10. Recién después evaluar quickplay.
+
 ## Fase 4
 - Añadir realtime y backend
 - Implementar filtrado server-side, eventos públicos de match y eventos privados por jugador
