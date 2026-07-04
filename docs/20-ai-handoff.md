@@ -30,6 +30,9 @@ Dejar la base del proyecto preparada para que otra instancia continúe el desarr
 - Fase 3 no está implementada: no hay backend, realtime, base de datos, salas ni persistencia.
 - ADR-012 aprobó Supabase PostgreSQL, Auth anonymous y Realtime, con Route Handlers en Vercel; la decisión está documentada pero no configurada.
 - PostgreSQL/snapshots serán la fuente de verdad; Realtime solo transportará Broadcast privado/Presence después de persistir.
+- La visión UX futura apunta a un TCG moderno y simple: inspección ampliada de cartas, drag & drop accesible, historial lateral compacto, mobile horizontal prioritario, vertical funcional y una victoria más expresiva.
+- Esa visión no está implementada ni forma parte automática de Sprint 1; debe dividirse en tareas revisables y nunca comprometer la privacidad online.
+- Deckbuilding personalizado queda como expansión posterior a estabilizar el modo online.
 
 ## Qué está definido y no debe cambiar sin revisión
 - Reglas del duelo 1v1
@@ -73,6 +76,7 @@ Dejar la base del proyecto preparada para que otra instancia continúe el desarr
 - Resolver seguridad con npm audit fix --force sin revisar compatibilidad ni impacto.
 - Considerar el proyecto como listo para producción pública mientras persista la deuda de Next.js y PostCSS.
 - Reutilizar el estado completo de la UI local como payload online o intentar proteger manos ocultándolas solo con React/CSS.
+- Implementar drag & drop como única forma de jugar o diseñar hover sin alternativa equivalente para touch, focus y teclado.
 
 ## Puntos de continuidad recomendados
 - Próximo paso aprobado: Sprint 1, definir contratos compartidos online sin implementación; después vendrán MatchService en memoria, lobby local y recién entonces Supabase.

@@ -25,6 +25,7 @@
 - Usar canales privados por jugador o payloads individualizados, filtrados y autorizados server-side
 - Revelar ambas cartas únicamente después de que el servidor valide las selecciones y resuelva la ronda
 - Mantener el historial público limitado a información de rondas ya resueltas
+- Limitar inspectores, previews y estados de drag del cliente a cartas propias o cartas ya reveladas públicamente
 
 ## Recomendación para la siguiente fase
 Cuando haya backend, toda acción de juego debe validarse en el servidor antes de aplicar cambios al estado global.

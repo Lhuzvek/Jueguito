@@ -39,6 +39,9 @@ Hoy el foco es mantener una base prolija, limpia y escalable para continuar sin 
 - UI localizada en ES/EN/PT con español por defecto, selector global y preferencia `jueguito.language` en `localStorage`.
 - Los textos visibles, nombres de las 30 cartas y elementos están localizados en ES/EN/PT; inglés conserva nombres canónicos y nunca deben traducirse los IDs internos.
 - La presentación localizada de cartas se centraliza en `src/lib/i18n/cardPresentation.ts` y su cobertura debe mantenerse exhaustiva.
+- La dirección UX futura busca un TCG moderno y legible: vista ampliada, drag & drop accesible, historial lateral compacto, mobile horizontal prioritario y vertical funcional, feedback claro y victoria más satisfactoria.
+- Estas mejoras no están implementadas ni deben abordarse juntas; son guía para tareas futuras pequeñas.
+- La creación de mazos personalizados es una expansión posterior al online estable.
 - Preparación documental de Fase 3 completada: contratos públicos/privados, canales, eventos, snapshots, reconexión, validaciones, logs y gates de testing.
 - No hay implementación de Fase 3: sin backend, realtime, base de datos, salas ni persistencia.
 - Stack de Fase 3 aprobado en ADR-012: Supabase DB/Auth anonymous/Realtime, Route Handlers en Vercel y PostgreSQL como fuente de verdad.
@@ -164,6 +167,8 @@ La lógica de juego debe vivir en src/lib/game y no dentro de componentes React.
 17. Realtime no es fuente de verdad: persistir snapshot/evento en PostgreSQL antes de emitir Broadcast privado.
 18. No usar Postgres Changes sobre tablas privadas completas ni exponer `SUPABASE_SERVICE_ROLE_KEY` al cliente.
 19. Todo texto nuevo visible para jugadores debe usar una key de i18n presente en ES/EN/PT.
+20. Drag & drop nunca debe ser la única interacción; conservar alternativa para click/tap, teclado y tecnologías asistivas.
+21. Inspectores y previews online solo pueden usar cartas propias o información ya revelada públicamente.
 
 ## Comandos útiles
 ```bash

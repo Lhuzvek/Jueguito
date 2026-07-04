@@ -34,6 +34,8 @@ La decisión está aceptada en ADR-012, pero todavía no está implementada ni c
 - Estado simple y determinista
 - Reglas del juego en funciones puras
 - Preparación para escalado a partidas online sin reescribir el motor
+- Las interacciones futuras de inspección, drag & drop y animación serán adaptadores de UI; nunca resolverán reglas ni mutarán estado canónico por su cuenta
+- Toda interacción basada en puntero deberá conservar una alternativa accesible para teclado y touch
 
 ## Convención de localización
 - Implementación liviana propia bajo `src/lib/i18n`, sin dependencias externas
@@ -51,6 +53,7 @@ La decisión está aceptada en ADR-012, pero todavía no está implementada ni c
 - El backend deberá proyectar por separado el estado público de la partida y el estado privado de cada jugador
 - Cada respuesta, snapshot o evento se filtrará server-side antes de enviarse al cliente
 - Los componentes del cliente solo podrán presentar la vista autorizada recibida; ocultar datos ya enviados no es una frontera de seguridad
+- La vista ampliada y el drag & drop solo podrán usar la mano propia incluida en `PrivatePlayerView`; no justifican enviar definiciones o instancias privadas del rival
 
 Los contratos conceptuales canónicos están en `docs/11-api-contracts.md`:
 - `PublicMatchView`: ronda/estado, HP, conteos, cartas reveladas, historial público, conexión y ganador

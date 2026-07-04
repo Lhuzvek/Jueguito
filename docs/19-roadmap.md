@@ -51,6 +51,17 @@
 
 Cada sprint debe entregarse y revisarse por separado. La UI dependerá de `MatchService`, no de una implementación concreta; la segunda selección válida disparará la resolución internamente y no desde la UI.
 
+## Dirección UX posterior — No implementada
+- Inspección ampliada de cartas mediante click, teclado o tap
+- Drag & drop hacia la zona de juego con feedback claro y alternativa accesible
+- Layout definitivo para desktop y mobile, priorizando mobile horizontal sin abandonar vertical
+- Historial compacto en panel lateral izquierdo; detalle mediante hover/focus/tap y menú en vertical
+- Comunicación visual más clara de efectos, daño y cambios de estado
+- Victoria con animaciones y VFX originales, respetando preferencias de movimiento reducido
+- Creación de mazos personalizados en una fase posterior a la estabilización online
+
+Estos objetivos son guía de producto, no alcance aprobado para Sprint 1 ni autorización para implementarlos juntos.
+
 ## Fase 4
 - Añadir realtime y backend
 - Implementar filtrado server-side, eventos públicos de match y eventos privados por jugador

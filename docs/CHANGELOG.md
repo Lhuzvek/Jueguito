@@ -1,5 +1,24 @@
 # Changelog
 
+## 2026-07-03 - Dirección UX de largo plazo
+### Tipo
+- docs
+- product
+- ux
+- security
+
+### Resumen
+- Se registró como guía futura una experiencia de TCG moderna, simple y legible para PC y celular.
+- Se documentaron inspección ampliada de cartas, drag & drop con alternativa accesible, historial lateral compacto, mobile horizontal prioritario y vertical funcional.
+- Se añadieron objetivos futuros de feedback de efectos, victoria con animaciones/VFX y creación de mazos personalizados.
+- Se reafirmó que la mano rival nunca llega al cliente y que la carta rival solo se revela después de ambas selecciones.
+
+### Implementación
+- Solo documentación. No se modificaron motor, UI, reglas, contratos, dependencias ni servicios online.
+
+### Alcance
+- Es dirección de producto para tareas futuras; no autoriza implementar todas las mejoras juntas ni altera el orden de Fase 3.
+
 ## 2026-07-03 - Localización completa del catálogo
 ### Tipo
 - fix

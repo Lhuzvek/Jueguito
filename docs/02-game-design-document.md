@@ -67,8 +67,20 @@ Un duelo elemental por rondas donde cada jugador elige una carta, se comparan lo
 - Del rival solo se expondrán HP, cantidades públicas de mano, mazo y descarte, la carta ya revelada y el historial público
 - La vista online se construirá a partir de información filtrada por jugador; el cliente no recibirá la mano ni la selección privada del rival
 
+## Objetivos futuros de interacción y presentación
+- Click o activación por teclado sobre una carta abrirá una vista ampliada con toda su información
+- Jugar una carta podrá hacerse mediante drag & drop hacia una zona válida, con feedback visible antes de confirmar
+- La interacción tendrá una alternativa accesible sin drag para teclado, touch asistido y usuarios con movilidad reducida
+- El historial definitivo ocupará un panel lateral izquierdo compacto en desktop; hover, focus o tap revelarán el detalle completo
+- En mobile horizontal se priorizarán tablero y mano; en vertical el historial podrá abrirse desde un botón y no ocupar espacio permanente
+- Los efectos deberán comunicar con extrema claridad qué ocurrió, a quién afectó y qué valores cambiaron
+- Victoria, derrota y resolución podrán incorporar animaciones/VFX originales respetando movimiento reducido
+
+Estos objetivos no están implementados y deberán dividirse en tareas pequeñas con criterios de accesibilidad, responsive y tests propios.
+
 ## Exploraciones futuras fuera del alcance actual
 - Evaluar rondas con 2 o 3 cartas jugadas simultáneamente
 - Explorar cartas de apoyo, preparación, defensa y modificadores más complejos
 - Explorar combos entre cartas
+- Incorporar creación y edición de mazos personalizados después de estabilizar identidad, persistencia y juego online
 - Cualquier exploración requerirá diseño, balance, actualización de reglas, motor y tests antes de implementarse
