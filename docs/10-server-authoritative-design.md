@@ -10,6 +10,7 @@ El servidor será la única fuente de verdad del match. El cliente enviará inte
 - La UI local ejecuta el motor y accede al estado completo solo para QA en una máquina.
 - Ese flujo no define contratos online ni controles de seguridad.
 - El motor puro se reutilizará del lado autoritativo sin mover reglas a componentes React.
+- La evolución local aprobada reemplazará el control de ambos lados por una perspectiva elegida y un bot simple detrás de `MatchService`; todavía no está implementada.
 
 ## Estado interno y proyecciones
 - El servidor mantiene un estado interno completo no serializable directamente hacia clientes.
@@ -51,6 +52,13 @@ Las transiciones solo pueden producirse server-side. `both_players_selected` rev
 - Supabase Auth: identidad anonymous/guest.
 - Supabase Realtime: Broadcast privado y Presence posteriores a la persistencia.
 - Cliente: enviar intenciones, presentar vistas y rehidratar desde snapshot ante duda.
+
+El cliente nunca calcula daño, ganador, efectos, robos ni resultado. Puede secuenciar visualmente un resultado recibido —reveal, efectos, HP y robos—, pero esa presentación no crea ni modifica estado canónico.
+
+## Timer y futura intención PASS
+- Todo deadline o timeout se calcula y aplica server-side; el reloj cliente es solo una representación corregible.
+- La arquitectura de comandos debe permitir agregar nuevas intenciones discriminadas sin debilitar validación, idempotencia o autorización.
+- PASS y timeout→PASS permanecen sin aprobar como regla: no se aceptarán ni emitirán hasta actualizar reglas, contratos y tests.
 
 ## Fallos y recuperación
 - Un retry con la misma `idempotencyKey` devuelve el resultado original sin duplicar la acción.

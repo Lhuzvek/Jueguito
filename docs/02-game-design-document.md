@@ -45,6 +45,13 @@ Un duelo elemental por rondas donde cada jugador elige una carta, se comparan lo
 - Cada ronda requiere una acción explícita para resolver y otra para avanzar
 - El feedback visual no altera reglas, orden de efectos ni estado del duelo
 
+## Evolución aprobada del modo local — No implementada
+- El jugador elegirá perspectiva Player A o Player B antes de comenzar
+- Solo verá su propia mano; la mano y selección del rival permanecerán ocultas
+- El oponente será un bot simple que enviará una intención válida sin introducir reglas nuevas ni acceder desde la UI a información privada
+- La UI de duelo consumirá la misma vista por jugador y el mismo contrato de servicio previstos para online
+- El prototipo compartido actual con ambas manos visibles se conserva únicamente como estado histórico/QA hasta que esta migración tenga una tarea propia
+
 ## Composición del tablero local
 - Zona del rival arriba, con mano visible únicamente por tratarse de QA en una máquina
 - Campo central con dos espacios para cartas preparadas o reveladas
@@ -75,8 +82,16 @@ Un duelo elemental por rondas donde cada jugador elige una carta, se comparan lo
 - En mobile horizontal se priorizarán tablero y mano; en vertical el historial podrá abrirse desde un botón y no ocupar espacio permanente
 - Los efectos deberán comunicar con extrema claridad qué ocurrió, a quién afectó y qué valores cambiaron
 - Victoria, derrota y resolución podrán incorporar animaciones/VFX originales respetando movimiento reducido
+- El reveal seguirá una secuencia perceptible: cartas al centro → revelación → efectos → HP → robos → siguiente ronda
+- La duración y el feedback podrán acelerarse o reducirse por accesibilidad sin alterar el resultado autoritativo
 
 Estos objetivos no están implementados y deberán dividirse en tareas pequeñas con criterios de accesibilidad, responsive y tests propios.
+
+## Timer y PASS — Exploración, no regla vigente
+- Un timer futuro será autoritativo en servidor; el cliente solo presentará tiempo/estado recibido
+- La tensión visual usará una identidad original del tablero, como una grieta u otro recurso propio, sin copiar indicadores icónicos de terceros
+- `PASS` se evalúa como intención futura equivalente a jugar una carta; todavía no forma parte de las reglas ni de los contratos implementados
+- Un timeout podría producir PASS automático únicamente después de una decisión de producto, especificación de reglas y tests explícitos
 
 ## Exploraciones futuras fuera del alcance actual
 - Evaluar rondas con 2 o 3 cartas jugadas simultáneamente

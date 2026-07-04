@@ -33,6 +33,10 @@ Dejar la base del proyecto preparada para que otra instancia continúe el desarr
 - La visión UX futura apunta a un TCG moderno y simple: inspección ampliada de cartas, drag & drop accesible, historial lateral compacto, mobile horizontal prioritario, vertical funcional y una victoria más expresiva.
 - Esa visión no está implementada ni forma parte automática de Sprint 1; debe dividirse en tareas revisables y nunca comprometer la privacidad online.
 - Deckbuilding personalizado queda como expansión posterior a estabilizar el modo online.
+- Filosofía canónica: TCG original, rápido y táctico; pocas reglas con profundidad, UI inequívoca y reveal como clímax de cada ronda.
+- ADR-013 reemplaza la dirección futura del modo local compartido: deberá ofrecer perspectiva A/B contra bot simple usando la misma UI y `MatchService` del online.
+- ADR-014 separa el resultado autoritativo de su secuencia visual; el cliente anima reveal → efectos → HP → robos sin calcular nada.
+- PASS y timeout→PASS son exploraciones no implementadas. Los contratos deben ser extensibles, pero no deben declarar esa regla anticipadamente.
 
 ## Qué está definido y no debe cambiar sin revisión
 - Reglas del duelo 1v1
@@ -53,6 +57,7 @@ Dejar la base del proyecto preparada para que otra instancia continúe el desarr
 8. No implementar features fuera de alcance ni añadir realtime/ranked/salas antes de estabilizar la base.
 9. Reportar siempre la deuda de seguridad conocida en security:audit.
 10. Si se modifica algo grande, actualizar este handoff y el changelog.
+11. Tratar cualquier contradicción con la filosofía de producto, privacidad o autoridad como bloqueo de diseño: detenerse y proponer alternativas antes de editar.
 
 ## Comandos esperados
 - npm install
@@ -77,6 +82,8 @@ Dejar la base del proyecto preparada para que otra instancia continúe el desarr
 - Considerar el proyecto como listo para producción pública mientras persista la deuda de Next.js y PostCSS.
 - Reutilizar el estado completo de la UI local como payload online o intentar proteger manos ocultándolas solo con React/CSS.
 - Implementar drag & drop como única forma de jugar o diseñar hover sin alternativa equivalente para touch, focus y teclado.
+- Confundir animación secuencial con resolución cliente, o permitir que temporizadores del navegador decidan timeout/PASS.
+- Mantener dos UIs divergentes para local y online en vez de una vista por jugador sobre `MatchService`.
 
 ## Puntos de continuidad recomendados
 - Próximo paso aprobado: Sprint 1, definir contratos compartidos online sin implementación; después vendrán MatchService en memoria, lobby local y recién entonces Supabase.

@@ -26,6 +26,7 @@
 - Revelar ambas cartas únicamente después de que el servidor valide las selecciones y resuelva la ronda
 - Mantener el historial público limitado a información de rondas ya resueltas
 - Limitar inspectores, previews y estados de drag del cliente a cartas propias o cartas ya reveladas públicamente
+- Prohibir en tipos, snapshots, stores y props del cliente `enemyHand`, `enemySelectedCard` y `futureDraw` antes del reveal
 
 ## Recomendación para la siguiente fase
 Cuando haya backend, toda acción de juego debe validarse en el servidor antes de aplicar cambios al estado global.
@@ -69,6 +70,7 @@ Aplicar límites para acciones costosas como crear sala, entrar a una sala, envi
 - Resolver daño, efectos, robos, descarte y victoria exclusivamente en servidor
 - Persistir evento/snapshot antes de emitir confirmación pública de resolución
 - Proyectar payloads mediante allowlist y probar que el canal público nunca contiene manos o selecciones pendientes
+- Ignorar expiraciones o PASS declarados por cliente; cualquier timeout futuro se decide contra tiempo autoritativo del servidor
 
 ## Controles específicos de Supabase
 - Activar RLS en toda tabla expuesta y en autorización de Broadcast/Presence.

@@ -120,3 +120,42 @@ Usar Supabase como proveedor principal para Fase 3 online:
 - `docs/12-event-model.md`
 - `docs/14-anti-cheat-and-security.md`
 - `docs/18-deployment-vercel.md`
+
+## ADR-013 - Unificar la experiencia local y online por perspectiva de jugador
+
+### Estado
+Aceptada como dirección; no implementada.
+
+### Contexto
+La UI local actual permite controlar ambos jugadores y mostrar ambas manos porque nació como herramienta de QA. Esa interacción no representa el duelo final y duplicarla junto a una UI online aumentaría drift y costo de mantenimiento.
+
+### Decisión
+- Evolucionar el modo local a elección de Player A o Player B contra un bot simple.
+- Mostrar únicamente la mano y selección propias; el rival expone solo información pública y cartas reveladas.
+- Hacer que UI y bot envíen intenciones a `MatchService`, sin acceder directamente al transporte ni duplicar reglas del engine.
+- Reutilizar la misma UI por perspectiva con implementaciones in-memory y Supabase.
+
+### Consecuencias
+- El modo local servirá como ensayo fiel del flujo online y de sus límites de información.
+- El bot deberá ser un adaptador de intención determinista/testeable, no lógica React ni autoridad alternativa.
+- La UI compartida actual seguirá existiendo hasta una migración explícita y testeada.
+- PASS no se incorpora con esta decisión; solo se preserva extensibilidad de comandos para evaluarlo después.
+
+## ADR-014 - Separar resultado autoritativo de secuencia visual de reveal
+
+### Estado
+Aceptada como dirección; no implementada.
+
+### Contexto
+El reveal debe ser el clímax de cada ronda, pero animar la resolución en cliente no puede convertir al cliente en autoridad ni duplicar cálculos.
+
+### Decisión
+- El servidor ejecuta engine, persiste y emite resultados autoritativos.
+- El cliente presenta ese resultado mediante una secuencia: cartas al centro, reveal, efectos, HP, robos y habilitación de la siguiente ronda.
+- La secuencia visual nunca recalcula ni modifica daño, ganador, efectos, robos o resultado.
+- Se ofrecerán duraciones reducidas para accesibilidad y recuperación desde snapshot ante interrupciones.
+
+### Consecuencias
+- La UI necesitará un state machine de presentación separado del estado canónico.
+- Reconexión, refresh o animación interrumpida convergerán al snapshot autoritativo.
+- El transporte y el motor no dependerán de tiempos de animación.

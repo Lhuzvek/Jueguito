@@ -66,3 +66,8 @@ Los eventos privados agregan destinatario server-side; no se confía en un `play
 `room_created` → `player_joined` → `player_ready` → `match_started` → `private_hand_dealt` → `card_selected_ack` → `both_players_selected` → `round_revealed` → `round_resolved` → `match_finished`.
 
 Los eventos de desconexión, reconexión y revancha pueden intercalarse según estado, pero no saltan validaciones ni revelan información privada.
+
+## Extensibilidad reservada
+- Los comandos futuros usarán una unión discriminada y envelopes versionados para agregar intenciones sin acoplar UI, transporte y persistencia.
+- PASS no es hoy un comando ni un evento: solo se reserva la capacidad estructural de incorporarlo después de definir semántica y timeout.
+- Timer/deadline futuros serán datos autoritativos emitidos por servidor; ningún evento de cliente podrá declarar que el tiempo expiró.

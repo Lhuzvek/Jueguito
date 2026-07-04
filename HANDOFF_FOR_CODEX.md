@@ -42,6 +42,10 @@ Hoy el foco es mantener una base prolija, limpia y escalable para continuar sin 
 - La dirección UX futura busca un TCG moderno y legible: vista ampliada, drag & drop accesible, historial lateral compacto, mobile horizontal prioritario y vertical funcional, feedback claro y victoria más satisfactoria.
 - Estas mejoras no están implementadas ni deben abordarse juntas; son guía para tareas futuras pequeñas.
 - La creación de mazos personalizados es una expansión posterior al online estable.
+- Filosofía innegociable: juego original, simple de aprender, táctico y rápido; UI limpia, información clara, cartas físicas y reveal como momento central.
+- ADR-013 dirige el futuro modo local hacia perspectiva Player A/B contra bot simple con la misma UI y `MatchService` del online; todavía no está implementado.
+- ADR-014 exige que reveal, efectos, HP y robos se animen en secuencia sin que el cliente calcule resultados.
+- PASS y timeout→PASS siguen en exploración. No son reglas, comandos ni eventos vigentes.
 - Preparación documental de Fase 3 completada: contratos públicos/privados, canales, eventos, snapshots, reconexión, validaciones, logs y gates de testing.
 - No hay implementación de Fase 3: sin backend, realtime, base de datos, salas ni persistencia.
 - Stack de Fase 3 aprobado en ADR-012: Supabase DB/Auth anonymous/Realtime, Route Handlers en Vercel y PostgreSQL como fuente de verdad.
@@ -169,6 +173,8 @@ La lógica de juego debe vivir en src/lib/game y no dentro de componentes React.
 19. Todo texto nuevo visible para jugadores debe usar una key de i18n presente en ES/EN/PT.
 20. Drag & drop nunca debe ser la única interacción; conservar alternativa para click/tap, teclado y tecnologías asistivas.
 21. Inspectores y previews online solo pueden usar cartas propias o información ya revelada públicamente.
+22. El cliente nunca calcula daño, ganador, efectos, robos, resultado ni expiración de timer; solo presenta datos autoritativos.
+23. Si una tarea contradice la filosofía, privacidad o arquitectura, detenerse y proponer alternativas antes de modificar código.
 
 ## Comandos útiles
 ```bash
@@ -206,7 +212,7 @@ Después debe responder:
 Siguiente tarea recomendada:
 - implementar únicamente Sprint 1: contratos online compartidos, sin servicio, lobby, Supabase ni realtime
 - mantener `MatchState` para el motor local y usar `OnlineMatchState` para el futuro estado autoritativo
-- después implementar `MatchService` en memoria y el lobby local antes de comenzar Supabase
+- después implementar `MatchService` en memoria y migrar el modo local a perspectiva A/B contra bot antes de comenzar Supabase
 - recordar que esta UI compartida es para QA local y no debe convertirse directamente en la vista online
 - no avanzar a realtime, salas, quickplay, torneos ni ranked sin aprobación
 - no implementar todavía múltiples cartas, apoyos, preparación, combos ni efectos defensivos nuevos; son solo ideas futuras

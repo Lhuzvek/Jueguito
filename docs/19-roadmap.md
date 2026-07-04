@@ -39,8 +39,8 @@
 
 ### Orden aprobado de ejecución futura
 1. Sprint 1: contratos compartidos sin implementación (`OnlineMatchState`, vistas, comandos y eventos).
-2. Sprint 2: interfaz `MatchService` e implementación en memoria, sin Supabase ni realtime.
-3. Sprint 3: lobby local consumiendo exclusivamente `MatchService`.
+2. Sprint 2: interfaz `MatchService` e implementación en memoria, sin Supabase ni realtime; comandos discriminados extensibles, sin implementar PASS.
+3. Sprint 3: modo local por perspectiva contra bot simple y lobby local consumiendo exclusivamente `MatchService`.
 4. Sprint 4.1: schema, RLS, constraints, índices y migraciones Supabase.
 5. Sprint 4.2: sesiones guest y controles de abuso.
 6. Sprint 4.3: salas privadas y Route Handlers.
@@ -61,6 +61,16 @@ Cada sprint debe entregarse y revisarse por separado. La UI dependerá de `Match
 - Creación de mazos personalizados en una fase posterior a la estabilización online
 
 Estos objetivos son guía de producto, no alcance aprobado para Sprint 1 ni autorización para implementarlos juntos.
+
+### Secuencia sugerida de entregas UX pequeñas
+1. Migrar el duelo local a vista propia contra bot, sin cambiar su presentación visual.
+2. Definir el state machine de presentación del reveal separado del resultado del engine.
+3. Incorporar inspección ampliada y accesible de cartas.
+4. Incorporar drag & drop con alternativa click/tap/teclado.
+5. Refinar layout definitivo e historial responsive.
+6. Añadir feedback, VFX de reveal/victoria y tensión visual original.
+
+PASS, timer con timeout, deckbuilding, ranked, matchmaking, estadísticas, replay y espectador requieren decisiones y tareas separadas; no forman parte automática de esos pasos.
 
 ## Fase 4
 - Añadir realtime y backend

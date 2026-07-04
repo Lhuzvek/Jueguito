@@ -1,5 +1,27 @@
 # Changelog
 
+## 2026-07-04 - Filosofía canónica de producto y duelo
+### Tipo
+- docs
+- product
+- architecture
+- ux
+- security
+
+### Resumen
+- Se fijó la identidad del juego como TCG original, rápido, táctico y simple de aprender, con reveal como clímax de cada ronda.
+- ADR-013 dirige el modo local futuro hacia una perspectiva A/B contra bot simple usando la misma UI y `MatchService` del online.
+- ADR-014 separa estrictamente resultado autoritativo y secuencia visual de reveal, efectos, HP y robos.
+- Se documentó que el cliente nunca contiene mano, selección pendiente ni robo futuro del rival antes del reveal.
+- Timer y PASS quedan como exploraciones: la arquitectura será extensible, pero no se implementó ni aprobó ninguna regla nueva.
+- Se reforzó el diseño simultáneo para desktop, tablet y celular, además de accesibilidad para interacciones físicas.
+
+### Implementación
+- Solo documentación. No se modificaron código, motor, UI, reglas, contratos ejecutables ni dependencias.
+
+### Impacto futuro
+- Las tareas deberán detenerse y plantear alternativas si contradicen producto, privacidad o autoridad server-side.
+
 ## 2026-07-03 - Dirección UX de largo plazo
 ### Tipo
 - docs

@@ -36,6 +36,9 @@ La decisión está aceptada en ADR-012, pero todavía no está implementada ni c
 - Preparación para escalado a partidas online sin reescribir el motor
 - Las interacciones futuras de inspección, drag & drop y animación serán adaptadores de UI; nunca resolverán reglas ni mutarán estado canónico por su cuenta
 - Toda interacción basada en puntero deberá conservar una alternativa accesible para teclado y touch
+- La misma UI por perspectiva deberá funcionar contra `InMemoryMatchService`, bot local y futura implementación Supabase sin conocer el transporte
+- El bot local enviará intenciones mediante `MatchService`; no llamará al engine desde componentes ni recibirá privilegios de presentación
+- Comandos y estados se modelarán como uniones discriminadas extensibles para evaluar una futura intención PASS sin implementarla anticipadamente
 
 ## Convención de localización
 - Implementación liviana propia bajo `src/lib/i18n`, sin dependencias externas
@@ -54,6 +57,7 @@ La decisión está aceptada en ADR-012, pero todavía no está implementada ni c
 - Cada respuesta, snapshot o evento se filtrará server-side antes de enviarse al cliente
 - Los componentes del cliente solo podrán presentar la vista autorizada recibida; ocultar datos ya enviados no es una frontera de seguridad
 - La vista ampliada y el drag & drop solo podrán usar la mano propia incluida en `PrivatePlayerView`; no justifican enviar definiciones o instancias privadas del rival
+- Antes del reveal no existirán en modelos cliente campos como `enemyHand`, `enemySelectedCard` o `futureDraw`
 
 Los contratos conceptuales canónicos están en `docs/11-api-contracts.md`:
 - `PublicMatchView`: ronda/estado, HP, conteos, cartas reveladas, historial público, conexión y ganador
