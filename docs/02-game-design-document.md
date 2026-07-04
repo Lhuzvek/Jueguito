@@ -46,6 +46,7 @@ Un duelo elemental por rondas donde cada jugador elige una carta, se comparan lo
 - El layout compacto reduce alturas de cartas y paneles; el historial puede plegarse y solo ocupa una columna lateral en pantallas muy anchas
 
 ## Alcance de la UI local
+- Fase 2 UI local cerrada con observaciones: flujo y layout completos para QA, sin suite automatizada DOM/visual
 - La UI local es una herramienta de testing y QA manual para probar el motor, las reglas y el flujo completo en una sola máquina
 - Puede mostrar ambas manos y selecciones porque los dos jugadores comparten el mismo navegador durante estas pruebas
 - No representa la experiencia final del juego online ni debe usarse como referencia de privacidad o seguridad

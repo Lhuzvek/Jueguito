@@ -1,5 +1,26 @@
 # Changelog
 
+## 2026-07-03 - Cierre formal de Fase 2 UI local
+### Tipo
+- docs
+- audit
+
+### Resumen
+- Se cerró formalmente la Fase 2 UI local con observaciones.
+- Fase 1 permanece cerrada con 18 tests totales y 15 tests del engine.
+- La UI local de QA incluye tablero compacto, rival arriba, jugador abajo, manos visibles, preparación boca abajo, revelación, historial y victoria/revancha.
+- El motor no fue modificado durante Fase 2 y los checks funcionales continúan pasando.
+- Fase 3 queda como próxima preparación recomendada, pero no fue iniciada ni implementada.
+
+### Observaciones
+- No hay todavía tests automatizados DOM/visuales para la UI React.
+- La UI local muestra ambas manos únicamente por ser una herramienta de testing en una máquina.
+- La futura experiencia online deberá usar vistas privadas por jugador y nunca enviar la mano rival.
+- La deuda conocida de Next.js/PostCSS continúa bloqueando producción pública.
+
+### Impacto en reglas
+No.
+
 ## 2026-07-03 - Compactación del battlefield local
 ### Tipo
 - style

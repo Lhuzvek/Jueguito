@@ -4,7 +4,8 @@
 Dejar la base del proyecto preparada para que otra instancia continúe el desarrollo sin depender de este chat.
 
 ## Resumen de estado
-- La Fase 1 del motor local puro quedó formalmente cerrada con observaciones el 2026-07-03.
+- La Fase 1 del motor local puro está cerrada y verificada con 18 tests totales, 15 del engine.
+- La Fase 2 UI local quedó formalmente cerrada con observaciones el 2026-07-03.
 - El proyecto ya tiene un prototipo local 1v1 funcional en Next.js con TypeScript.
 - El motor de juego está separado de la UI y es testeable.
 - Las cartas, elementos, reglas y efectos están centralizados.
@@ -19,6 +20,8 @@ Dejar la base del proyecto preparada para que otra instancia continúe el desarr
 - El battlefield fue compactado para desktop y mobile: cartas más pequeñas, paneles bajos, manos horizontales e historial plegable que pasa al lateral en pantallas muy anchas.
 - Esa UI local es solo una herramienta de testing/QA en una máquina: puede mostrar ambas manos y no representa la experiencia ni la seguridad del futuro modo online.
 - Para online, cada cliente deberá recibir una vista pública del match y únicamente su vista privada; la mano y selección del rival nunca deben llegar al navegador.
+- El motor no fue modificado durante Fase 2; la UI consume `MatchState` y `RoundResolution` únicamente para el prototipo local.
+- Las observaciones de cierre son la ausencia de tests automatizados de componentes/visual y la deuda conocida de Next.js/PostCSS, que bloquea producción pública.
 
 ## Qué está definido y no debe cambiar sin revisión
 - Reglas del duelo 1v1
@@ -64,7 +67,7 @@ Dejar la base del proyecto preparada para que otra instancia continúe el desarr
 - Reutilizar el estado completo de la UI local como payload online o intentar proteger manos ocultándolas solo con React/CSS.
 
 ## Puntos de continuidad recomendados
-- Continuar Fase 2 con validación manual y refinamiento de la UI local, sin cambiar reglas.
+- Preparar el alcance documental y arquitectónico de Fase 3, sin implementarla todavía.
 - Mantener todos los cálculos y resultados exclusivamente en el motor; los componentes solo presentan su estado.
 - Mantener documentada la separación futura entre `PublicMatchView` y `PrivatePlayerView`; no implementarla sin aprobación de la fase online.
 - Resolver la deuda de Next.js y PostCSS antes de cualquier producción pública.

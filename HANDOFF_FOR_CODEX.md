@@ -19,7 +19,8 @@ El objetivo es crecer desde un MVP local hacia un producto más completo en etap
 Hoy el foco es mantener una base prolija, limpia y escalable para continuar sin introducir deuda innecesaria.
 
 ## Estado actual real del proyecto
-- Fase 1 del motor local puro cerrada formalmente con observaciones el 2026-07-03.
+- Fase 1 del motor local puro cerrada y verificada.
+- Fase 2 UI local cerrada formalmente con observaciones el 2026-07-03.
 - Git inicializado.
 - Primer commit base creado.
 - Documentación completa en /docs.
@@ -34,6 +35,7 @@ Hoy el foco es mantener una base prolija, limpia y escalable para continuar sin 
 - El layout de QA está compactado para evitar alturas y overflow innecesarios; el historial es plegable y lateral solo cuando el ancho lo permite.
 - La UI local es solo una herramienta de testing/QA en una máquina y puede mostrar ambas manos; no representa la UX online final.
 - El futuro modo online debe separar estado público y vista privada por jugador; jamás debe enviar la mano o selección pendiente del rival al cliente.
+- El motor no fue modificado durante Fase 2.
 - Tests del engine existentes.
 - Robo de fin de ronda corregido y cubierto: descarte, Draw1 extra y robo normal con límite de mano.
 - Selecciones inválidas cubiertas: el engine rechaza cartas inexistentes o ajenas a la mano del jugador.
@@ -50,13 +52,18 @@ Hoy el foco es mantener una base prolija, limpia y escalable para continuar sin 
 - La deuda no bloquea el desarrollo local, pero sí bloquea producción pública hasta resolverse.
 
 ## Estado de checks
-Resultado de la auditoría final de Fase 1:
+Resultado verificado al cierre de Fase 2:
 - lint: aprobado
 - typecheck: aprobado
 - test: aprobado
 - build: aprobado
 - docs:check: aprobado
 - security:audit: falla por deuda conocida
+
+### Observaciones de cierre de Fase 2
+- No existe todavía una suite automatizada DOM/visual para componentes React; la UI se validó mediante lint, typecheck, build y QA local.
+- La deuda crítica de Next.js y moderada de PostCSS bloquea cualquier producción pública.
+- La UI compartida muestra ambas manos solo para testing local y no puede reutilizarse como contrato de datos online.
 
 ## Tests actuales
 - 2 archivos de tests.
@@ -181,7 +188,7 @@ Después debe responder:
 - próximos pasos recomendados
 
 Siguiente tarea recomendada:
-- continuar Fase 2 con validación manual y refinamiento de UX, sin cambiar reglas ni duplicar lógica del motor
+- preparar Fase 3 a nivel de alcance y arquitectura, sin implementarla todavía
 - recordar que esta UI compartida es para QA local y no debe convertirse directamente en la vista online
 - no avanzar a realtime, salas, quickplay, torneos ni ranked sin aprobación
 - no implementar todavía múltiples cartas, apoyos, preparación, combos ni efectos defensivos nuevos; son solo ideas futuras
