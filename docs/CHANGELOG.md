@@ -1,5 +1,28 @@
 # Changelog
 
+## 2026-07-04 - Polish premium de la arena elemental
+### Tipo
+- style
+- ui
+- ux
+- accessibility
+- docs
+
+### Resumen
+- Se unificaron rival, campo y jugador en una arena continua de piedra oscura, con borde cálido superior y frío inferior.
+- Los HP ganaron presencia como anclajes centrales y los contadores quedaron en jerarquía secundaria.
+- El campo incorpora fracturas SVG/CSS originales, mayor profundidad y una zona de drop integrada al círculo central.
+- Las cartas recibieron doble marco, glint, energía procedural, estados físicos más claros y reveal reforzado.
+- El historial compacto ahora resume los choques con medallones elementales y valores de combate.
+
+### Validación
+- Lint y typecheck aprobados.
+- Smoke quickplay completo aprobado contra Supabase local con selección y resolución de ronda.
+- Sin nuevas dependencias, assets externos ni textos visibles hardcodeados.
+
+### Impacto en reglas y seguridad
+- Ninguno. Motor, reglas, quickplay, autoridad server-side y privacidad permanecen intactos.
+
 ## 2026-07-04 - Rebuild elemental de la UI del duelo
 ### Tipo
 - feat

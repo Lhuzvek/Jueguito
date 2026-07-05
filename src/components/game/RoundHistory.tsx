@@ -1,7 +1,8 @@
 'use client';
 
+import type { CSSProperties } from 'react';
 import { CARD_DEFINITIONS } from '@/data/cards';
-import type { RoundResolution } from '@/lib/game/types';
+import type { ElementId, RoundResolution } from '@/lib/game/types';
 import { getLocalizedCardPresentation } from '@/lib/i18n/cardPresentation';
 import { useI18n } from '@/lib/i18n/useI18n';
 import type { TranslationKey } from '@/lib/i18n/dictionaries';
@@ -13,6 +14,15 @@ interface RoundHistoryProps {
   mobileOpen?: boolean;
   onClose?: () => void;
 }
+
+const elementBadge: Record<ElementId, { glyph: string; color: string }> = {
+  Ember: { glyph: '△', color: '#fb6a2a' },
+  Rill: { glyph: '≈', color: '#38bdf8' },
+  Gale: { glyph: '〰', color: '#67e8f9' },
+  Moss: { glyph: '◇', color: '#65d46e' },
+  Crystal: { glyph: '✦', color: '#c4a7ff' },
+  Shade: { glyph: '◐', color: '#e879f9' },
+};
 
 export function RoundHistory({ history, playerAName, playerBName, mobileOpen, onClose }: RoundHistoryProps) {
   const { language, t } = useI18n();
@@ -40,6 +50,8 @@ export function RoundHistory({ history, playerAName, playerBName, mobileOpen, on
               const nameA = cardA ? getLocalizedCardPresentation(cardA, language).name : round.playerAcardId;
               const nameB = cardB ? getLocalizedCardPresentation(cardB, language).name : round.playerBcardId;
               const winner = round.result === 'tie' ? t('history.tie') : t('history.won', { name: round.result === 'playerA' ? playerAName : playerBName });
+              const badgeA = elementBadge[round.playerAElement];
+              const badgeB = elementBadge[round.playerBElement];
               return (
                 <details
                   key={`${round.roundNumber}-${round.playerAcardId}-${round.playerBcardId}`}
@@ -51,7 +63,11 @@ export function RoundHistory({ history, playerAName, playerBName, mobileOpen, on
                     <span className="history-event__node" />
                     <span className="history-event__round">{t('history.round', { number: round.roundNumber })}</span>
                     <strong>{winner}</strong>
-                    <span className="history-event__score">{round.playerAValueCombate}<i>:</i>{round.playerBValueCombate}</span>
+                    <span className="history-event__elements">
+                      <i style={{ '--history-element': badgeA.color } as CSSProperties}>{badgeA.glyph}</i>
+                      <b>{round.playerAValueCombate}</b><em>:</em><b>{round.playerBValueCombate}</b>
+                      <i style={{ '--history-element': badgeB.color } as CSSProperties}>{badgeB.glyph}</i>
+                    </span>
                   </summary>
                   <div className="history-event__detail">
                     <div><span>{playerAName}</span><strong>{nameA}</strong><small>{round.playerAPower} {round.playerABonus >= 0 ? '+' : '−'} {Math.abs(round.playerABonus)}</small></div>

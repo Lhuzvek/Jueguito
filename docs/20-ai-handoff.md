@@ -46,6 +46,7 @@ Dejar la base del proyecto preparada para que otra instancia continúe el desarr
 - Click abre detalle accesible; drag/drop envía la carta al centro y overlay+botón mantiene fallback touch/teclado.
 - El reveal usa fases `prepared → reveal → impact → settled`; HP visual cambia en impacto, siempre desde el resultado server-authoritative.
 - Desktop/mobile, modal, drawer y drag/drop se validaron en navegadores headless; falta convertir esa validación en suite browser-level de CI.
+- El polish más reciente unifica las zonas en una arena de piedra, refuerza bordes ember/rill, HP centrales, fracturas SVG/CSS, marcos de carta y badges elementales del timeline. Es presentación pura: motor, quickplay, snapshots y privacidad no cambiaron.
 
 ## Qué está definido y no debe cambiar sin revisión
 - Reglas del duelo 1v1

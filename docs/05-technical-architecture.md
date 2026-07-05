@@ -31,6 +31,9 @@ ADR-012 define el stack. El primer corte de quickplay incluye SDK, CLI/config lo
 - `OnlineDuelBoard` difiere únicamente la presentación de HP hasta `impact`; el snapshot recibido permanece intacto.
 - `RoundHistory` funciona como timeline lateral y drawer mobile con detalle por hover/click.
 - `ElementalBackdrop` y estilos en `globals.css` generan identidad mediante gradientes, glows y grietas CSS, sin assets ni dependencias de animación.
+- `OnlineDuelBoard` agrupa zonas y battlefield en una única arena visual; sus bordes ember/rill, anclajes de HP y ornamentos son semántica de presentación, no estado de juego.
+- Las fracturas del campo son SVG inline propio y el resto de texturas/marcos se genera con CSS. No se cargan imágenes externas ni se añade una librería de animación.
+- Los badges del historial derivan color y glifo del elemento ya revelado; texto, valores y estructura DOM mantienen la información accesible sin depender del color.
 
 ## Arquitectura del MVP
 - UI en App Router para landing, ingreso de nicknames y tablero de duelo

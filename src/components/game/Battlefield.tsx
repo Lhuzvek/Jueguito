@@ -69,6 +69,24 @@ export function Battlefield({ playerAName, playerBName, playerAReady, playerBRea
     >
       <div className="battlefield-crack battlefield-crack--ember" />
       <div className="battlefield-crack battlefield-crack--rill" />
+      <svg className="battlefield-fractures" viewBox="0 0 1000 500" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="ember-fracture" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#ff9b54"/><stop offset="1" stopColor="#7c2412" stopOpacity="0"/></linearGradient>
+          <linearGradient id="rill-fracture" x1="1" y1="1" x2="0" y2="0"><stop stopColor="#67e8f9"/><stop offset="1" stopColor="#075985" stopOpacity="0"/></linearGradient>
+        </defs>
+        <g className="fracture fracture--ember" stroke="url(#ember-fracture)">
+          <path d="M0 34 L132 48 L188 88 L292 70 L355 111 L438 92" />
+          <path d="M188 88 L164 142 L99 171" />
+          <path d="M292 70 L318 28 L360 0" />
+          <path d="M355 111 L386 157 L452 175" />
+        </g>
+        <g className="fracture fracture--rill" stroke="url(#rill-fracture)">
+          <path d="M1000 466 L864 450 L806 408 L701 431 L644 386 L550 411" />
+          <path d="M806 408 L831 354 L904 326" />
+          <path d="M701 431 L680 475 L642 500" />
+          <path d="M644 386 L610 340 L546 323" />
+        </g>
+      </svg>
       <div className="battlefield-axis battlefield-axis--vertical" />
       <div className="battlefield-axis battlefield-axis--horizontal" />
       <header className="battlefield-heading">
@@ -82,7 +100,7 @@ export function Battlefield({ playerAName, playerBName, playerAReady, playerBRea
           {showPrepared ? <CardBack /> : showCards && cardA ? <div className="card-reveal"><GameCard card={cardA} size="battlefield" revealed /></div> : playerAReady ? <CardBack /> : <EmptySlot label={t('battlefield.waiting')} />}
         </div>
 
-        <div className={`battlefield-core ${showImpact ? 'is-impact' : ''}`} aria-hidden="true"><span>✦</span></div>
+        <div className={`battlefield-core ${showImpact ? 'is-impact' : ''}`} aria-hidden="true"><i /><span>✦</span></div>
 
         <div className="battlefield-combatant">
           <span className="battlefield-combatant__name">{playerBName}</span>

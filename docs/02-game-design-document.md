@@ -87,6 +87,14 @@ Un duelo elemental por rondas donde cada jugador elige una carta, se comparan lo
 
 La presentación está implementada en quickplay; partículas avanzadas, audio y automatización visual continúan fuera del alcance actual.
 
+### Dirección visual elemental aplicada
+- El duelo online se presenta como una arena continua de piedra oscura, no como una grilla de paneles independientes.
+- El borde superior usa energía cálida para identificar al rival y el inferior energía fría para anclar al jugador, siempre acompañadas por texto y posición para no depender solo del color.
+- Los HP son los anclajes visuales principales; mano, mazo y descarte conservan una jerarquía secundaria.
+- La zona central incorpora fracturas SVG/CSS originales y un círculo de juego que concentra preparación, drop, reveal e impacto sin usar assets externos.
+- Las cartas usan doble marco, profundidad, brillo elemental y estados físicos coherentes; el historial resume cada choque mediante medallones elementales y valores de combate.
+- Esta capa es exclusivamente de presentación: no cambia reglas, timings autoritativos, privacidad ni resultados.
+
 ## Timer y PASS — Exploración, no regla vigente
 - Un timer futuro será autoritativo en servidor; el cliente solo presentará tiempo/estado recibido
 - La tensión visual usará una identidad original del tablero, como una grieta u otro recurso propio, sin copiar indicadores icónicos de terceros

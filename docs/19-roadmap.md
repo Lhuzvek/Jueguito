@@ -55,6 +55,7 @@ Cada sprint debe entregarse y revisarse por separado. La UI dependerá de `Match
 - Historial compacto lateral y drawer mobile con detalle — primera versión completada
 - Comunicación por fases de reveal, impacto, HP y resultado — primera versión completada
 - Victoria/derrota con VFX CSS y movimiento reducido — primera versión completada
+- Polish premium de arena continua, bordes elementales, HP centrales, fracturas originales, cartas con doble marco y timeline elemental — completado sin cambios de gameplay
 - Creación de mazos personalizados en una fase posterior a la estabilización online
 
 Estos objetivos son guía de producto, no alcance aprobado para Sprint 1 ni autorización para implementarlos juntos.

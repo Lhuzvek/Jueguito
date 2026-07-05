@@ -65,6 +65,8 @@ El smoke es exclusivo para entornos de prueba: exige service role y limpia `quic
 
 Esta cobertura fue ejecutada manualmente durante el rebuild; queda como deuda convertirla en tests browser-level versionados en CI.
 
+El polish posterior de arena unificada se verificó con lint/typecheck y repitiendo el smoke online completo contra Supabase local. La inspección visual responsive continúa siendo un gate manual mientras no exista una suite de regresión visual versionada.
+
 Siguen pendientes pruebas de carga/concurrencia alta, navegador automatizado, pérdida/reordenamiento de eventos y ambiente remoto; bloquean declarar el online listo para producción.
 
 ## Tests de CI

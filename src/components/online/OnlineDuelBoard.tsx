@@ -154,25 +154,28 @@ export function OnlineDuelBoard({ session, view, onViewChange, onRefresh, onExit
 
       <div className="duel-layout">
         <section className="duel-main-stage">
-          <PlayerVitals player={opponent} displayedHp={displayedOpponentHp} opponent />
-          <div className="battlefield-wrap">
-            <Battlefield
-              playerAName={playerA.nickname}
-              playerBName={playerB.nickname}
-              playerAReady={playerA.hasSelected}
-              playerBReady={playerB.hasSelected}
-              resolution={lastRound}
-              phase={effectiveRevealStage ? 'resolved' : 'choosing'}
-              revealStage={effectiveRevealStage}
-              canDrop={canPlay}
-              draggingCardId={draggingCardId}
-              onDropCard={(cardId) => void playCard(cardId)}
-            />
-            <TurnStatus round={view.public.roundNumber} status={status} />
-          </div>
-          <PlayerVitals player={own} displayedHp={displayedOwnHp} />
+          <div className="duel-arena-shell">
+            <div className="duel-arena-shell__edge duel-arena-shell__edge--ember" aria-hidden="true"><span>△</span></div>
+            <div className="duel-arena-shell__edge duel-arena-shell__edge--rill" aria-hidden="true"><span>≈</span></div>
+            <PlayerVitals player={opponent} displayedHp={displayedOpponentHp} opponent />
+            <div className="battlefield-wrap">
+              <Battlefield
+                playerAName={playerA.nickname}
+                playerBName={playerB.nickname}
+                playerAReady={playerA.hasSelected}
+                playerBReady={playerB.hasSelected}
+                resolution={lastRound}
+                phase={effectiveRevealStage ? 'resolved' : 'choosing'}
+                revealStage={effectiveRevealStage}
+                canDrop={canPlay}
+                draggingCardId={draggingCardId}
+                onDropCard={(cardId) => void playCard(cardId)}
+              />
+              <TurnStatus round={view.public.roundNumber} status={status} />
+            </div>
+            <PlayerVitals player={own} displayedHp={displayedOwnHp} />
 
-          <section className="player-hand-zone" aria-label={t('hand.aria', { name: own.nickname })}>
+            <section className="player-hand-zone" aria-label={t('hand.aria', { name: own.nickname })}>
             <div className="player-hand-zone__header">
               <div><span>{t('hand.local')}</span><small>{t('card.clickToInspect')}</small></div>
               <p>{view.private.selectedCardId ? t('quickplay.selectionLocked') : draggingCardId ? t('drag.dropHere') : pendingCardId ? t('quickplay.readyToSend') : t('quickplay.chooseCard')}</p>
@@ -196,7 +199,8 @@ export function OnlineDuelBoard({ session, view, onViewChange, onRefresh, onExit
               <button className="duel-primary-action" disabled={!pendingCardId || !canPlay} onClick={() => pendingCardId && void playCard(pendingCardId)} type="button">{submitting ? t('quickplay.sending') : t('quickplay.confirm')}</button>
             </div>
             {error && <p className="duel-error" role="alert">{t('quickplay.actionError')}</p>}
-          </section>
+            </section>
+          </div>
         </section>
 
         <RoundHistory history={view.public.history} playerAName={playerA.nickname} playerBName={playerB.nickname} mobileOpen={historyOpen} onClose={() => setHistoryOpen(false)} />
