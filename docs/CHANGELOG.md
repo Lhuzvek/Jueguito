@@ -1,5 +1,24 @@
 # Changelog
 
+## 2026-07-04 - Preparación de deployment Cloud
+### Tipo
+- deployment
+- security
+- docs
+
+### Resumen
+- Se auditó la configuración real requerida por Quickplay y se distinguieron las tres variables runtime de controles futuros.
+- Vercel detectó Next.js, creó/vinculó el proyecto `jueguito` y quedó listo para recibir variables; todavía no se desplegó.
+- Se documentaron `supabase login/link/db push`, Anonymous Auth, RLS, Broadcast privado, configuración de Vercel y smoke remoto.
+- `.env.local` y `.vercel/` continúan ignorados; no se añadió ningún secreto al repositorio.
+
+### Bloqueos
+- Supabase Cloud todavía requiere autenticación, selección del proyecto y aplicación de la migración.
+- La vulnerabilidad crítica vigente de Next.js bloquea producción pública; no se aplicó `npm audit fix --force`.
+
+### Impacto funcional
+- Ninguno. No se modificaron motor, reglas, UI, APIs, schema ni Quickplay.
+
 ## 2026-07-04 - Polish premium de la arena elemental
 ### Tipo
 - style

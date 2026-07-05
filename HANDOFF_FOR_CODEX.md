@@ -54,6 +54,8 @@ Hoy el foco es mantener una base prolija, limpia y escalable para continuar sin 
 - La secuencia visual `prepared → reveal → impact → settled` presenta el snapshot sin calcular daño ni alterar autoridad.
 - Overlay/Esc, drag/drop, desktop y mobile fueron comprobados headless; automatización browser-level sigue pendiente.
 - Un polish posterior convirtió el duelo en una arena visual continua con borde cálido del rival, borde frío del jugador, HP dominantes, fracturas SVG/CSS originales, cartas con doble marco y resumen elemental del historial. No introdujo lógica ni dependencias.
+- Deployment Cloud preparado parcialmente: Vercel está autenticado y vinculado al proyecto `jueguito`, pero no tiene variables ni deployment; Supabase CLI no está autenticada/vinculada y la migración Cloud sigue pendiente.
+- Quickplay requiere en runtime `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` y `SUPABASE_SERVICE_ROLE_KEY`. No desplegar públicamente mientras siga el audit crítico de Next.js.
 - Preparación documental de Fase 3 completada: contratos públicos/privados, canales, eventos, snapshots, reconexión, validaciones, logs y gates de testing.
 - No hay implementación de Fase 3: sin backend, realtime, base de datos, salas ni persistencia.
 - Stack de Fase 3 aprobado en ADR-012: Supabase DB/Auth anonymous/Realtime, Route Handlers en Vercel y PostgreSQL como fuente de verdad.

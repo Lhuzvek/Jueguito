@@ -47,6 +47,8 @@ Dejar la base del proyecto preparada para que otra instancia continúe el desarr
 - El reveal usa fases `prepared → reveal → impact → settled`; HP visual cambia en impacto, siempre desde el resultado server-authoritative.
 - Desktop/mobile, modal, drawer y drag/drop se validaron en navegadores headless; falta convertir esa validación en suite browser-level de CI.
 - El polish más reciente unifica las zonas en una arena de piedra, refuerza bordes ember/rill, HP centrales, fracturas SVG/CSS, marcos de carta y badges elementales del timeline. Es presentación pura: motor, quickplay, snapshots y privacidad no cambiaron.
+- Preparación Cloud: Vercel CLI quedó autenticada y el repo vinculado al proyecto `jueguito`, todavía sin variables ni deployment. Supabase CLI sigue sin login/link; faltan proyecto Cloud, Auth anonymous, `db push` y variables antes del smoke remoto.
+- Las únicas variables runtime actuales son `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` y `SUPABASE_SERVICE_ROLE_KEY`. El audit crítico de Next.js bloquea promover a producción pública.
 
 ## Qué está definido y no debe cambiar sin revisión
 - Reglas del duelo 1v1
