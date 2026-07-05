@@ -78,8 +78,10 @@ Primero crear un preview controlado con `npx vercel deploy`. Solo después del s
    ```
 
 ## Estado de preparación 2026-07-04
-- Vercel CLI autenticada y proyecto `jueguito` creado/vinculado; no tiene variables ni deployment todavía.
-- Supabase CLI no está autenticada ni vinculada a un proyecto Cloud; migración remota pendiente.
+- Supabase CLI autenticada y vinculada al proyecto `rndhqcishwmvnodtssju`; la migración `202607040001_quickplay.sql` figura aplicada tanto local como remotamente.
+- Anonymous Sign-Ins está habilitado y fue verificado creando y eliminando un guest temporal mediante API.
+- Vercel CLI autenticada y proyecto `jueguito` vinculado. Las tres variables runtime están configuradas únicamente para Preview y sus valores permanecen cifrados.
+- No queda ningún deployment activo: al no haber remoto Git, Vercel clasificó los intentos CLI como Production incluso sin `--prod`, con `--target=preview` y con metadata de rama; fueron eliminados para no exponer un build sin las variables Preview.
 - El build y smoke local pasan.
 - `security:audit` reporta una vulnerabilidad crítica de Next.js 14.2.15 y una moderada de PostCSS. Esto bloquea producción pública. No usar `npm audit fix --force`; la actualización debe ser una tarea separada y verificada.
 

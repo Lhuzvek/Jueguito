@@ -8,12 +8,14 @@
 
 ### Resumen
 - Se auditó la configuración real requerida por Quickplay y se distinguieron las tres variables runtime de controles futuros.
-- Vercel detectó Next.js, creó/vinculó el proyecto `jueguito` y quedó listo para recibir variables; todavía no se desplegó.
+- Supabase Cloud quedó vinculado y con la migración quickplay aplicada; el historial local/remoto coincide.
+- Vercel detectó Next.js, creó/vinculó el proyecto `jueguito` y recibió las tres variables cifradas únicamente en Preview.
 - Se documentaron `supabase login/link/db push`, Anonymous Auth, RLS, Broadcast privado, configuración de Vercel y smoke remoto.
 - `.env.local` y `.vercel/` continúan ignorados; no se añadió ningún secreto al repositorio.
 
 ### Bloqueos
-- Supabase Cloud todavía requiere autenticación, selección del proyecto y aplicación de la migración.
+- Anonymous Auth fue habilitado y verificado con un guest temporal posteriormente eliminado.
+- Vercel clasificó los intentos CLI como Production aun sin `--prod`, con target explícito y metadata de rama; se eliminaron y no queda URL activa hasta disponer de integración Git o autorizar un staged production deployment sin alias.
 - La vulnerabilidad crítica vigente de Next.js bloquea producción pública; no se aplicó `npm audit fix --force`.
 
 ### Impacto funcional
